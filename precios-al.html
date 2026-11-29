@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--crema);color:var(--azul-oscuro);font:17px/1.6 var(--f-body);margin:0}
+body{background:var(--blanco);color:var(--azul-oscuro);font:17px/1.6 var(--f-body);margin:0}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header .wrap{padding-block:40px 28px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -25,8 +25,8 @@ header .wrap{padding-block:40px 28px}
 .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:36px 0 10px}
 h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(42px,8vw,86px);line-height:.8;margin:0;text-wrap:balance}
 .lead{font-size:20px;line-height:1.5;max-width:760px;margin:22px 0 0;text-wrap:pretty}
-nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--crema);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--crema)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--blanco);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--blanco)}
 nav .wrap{display:flex;gap:4px 20px;flex-wrap:wrap;padding-block:11px}
 nav a{font-size:14px;color:var(--mute);text-decoration:none;font-weight:700}
 nav a:hover,nav a:focus-visible{color:var(--azul-oscuro);text-decoration:underline}
@@ -141,12 +141,30 @@ footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--linea);padd
 .scard{background:var(--blanco);border:2px solid var(--azul-oscuro);border-radius:16px;padding:16px;align-self:stretch;flex:1}
 .scard .tag{margin-bottom:10px}
 .stag{background:var(--crema)}
-.scard h3{font-family:var(--f-display);font-weight:900;font-size:22px;line-height:1;margin:0 0 8px}
+.scard h3{font-family:var(--f-body);font-weight:700;font-size:19px;line-height:1.25;margin:0 0 8px}
 .scard p{font-size:14.5px;line-height:1.45}
 .band{margin-top:18px;background:var(--azul-oscuro);color:var(--crema);border-radius:16px;padding:18px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center}
 .band .k2{color:var(--verde);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .band p{font-size:16px}
 @media (max-width:900px){.wave{display:none}.stops{grid-template-columns:1fr;gap:0}.stop{flex-direction:row;align-items:stretch;gap:16px;position:relative;padding-bottom:16px}.stop:not(:last-child)::before{content:"";position:absolute;left:39px;top:80px;bottom:0;border-left:4px dashed var(--azul-oscuro)}.dot{width:82px;height:82px}.dot svg{width:56px;height:56px}.band{grid-template-columns:1fr}}
+
+
+/* secciones como el manual Readiness: banda blanca con título, línea azul con zigzag, contenido sobre cuadrícula crema */
+body{background:var(--blanco)}
+nav{background:var(--blanco)}
+body::before{background:var(--blanco)}
+section{margin-top:0}
+.shead .wrap{padding-block:64px 32px}
+.eb{color:var(--naranja);font-weight:700;font-size:16px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.shead h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(34px,5.4vw,58px);line-height:.92;margin:0 0 14px}
+.shead .sub{color:var(--azul-oscuro);font-size:18px;margin:0;max-width:760px}
+.sbody{position:relative;border-top:3px solid var(--azul-oscuro);background-color:var(--crema);background-image:linear-gradient(#CBDCF1 1px,transparent 1px),linear-gradient(90deg,#CBDCF1 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.sbody>.wrap{padding-block:44px 56px}
+.zz{position:absolute;left:0;top:-14px;width:84px;height:26px}
+.card,.ilist,.scard{border:2px solid var(--azul-oscuro);border-radius:20px;box-shadow:none}
+.sbody .note{color:var(--azul-oscuro)}
+main+.pie,footer{margin-top:0}
+footer{border-top:0;padding-block:24px}
 </style>
 
 <header class="hero"><div class="wrap">
@@ -160,7 +178,7 @@ footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--linea);padd
 </svg>
     <div class="kicker">Active Learning · Argentina</div>
     <h1>Planes y precios Bel</h1>
-    <p class="lead">Una licencia del colegio por alumno, de 1º a 6º año. Se paga una vez al año, y el precio depende de cuándo se firma el acuerdo con la red.</p>
+    <p class="lead">Una licencia del colegio por alumno, de 1º a 6º año, con un solo precio para todos los colegios de la red. Se paga en dos cuotas, en marzo y en julio.</p>
   </div>
 </div></header>
 
@@ -168,39 +186,28 @@ footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--linea);padd
   <a href="#precios">Precios</a><a href="#simulador">Simulador</a><a href="#incluye">Qué incluye</a><a href="#calendario">El plan</a>
 </div></nav>
 
-<main><div class="wrap">
-
+<main>
 <section id="precios">
-  <h2>Precios 2027</h2>
-  <p class="sub">Por alumno de 1º a 6º año, por año lectivo (marzo a diciembre). Se paga una vez al año. Al lado de cada precio, su equivalente en pesos al dólar oficial.</p>
-  <div class="card">
-    <div class="g3">
-      <div class="pbox"><span class="tag t-fund">Fundador</span><div class="pline"><div class="big">US$6</div><div class="ars" data-usd="6">ARS 9.800</div></div><div class="per">por alumno al año</div><p>El primer colegio de la red que firma hasta el 31 de marzo: Amundsen, donde se hizo el piloto.</p></div>
-      <div class="pbox"><span class="tag t-red">Red</span><div class="pline"><div class="big">US$7</div><div class="ars" data-usd="7">ARS 11.400</div></div><div class="per">por alumno al año</div><p>Todos los colegios de Active Learning, con el acuerdo firmado hasta el 31 de marzo. Mismo precio al renovar en 2028.</p></div>
-      <div class="pbox"><span class="tag t-lista">Lista</span><div class="pline"><div class="big">US$9</div><div class="ars" data-usd="9">ARS 14.600</div></div><div class="per">por alumno al año</div><p>Si el acuerdo se firma desde el 1 de abril de 2027, o un colegio que entra solo.</p></div>
+  <div class="shead"><div class="wrap"><div class="eb">Licencia del colegio</div><h2>Precios 2027</h2><p class="sub">Por alumno de 1º a 6º año, por año lectivo (marzo a diciembre). Los precios están en dólares y se pagan en pesos, al dólar oficial del día de cada pago. Al lado, su equivalente en pesos hoy.</p></div></div>
+  <div class="sbody"><svg class="zz" viewBox="0 0 84 26" aria-hidden="true"><path d="M2 13 L12 3 L22 13 L32 3 L42 13 L52 3 L62 13 L72 3 L82 13 L72 23 L62 13 L52 23 L42 13 L32 23 L22 13 L12 23 Z" fill="#8BADD9" stroke="#8BADD9" stroke-width="4" stroke-linejoin="round"/></svg><div class="wrap"><div class="card">
+    <div class="g2">
+      <div class="pbox"><span class="tag t-red">Precio de lanzamiento</span><div class="pline"><div class="big">US$7</div><div class="ars" data-usd="7">ARS 11.400</div></div><div class="per">por alumno al año</div><p>Para la red: vale para todos los colegios que se sumen en 2027 si el acuerdo se firma hasta el 31 de marzo. Se mantiene al renovar en 2028.</p></div>
+      <div class="pbox"><span class="tag t-lista">Precio general</span><div class="pline"><div class="big">US$9</div><div class="ars" data-usd="9">ARS 14.600</div></div><div class="per">por alumno al año</div><p>Para acuerdos firmados desde el 1 de abril de 2027.</p></div>
     </div>
-    <div class="pfoot"><p><b>Diagnóstico de marzo, gratis</b> para toda la red y sin compromiso.</p><p><b>Mínimo por colegio:</b> US$400 al año (<span data-usd="400" data-big="1">ARS 650.000</span>).</p></div>
+    <div class="pfoot"><p><b>Cada colegio entra con toda su secundaria,</b> de 1º a 6º año.</p><p><b>Gratis en marzo:</b> el diagnóstico para todos los cursos de todos los colegios, y Bel completo con un curso por colegio para probarlo.</p><p><b>Dos cuotas,</b> en marzo y en julio. Si al cerrar la unidad 1 la red decide no seguir, no paga la segunda.</p></div>
   </div>
+  </div></div>
 </section>
-
 <section id="simulador">
-  <h2>Cuánto cuesta para la red</h2>
-  <p class="sub">Con un tamaño de colegio aproximado, que se puede ajustar. Se puede arrancar con toda la secundaria o solo con los cursos de un profe por colegio.</p>
-  <div class="card">
+  <div class="shead"><div class="wrap"><div class="eb">Simulador</div><h2>Cuánto cuesta para la red</h2><p class="sub">Con un tamaño de colegio aproximado, que se puede ajustar. Cada colegio entra con toda su secundaria.</p></div></div>
+  <div class="sbody"><svg class="zz" viewBox="0 0 84 26" aria-hidden="true"><path d="M2 13 L12 3 L22 13 L32 3 L42 13 L52 3 L62 13 L72 3 L82 13 L72 23 L62 13 L52 23 L42 13 L32 23 L22 13 L12 23 Z" fill="#8BADD9" stroke="#8BADD9" stroke-width="4" stroke-linejoin="round"/></svg><div class="wrap"><div class="card">
     <div class="calc">
       <div class="ctrl">
         <div>
           <div class="k">Firma del acuerdo</div>
           <div class="seg" role="group" aria-label="Firma del acuerdo">
-            <button type="button" id="f-antes" data-f="antes" aria-pressed="true">Hasta el 31 de marzo</button>
-            <button type="button" id="f-desde" data-f="desde" aria-pressed="false">Desde el 1 de abril</button>
-          </div>
-        </div>
-        <div>
-          <div class="k">Qué alumnos</div>
-          <div class="seg" role="group" aria-label="Qué alumnos">
-            <button type="button" id="m-todo" data-m="todo" aria-pressed="true">Toda la secundaria</button>
-            <button type="button" id="m-profe" data-m="profe" aria-pressed="false">Un profe por colegio</button>
+            <button type="button" id="f-antes" data-f="antes" aria-pressed="true">Lanzamiento · hasta el 31/3</button>
+            <button type="button" id="f-desde" data-f="desde" aria-pressed="false">General · desde el 1/4</button>
           </div>
         </div>
         <div><label for="nc">Colegios <output id="onc"></output></label><input type="range" id="nc" min="1" max="16" step="1" value="13"></div>
@@ -222,54 +229,51 @@ footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--linea);padd
     </div>
 
     <div class="cmp" aria-label="Comparación según la fecha de firma">
-      <div class="cmp-row" id="r-early"><div class="cmp-lab">Hasta el 31 de marzo<small>Precio Red</small></div><div><div class="bar early" id="b-early"></div></div></div>
-      <div class="cmp-row" id="r-late"><div class="cmp-lab">Desde el 1 de abril<small>Precio Lista</small></div><div><div class="bar late" id="b-late"></div></div></div>
+      <div class="cmp-row" id="r-early"><div class="cmp-lab">Precio de lanzamiento<small>Hasta el 31 de marzo</small></div><div><div class="bar early" id="b-early"></div></div></div>
+      <div class="cmp-row" id="r-late"><div class="cmp-lab">Precio general<small>Desde el 1 de abril</small></div><div><div class="bar late" id="b-late"></div></div></div>
     </div>
     <div class="wait" id="o-wait"></div>
 
-    <p class="note">El tamaño de colegio es aproximado: se puede mover según cada colegio. El primer colegio de la red paga precio Fundador (US$6) si el acuerdo se firma hasta el 31 de marzo. Un colegio con pocos alumnos paga el mínimo de US$400 al año. 6º grado se puede sumar como "Preparación para la secundaria", al mismo precio por alumno.</p>
+    <p class="note">El tamaño de colegio es aproximado: se puede mover según cada colegio. 6º grado se puede sumar como "Preparación para la secundaria", al mismo precio por alumno.</p>
   </div>
+  </div></div>
 </section>
-
 <section id="incluye">
-  <h2>Qué incluye la licencia</h2>
-  <p class="sub">Para los alumnos y los profes de los cursos incluidos.</p>
-  <div class="ilist"><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3.75 8.75V6.25C3.75 5.58696 4.01339 4.95107 4.48223 4.48223C4.95107 4.01339 5.58696 3.75 6.25 3.75H8.75M21.25 3.75H23.75C24.413 3.75 25.0489 4.01339 25.5178 4.48223C25.9866 4.95107 26.25 5.58696 26.25 6.25V8.75M26.25 21.25V23.75C26.25 24.413 25.9866 25.0489 25.5178 25.5178C25.0489 25.9866 24.413 26.25 23.75 26.25H21.25M8.75 26.25H6.25C5.58696 26.25 4.95107 25.9866 4.48223 25.5178C4.01339 25.0489 3.75 24.413 3.75 23.75V21.25M20.0001 20.0001L17.6251 17.6251M18.75 15C18.75 17.0711 17.0711 18.75 15 18.75C12.9289 18.75 11.25 17.0711 11.25 15C11.25 12.9289 12.9289 11.25 15 11.25C17.0711 11.25 18.75 12.9289 18.75 15Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Diagnósticos ilimitados</div><div class="idesc">Encuentran las lagunas de cada alumno, también las de años anteriores.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M11.25 3.75H5C4.30964 3.75 3.75 4.30964 3.75 5V13.75C3.75 14.4404 4.30964 15 5 15H11.25C11.9404 15 12.5 14.4404 12.5 13.75V5C12.5 4.30964 11.9404 3.75 11.25 3.75Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 3.75H18.75C18.0596 3.75 17.5 4.30964 17.5 5V8.75C17.5 9.44036 18.0596 10 18.75 10H25C25.6904 10 26.25 9.44036 26.25 8.75V5C26.25 4.30964 25.6904 3.75 25 3.75Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 15H18.75C18.0596 15 17.5 15.5596 17.5 16.25V25C17.5 25.6904 18.0596 26.25 18.75 26.25H25C25.6904 26.25 26.25 25.6904 26.25 25V16.25C26.25 15.5596 25.6904 15 25 15Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.25 20H5C4.30964 20 3.75 20.5596 3.75 21.25V25C3.75 25.6904 4.30964 26.25 5 26.25H11.25C11.9404 26.25 12.5 25.6904 12.5 25V21.25C12.5 20.5596 11.9404 20 11.25 20Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Tablero por curso</div><div class="idesc">Qué volver a enseñar, qué practicar y por dónde avanzar.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M12.5 18.3252V20.3577C12.4953 20.786 12.3806 21.2059 12.167 21.5771C11.9533 21.9483 11.6479 22.2584 11.28 22.4777C10.4989 23.0562 9.86355 23.8089 9.42436 24.676C8.98516 25.5431 8.75426 26.5007 8.75 27.4727M17.5 18.3252V20.3577C17.5047 20.786 17.6194 21.2059 17.833 21.5771C18.0467 21.9483 18.3521 22.2584 18.72 22.4777C19.5011 23.0562 20.1364 23.8089 20.5756 24.676C21.0148 25.5431 21.2457 26.5007 21.25 27.4727M22.5 11.25H24.375C25.2038 11.25 25.9987 10.9208 26.5847 10.3347C27.1708 9.74866 27.5 8.9538 27.5 8.125C27.5 7.2962 27.1708 6.50134 26.5847 5.91529C25.9987 5.32924 25.2038 5 24.375 5H22.5M22.5 11.25C22.5 13.2391 21.7098 15.1468 20.3033 16.5533C18.8968 17.9598 16.9891 18.75 15 18.75C13.0109 18.75 11.1032 17.9598 9.6967 16.5533C8.29018 15.1468 7.5 13.2391 7.5 11.25M22.5 11.25V3.75C22.5 3.41848 22.3683 3.10054 22.1339 2.86612C21.8995 2.6317 21.5815 2.5 21.25 2.5H8.75C8.41848 2.5 8.10054 2.6317 7.86612 2.86612C7.6317 3.10054 7.5 3.41848 7.5 3.75V11.25M5 27.5H25M7.5 11.25H5.625C4.7962 11.25 4.00134 10.9208 3.41529 10.3347C2.82924 9.74866 2.5 8.9538 2.5 8.125C2.5 7.2962 2.82924 6.50134 3.41529 5.91529C4.00134 5.32924 4.7962 5 5.625 5H7.5" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Desafíos que lanza el profe</div><div class="idesc">Elige tema y tiempo, y la clase compite en vivo, con ranking. ¡O como tarea!</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M15 22.5H15.0125M8.75 2.5H21.25C22.6307 2.5 23.75 3.61929 23.75 5V25C23.75 26.3807 22.6307 27.5 21.25 27.5H8.75C7.36929 27.5 6.25 26.3807 6.25 25V5C6.25 3.61929 7.36929 2.5 8.75 2.5Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">La app del alumno</div><div class="idesc">Videos cortos de toda la matemática de secundaria y práctica corregida al instante.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M27.5 12.5V20M7.5 15.625V20C7.5 20.9946 8.29018 21.9484 9.6967 22.6517C11.1032 23.3549 13.0109 23.75 15 23.75C16.9891 23.75 18.8968 23.3549 20.3033 22.6517C21.7098 21.9484 22.5 20.9946 22.5 20V15.625M26.7751 13.6523C26.9988 13.5536 27.1887 13.3914 27.3212 13.1858C27.4537 12.9803 27.523 12.7403 27.5205 12.4958C27.5179 12.2512 27.4437 12.0127 27.307 11.8099C27.1703 11.6071 26.9771 11.4489 26.7513 11.3548L16.0376 6.47484C15.7118 6.32627 15.358 6.24939 15.0001 6.24939C14.6421 6.24939 14.2883 6.32627 13.9626 6.47484L3.25005 11.3498C3.02751 11.4473 2.8382 11.6075 2.70526 11.8109C2.57232 12.0142 2.50153 12.2519 2.50153 12.4948C2.50153 12.7378 2.57232 12.9755 2.70526 13.1788C2.8382 13.3822 3.02751 13.5424 3.25005 13.6398L13.9626 18.5248C14.2883 18.6734 14.6421 18.7503 15.0001 18.7503C15.358 18.7503 15.7118 18.6734 16.0376 18.5248L26.7751 13.6523Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Los profes, sin cargo</div><div class="idesc">Capacitación para los profes de matemática y licencias bonificadas.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M2.5 3.75H10A5 5 0 0 1 15 8.75V26.25A3.75 3.75 0 0 0 11.25 22.5H2.5Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 3.75H20A5 5 0 0 0 15 8.75V26.25A3.75 3.75 0 0 1 18.75 22.5H27.5Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Con el programa de la red</div><div class="idesc">Los diagnósticos y el tablero siguen las unidades de cada año de Active Learning.</div></div></div>
+  <div class="shead"><div class="wrap"><div class="eb">Para alumnos y profes</div><h2>Qué incluye la licencia</h2><p class="sub">Para los alumnos y los profes de los cursos incluidos.</p></div></div>
+  <div class="sbody"><svg class="zz" viewBox="0 0 84 26" aria-hidden="true"><path d="M2 13 L12 3 L22 13 L32 3 L42 13 L52 3 L62 13 L72 3 L82 13 L72 23 L62 13 L52 23 L42 13 L32 23 L22 13 L12 23 Z" fill="#8BADD9" stroke="#8BADD9" stroke-width="4" stroke-linejoin="round"/></svg><div class="wrap"><div class="ilist"><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3.75 8.75V6.25C3.75 5.58696 4.01339 4.95107 4.48223 4.48223C4.95107 4.01339 5.58696 3.75 6.25 3.75H8.75M21.25 3.75H23.75C24.413 3.75 25.0489 4.01339 25.5178 4.48223C25.9866 4.95107 26.25 5.58696 26.25 6.25V8.75M26.25 21.25V23.75C26.25 24.413 25.9866 25.0489 25.5178 25.5178C25.0489 25.9866 24.413 26.25 23.75 26.25H21.25M8.75 26.25H6.25C5.58696 26.25 4.95107 25.9866 4.48223 25.5178C4.01339 25.0489 3.75 24.413 3.75 23.75V21.25M20.0001 20.0001L17.6251 17.6251M18.75 15C18.75 17.0711 17.0711 18.75 15 18.75C12.9289 18.75 11.25 17.0711 11.25 15C11.25 12.9289 12.9289 11.25 15 11.25C17.0711 11.25 18.75 12.9289 18.75 15Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Diagnósticos ilimitados</div><div class="idesc">Encuentran las lagunas de cada alumno, también las de años anteriores, siguiendo las unidades de Active Learning.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M11.25 3.75H5C4.30964 3.75 3.75 4.30964 3.75 5V13.75C3.75 14.4404 4.30964 15 5 15H11.25C11.9404 15 12.5 14.4404 12.5 13.75V5C12.5 4.30964 11.9404 3.75 11.25 3.75Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 3.75H18.75C18.0596 3.75 17.5 4.30964 17.5 5V8.75C17.5 9.44036 18.0596 10 18.75 10H25C25.6904 10 26.25 9.44036 26.25 8.75V5C26.25 4.30964 25.6904 3.75 25 3.75Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 15H18.75C18.0596 15 17.5 15.5596 17.5 16.25V25C17.5 25.6904 18.0596 26.25 18.75 26.25H25C25.6904 26.25 26.25 25.6904 26.25 25V16.25C26.25 15.5596 25.6904 15 25 15Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.25 20H5C4.30964 20 3.75 20.5596 3.75 21.25V25C3.75 25.6904 4.30964 26.25 5 26.25H11.25C11.9404 26.25 12.5 25.6904 12.5 25V21.25C12.5 20.5596 11.9404 20 11.25 20Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Tablero por curso</div><div class="idesc">Qué volver a enseñar, qué practicar y por dónde avanzar.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M3.75 3.75V26.25H26.25" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 21.25V11.25" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.25 21.25V6.25" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21.25V17.5" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Tablero de la red</div><div class="idesc">Para Active Learning: cómo arranca y cómo avanza cada colegio y cada año, unidad por unidad.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M12.5 18.3252V20.3577C12.4953 20.786 12.3806 21.2059 12.167 21.5771C11.9533 21.9483 11.6479 22.2584 11.28 22.4777C10.4989 23.0562 9.86355 23.8089 9.42436 24.676C8.98516 25.5431 8.75426 26.5007 8.75 27.4727M17.5 18.3252V20.3577C17.5047 20.786 17.6194 21.2059 17.833 21.5771C18.0467 21.9483 18.3521 22.2584 18.72 22.4777C19.5011 23.0562 20.1364 23.8089 20.5756 24.676C21.0148 25.5431 21.2457 26.5007 21.25 27.4727M22.5 11.25H24.375C25.2038 11.25 25.9987 10.9208 26.5847 10.3347C27.1708 9.74866 27.5 8.9538 27.5 8.125C27.5 7.2962 27.1708 6.50134 26.5847 5.91529C25.9987 5.32924 25.2038 5 24.375 5H22.5M22.5 11.25C22.5 13.2391 21.7098 15.1468 20.3033 16.5533C18.8968 17.9598 16.9891 18.75 15 18.75C13.0109 18.75 11.1032 17.9598 9.6967 16.5533C8.29018 15.1468 7.5 13.2391 7.5 11.25M22.5 11.25V3.75C22.5 3.41848 22.3683 3.10054 22.1339 2.86612C21.8995 2.6317 21.5815 2.5 21.25 2.5H8.75C8.41848 2.5 8.10054 2.6317 7.86612 2.86612C7.6317 3.10054 7.5 3.41848 7.5 3.75V11.25M5 27.5H25M7.5 11.25H5.625C4.7962 11.25 4.00134 10.9208 3.41529 10.3347C2.82924 9.74866 2.5 8.9538 2.5 8.125C2.5 7.2962 2.82924 6.50134 3.41529 5.91529C4.00134 5.32924 4.7962 5 5.625 5H7.5" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Desafíos que lanza el profe</div><div class="idesc">Elige tema y tiempo, y la clase compite en vivo, con ranking. ¡O como tarea!</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M15 22.5H15.0125M8.75 2.5H21.25C22.6307 2.5 23.75 3.61929 23.75 5V25C23.75 26.3807 22.6307 27.5 21.25 27.5H8.75C7.36929 27.5 6.25 26.3807 6.25 25V5C6.25 3.61929 7.36929 2.5 8.75 2.5Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">La app del alumno</div><div class="idesc">Videos cortos de toda la matemática de secundaria y práctica corregida al instante.</div></div><div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M27.5 12.5V20M7.5 15.625V20C7.5 20.9946 8.29018 21.9484 9.6967 22.6517C11.1032 23.3549 13.0109 23.75 15 23.75C16.9891 23.75 18.8968 23.3549 20.3033 22.6517C21.7098 21.9484 22.5 20.9946 22.5 20V15.625M26.7751 13.6523C26.9988 13.5536 27.1887 13.3914 27.3212 13.1858C27.4537 12.9803 27.523 12.7403 27.5205 12.4958C27.5179 12.2512 27.4437 12.0127 27.307 11.8099C27.1703 11.6071 26.9771 11.4489 26.7513 11.3548L16.0376 6.47484C15.7118 6.32627 15.358 6.24939 15.0001 6.24939C14.6421 6.24939 14.2883 6.32627 13.9626 6.47484L3.25005 11.3498C3.02751 11.4473 2.8382 11.6075 2.70526 11.8109C2.57232 12.0142 2.50153 12.2519 2.50153 12.4948C2.50153 12.7378 2.57232 12.9755 2.70526 13.1788C2.8382 13.3822 3.02751 13.5424 3.25005 13.6398L13.9626 18.5248C14.2883 18.6734 14.6421 18.7503 15.0001 18.7503C15.358 18.7503 15.7118 18.6734 16.0376 18.5248L26.7751 13.6523Z" stroke="#143949" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Los profes, sin cargo</div><div class="idesc">Capacitación para los profes de matemática y licencias bonificadas.</div></div></div>
   <p class="note"><b>Opcional: 6º grado.</b> Se puede sumar como "Preparación para la secundaria", al mismo precio por alumno.</p>
+  </div></div>
 </section>
-
 <section id="calendario">
-  <h2>El plan</h2>
-  <p class="sub">De la firma a toda la red, paso a paso. En el aula, lo primero es gratis y sin compromiso.</p>
-  <div class="road">
+  <div class="shead"><div class="wrap"><div class="eb">De la firma a marzo</div><h2>El plan</h2><p class="sub">De la firma a toda la red, paso a paso. En el aula, lo primero es gratis y sin compromiso.</p></div></div>
+  <div class="sbody"><svg class="zz" viewBox="0 0 84 26" aria-hidden="true"><path d="M2 13 L12 3 L22 13 L32 3 L42 13 L52 3 L62 13 L72 3 L82 13 L72 23 L62 13 L52 23 L42 13 L32 23 L22 13 L12 23 Z" fill="#8BADD9" stroke="#8BADD9" stroke-width="4" stroke-linejoin="round"/></svg><div class="wrap"><div class="road">
     <svg class="wave" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q66 2 133 20 T266 20 T400 20 T533 20 T666 20 T800 20" stroke="#143949" stroke-width="4" stroke-dasharray="12 12" vector-effect="non-scaling-stroke" fill="none"/></svg>
-    <ol class="stops"><li class="stop" style="--c:#E8ADCA"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><path d="M185 19L223 41L129 203L91 181L185 19Z" stroke="#1A1A1A" stroke-width="2"/><path d="M176 26L214 48L120 210L82 188L176 26Z" fill="#F4D860"/><path d="M82 188L120 210L76 238L82 188Z" fill="#F3DDB8"/><path d="M84 226L96 233L76 238L84 226Z" fill="#1A1A1A"/><path d="M176 26L214 48L222 34C226 26 222 18 214 14L200 6C192 2 186 4 182 12L176 26Z" fill="#E8ADCA"/><path d="M168 40L206 62M162 50L200 72" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 92L104 172" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 150L40 120L48 150L60 118L66 150L78 122" stroke="#143949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="scard"><span class="tag stag">Diciembre</span><h3>Firmamos el acuerdo</h3><p>Con la red: fija el precio por alumno y cada colegio paga cuando activa sus cursos.</p></div></li><li class="stop" style="--c:#8BADD9"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><rect x="54.9463" y="99.051" width="164" height="38" rx="5" transform="rotate(3 54.9463 99.051)" stroke="#111111" stroke-width="2"/><rect x="49" y="181" width="174" height="40" rx="5" stroke="#111111" stroke-width="2"/><rect x="40" y="186" width="176" height="42" rx="6" fill="#4074B5"/><rect x="52" y="146" width="156" height="38" rx="6" transform="rotate(-4 52 146)" fill="#E8ADCA"/><rect x="46" y="104" width="166" height="40" rx="6" transform="rotate(3 46 104)" fill="#C7D574"/><rect x="192" y="192" width="14" height="30" fill="white"/><path d="M62 207H132" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M66 126H116" stroke="#143949" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="129" cy="84" rx="19" ry="18" fill="#D44A30"/><path d="M128 72C130 64 134 60 140 58" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="scard"><span class="tag stag">Enero y febrero</span><h3>Preparamos marzo</h3><p>Bel carga el programa de matemática de la red, definimos juntos el tablero de Active Learning y capacitamos a los profes.</p></div></li><li class="stop" style="--c:#9FCBB9"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><path d="M129 56H151C185.794 56 214 84.2061 214 119V209C214 220.598 204.598 230 193 230H87C75.402 230 66 220.598 66 209V119C66 84.2061 94.2061 56 129 56Z" stroke="#111111" stroke-width="2"/><path d="M92 74C92 42 112 34 132 34C152 34 172 42 172 74" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M56 126C56 90.6538 84.6538 62 120 62H142C177.346 62 206 90.6538 206 126V216C206 228.15 196.15 238 184 238H78C65.8497 238 56 228.15 56 216V126Z" fill="#E08241"/><rect x="79" y="150" width="104" height="70" rx="18" fill="#F4D860"/><path d="M92 168H152" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><path d="M56 134C66 110 96 104 131 104C166 104 196 110 206 134" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><rect x="178" y="40" width="12" height="46" rx="3" transform="rotate(14 178 40)" fill="#4074B5"/></svg></div><div class="scard"><span class="tag stag">Marzo</span><h3>Diagnóstico gratis</h3><p>En la primera semana de clases, en toda la red: cada profe recibe el estado de su aula y sugerencias para arrancar el año.</p></div></li><li class="stop" style="--c:#F4D860"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><rect x="62" y="63" width="154" height="148" rx="15" stroke="#1A1A1A" stroke-width="2"/><rect x="52" y="70" width="156" height="150" rx="16" fill="white"/><path d="M52 86C52 77.1634 59.1634 70 68 70H192C200.837 70 208 77.1634 208 86V114H52V86Z" fill="#8BADD9"/><path d="M88 56V80" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/><path d="M172 56V80" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/><rect x="72" y="132" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="114" y="132" width="30" height="26" rx="7" fill="#F4D860"/><rect x="156" y="132" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="72" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="114" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="156" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><path d="M121 145L127 151L137 138" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="scard"><span class="tag stag">31 de marzo</span><h3>Último día del precio Red</h3><p>US$7 por alumno para toda la red, y el mismo precio al renovar en 2028. Desde el 1 de abril, US$9.</p></div></li></ol>
+    <ol class="stops"><li class="stop" style="--c:#E8ADCA"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><path d="M185 19L223 41L129 203L91 181L185 19Z" stroke="#1A1A1A" stroke-width="2"/><path d="M176 26L214 48L120 210L82 188L176 26Z" fill="#F4D860"/><path d="M82 188L120 210L76 238L82 188Z" fill="#F3DDB8"/><path d="M84 226L96 233L76 238L84 226Z" fill="#1A1A1A"/><path d="M176 26L214 48L222 34C226 26 222 18 214 14L200 6C192 2 186 4 182 12L176 26Z" fill="#E8ADCA"/><path d="M168 40L206 62M162 50L200 72" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 92L104 172" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 150L40 120L48 150L60 118L66 150L78 122" stroke="#143949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="scard"><span class="tag stag">Diciembre</span><h3>Firmamos el acuerdo</h3><p>Con la red: fija el precio por alumno, y cada colegio paga desde que se suma, con toda su secundaria.</p></div></li><li class="stop" style="--c:#8BADD9"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><rect x="54.9463" y="99.051" width="164" height="38" rx="5" transform="rotate(3 54.9463 99.051)" stroke="#111111" stroke-width="2"/><rect x="49" y="181" width="174" height="40" rx="5" stroke="#111111" stroke-width="2"/><rect x="40" y="186" width="176" height="42" rx="6" fill="#4074B5"/><rect x="52" y="146" width="156" height="38" rx="6" transform="rotate(-4 52 146)" fill="#E8ADCA"/><rect x="46" y="104" width="166" height="40" rx="6" transform="rotate(3 46 104)" fill="#C7D574"/><rect x="192" y="192" width="14" height="30" fill="white"/><path d="M62 207H132" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M66 126H116" stroke="#143949" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="129" cy="84" rx="19" ry="18" fill="#D44A30"/><path d="M128 72C130 64 134 60 140 58" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="scard"><span class="tag stag">Enero y febrero</span><h3>Preparamos marzo</h3><p>Bel carga el programa de matemática de la red, definimos juntos el tablero de Active Learning y capacitamos a los profes.</p></div></li><li class="stop" style="--c:#9FCBB9"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><path d="M129 56H151C185.794 56 214 84.2061 214 119V209C214 220.598 204.598 230 193 230H87C75.402 230 66 220.598 66 209V119C66 84.2061 94.2061 56 129 56Z" stroke="#111111" stroke-width="2"/><path d="M92 74C92 42 112 34 132 34C152 34 172 42 172 74" stroke="#111111" stroke-width="3" stroke-linecap="round"/><path d="M56 126C56 90.6538 84.6538 62 120 62H142C177.346 62 206 90.6538 206 126V216C206 228.15 196.15 238 184 238H78C65.8497 238 56 228.15 56 216V126Z" fill="#E08241"/><rect x="79" y="150" width="104" height="70" rx="18" fill="#F4D860"/><path d="M92 168H152" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><path d="M56 134C66 110 96 104 131 104C166 104 196 110 206 134" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/><rect x="178" y="40" width="12" height="46" rx="3" transform="rotate(14 178 40)" fill="#4074B5"/></svg></div><div class="scard"><span class="tag stag">Marzo</span><h3>Diagnóstico y prueba gratis</h3><p>En la primera semana de clases, todos los cursos de la red hacen el diagnóstico: cada profe recibe el estado de su aula y sugerencias para arrancar el año. Durante marzo, cada colegio puede usar Bel completo con un curso.</p></div></li><li class="stop" style="--c:#F4D860"><div class="dot"><svg viewBox="0 0 260 260" fill="none" aria-hidden="true"><rect x="62" y="63" width="154" height="148" rx="15" stroke="#1A1A1A" stroke-width="2"/><rect x="52" y="70" width="156" height="150" rx="16" fill="white"/><path d="M52 86C52 77.1634 59.1634 70 68 70H192C200.837 70 208 77.1634 208 86V114H52V86Z" fill="#8BADD9"/><path d="M88 56V80" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/><path d="M172 56V80" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/><rect x="72" y="132" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="114" y="132" width="30" height="26" rx="7" fill="#F4D860"/><rect x="156" y="132" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="72" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="114" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><rect x="156" y="170" width="30" height="26" rx="7" fill="#F4D7D2"/><path d="M121 145L127 151L137 138" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="scard"><span class="tag stag">31 de marzo</span><h3>Cierra el precio de lanzamiento</h3><p>US$7 por alumno para toda la red en 2027, y el mismo precio al renovar en 2028.</p></div></li></ol>
   </div>
+  </div></div>
 </section>
-
-<footer>Bel · Precios 2027 para Active Learning, noviembre de 2026. Precios fijados en dólares. Los pesos se calculan al dólar oficial del Banco Nación (venta, ARS 1.625 al 27-nov-2026), redondeados a la centena, y se ajustan al tipo de cambio oficial del día de la firma.</footer>
-
-</div></main>
+<div class="wrap"><footer>Bel · Precios 2027 para Active Learning, noviembre de 2026. Precios fijados en dólares y pagaderos en pesos, al dólar oficial del Banco Nación del día de cada pago. Los pesos de este documento usan el dólar oficial del 27-nov-2026 (venta, ARS 1.625), redondeados a la centena.</footer></div>
+</main>
 <div class="pie"><div class="wrap"><b>BEL COMMUNITY</b><span>bel.community</span></div></div>
 
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var MIN=400, firma='antes', modo='todo';
+  var MIN=0, firma='antes', modo='todo';
   var nf=function(v,d){return v.toLocaleString('es-AR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
   var usd=function(v){return 'US$'+nf(Math.round(v))};
   var ars=function(v,step){step=step||100;return 'ARS '+nf(Math.round(v/step)*step)};
   function tc(){var t=+$('tc').value;return t>0?t:1625}
   function compute(early){
     var n=+$('nc').value, a=modo==='todo'?+$('ac').value:+$('ap').value, tot=0;
-    for(var i=0;i<n;i++){tot+=Math.max(MIN,a*(early?(i===0?6:7):9))}
+    for(var i=0;i<n;i++){tot+=Math.max(MIN,a*(early?7:9))}
     return {tot:tot,al:a*n,n:n};
   }
   function calc(){
     var t=tc(), early=firma==='antes', E=compute(true), L=compute(false), R=early?E:L;
     $('onc').textContent=R.n; $('oac').textContent=$('ac').value; $('oap').textContent=$('ap').value;
     $('o-usd').textContent=usd(R.tot); $('o-ars').textContent=ars(R.tot*t,1000)+' al año';
-    $('o-col').textContent=R.n+(early?' · 1 Fundador':''); $('o-al').textContent=nf(R.al);
+    $('o-col').textContent=R.n; $('o-al').textContent=nf(R.al);
     var pm=R.tot/R.al/10;
     $('o-mes').textContent='US$'+nf(pm,2)+' · '+ars(pm*t,10);
     $('o-28').textContent=early?'Igual a 2027':'Sin precio fijado';
@@ -279,8 +283,8 @@ footer{font-size:13.5px;color:var(--mute);border-top:1px solid var(--linea);padd
     $('r-early').dataset.on=early?'true':'false'; $('r-late').dataset.on=early?'false':'true';
     var d=L.tot-E.tot, pc=Math.round(d/E.tot*100);
     $('o-wait').innerHTML=early
-      ?'Si el acuerdo se firma desde el 1 de abril, la red paga <b>'+usd(d)+' más por año</b> ('+ars(d*t,1000)+'), un '+pc+'% más.'
-      :'Firmando hasta el 31 de marzo, la red ahorra <b>'+usd(d)+' por año</b> ('+ars(d*t,1000)+') y congela el precio para 2028.';
+      ?'Con el precio de lanzamiento, la red ahorra <b>'+usd(d)+' por año</b> ('+ars(d*t,1000)+') frente al precio general.'
+      :'Con el precio de lanzamiento, firmando hasta el 31 de marzo, la red ahorraría <b>'+usd(d)+' por año</b> ('+ars(d*t,1000)+') y congela el precio para 2028.';
     document.querySelectorAll('[data-usd]').forEach(function(el){var v=+el.dataset.usd*t;el.textContent=el.dataset.big?ars(v,1000):ars(v,100)});
   }
   function seg(attr,set){document.querySelectorAll('button[data-'+attr+']').forEach(function(b){b.addEventListener('click',function(){
