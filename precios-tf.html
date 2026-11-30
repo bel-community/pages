@@ -197,7 +197,7 @@ footer{border-top:0;padding-block:24px}
 </svg>
     <div class="kicker">Tinta Fresca · +Mate</div>
     <h1>Propuesta +Mate 2027–2028</h1>
-    <p class="lead">Diagnóstico gratis para entrar en cada colegio y un precio fijo por licencia, cobrado en pesos en Argentina.</p>
+    <p class="lead">Diagnóstico gratis para entrar en cada colegio y un precio fijo por licencia.</p>
   </div>
 </div></header>
 
@@ -240,6 +240,23 @@ footer{border-top:0;padding-block:24px}
 .inc .ex{grid-column:1/-1;border-top:1px solid var(--celeste);padding-top:16px;font-size:15.5px}
 .inc b{color:var(--verde)}
 @media (max-width:760px){.inc{grid-template-columns:1fr}.inc .big{font-size:56px}}
+
+@media (max-width:640px){
+  #simulador .card{padding:18px}
+  #simulador .out{padding:16px}
+  #simulador .tot{font-size:40px}
+  #simulador label{flex-wrap:wrap}
+  #simulador .seg button{flex:1 1 auto}
+  .dt thead{display:none}
+  .dt,.dt tbody,.dt tr{display:block}
+  .dt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--linea)}
+  .dt tr:last-child{border-bottom:0}
+  .dt tr.sum{border-top:2px solid var(--azul-oscuro)}
+  .dt tr.sum td{border-top:0}
+  .dt td{display:block;padding:0!important;border:0;text-align:left!important;font-size:15px}
+  .dt td:first-child{grid-column:1/-1;font-weight:700;margin-bottom:4px}
+  .dt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+}
 </style>
 <nav aria-label="Secciones"><div class="wrap">
   <a href="#temporada">Temporada y precios</a><a href="#hitos">Hitos</a><a href="#colegio">Precio al colegio</a><a href="#simulador">Simulador</a><a href="#incentivos">Incentivos</a><a href="#calendario">Calendario</a><a href="#cobro">Cobro y licencias</a>
@@ -259,7 +276,7 @@ footer{border-top:0;padding-block:24px}
         </div>
         <div class="per">precio Bel por alumno al año</div><p>La campaña de siempre: el colegio firma su compromiso de compra para 2028. El que compró en 2027 mantiene sus US$7.</p></div>
     </div>
-    <p class="note"><b>Cada colegio entra con toda su secundaria.</b> Estos precios valen para todo lo que Tinta Fresca firme en 2027, así puede cotizar en pesos desde junio.</p>
+    <p class="note"><b>Cada colegio entra con toda su secundaria.</b> Estos precios valen para todo lo que Tinta Fresca firme en 2027, así puede cotizar desde junio.</p>
   </div></div>
 </section>
 
@@ -326,10 +343,10 @@ footer{border-top:0;padding-block:24px}
           <table class="dt">
             <thead><tr><th></th><th class="n">Por alumno</th><th class="n">Por colegio</th><th class="n">Total</th></tr></thead>
             <tbody>
-              <tr><td>Paga el colegio a Tinta</td><td class="n" id="u-col"></td><td class="n" id="c-col"></td><td class="n" id="t-col"></td></tr>
-              <tr><td>Paga Tinta a Bel</td><td class="n" id="u-bel"></td><td class="n" id="c-bel"></td><td class="n" id="t-bel"></td></tr>
-              <tr class="sum"><td>Ganancia de Tinta</td><td class="n" id="u-mar"></td><td class="n" id="c-mar"></td><td class="n" id="t-mar"></td></tr>
-              <tr class="aside"><td>Incentivo para vendedores<br><small>lo pone Bel, aparte</small></td><td class="n" id="u-inc"></td><td class="n" id="c-inc"></td><td class="n" id="t-inc"></td></tr>
+              <tr><td>Paga el colegio a Tinta</td><td class="n" data-l="Por alumno" id="u-col"></td><td class="n" data-l="Por colegio" id="c-col"></td><td class="n" data-l="Total" id="t-col"></td></tr>
+              <tr><td>Paga Tinta a Bel</td><td class="n" data-l="Por alumno" id="u-bel"></td><td class="n" data-l="Por colegio" id="c-bel"></td><td class="n" data-l="Total" id="t-bel"></td></tr>
+              <tr class="sum"><td>Ganancia de Tinta</td><td class="n" data-l="Por alumno" id="u-mar"></td><td class="n" data-l="Por colegio" id="c-mar"></td><td class="n" data-l="Total" id="t-mar"></td></tr>
+              <tr class="aside"><td>Incentivo para vendedores<br><small>lo pone Bel, aparte</small></td><td class="n" data-l="Por alumno" id="u-inc"></td><td class="n" data-l="Por colegio" id="c-inc"></td><td class="n" data-l="Total" id="t-inc"></td></tr>
             </tbody>
           </table>
         </div>
@@ -386,15 +403,14 @@ footer{border-top:0;padding-block:24px}
 </section>
 
 <section id="cobro">
-  <div class="shead"><div class="wrap"><div class="eb">Cómo se paga</div><h2>Cobro y licencias</h2><p class="sub">Bel trabaja con Tinta Fresca como un proveedor más, con factura local.</p></div></div>
+  <div class="shead"><div class="wrap"><div class="eb">Cómo se paga</div><h2>Cobro y licencias</h2><p class="sub">Bel trabaja con Tinta Fresca como un proveedor más.</p></div></div>
   <div class="sbody"><svg class="zz" viewBox="0 0 84 26" aria-hidden="true"><path d="M2 13 L12 3 L22 13 L32 3 L42 13 L52 3 L62 13 L72 3 L82 13 L72 23 L62 13 L52 23 L42 13 L32 23 L22 13 L12 23 Z" fill="#8BADD9" stroke="#8BADD9" stroke-width="4" stroke-linejoin="round"/></svg><div class="wrap"><div class="ilist">
-    <div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M8 3.75h10l5 5v17.5H8zM18 3.75v5h5M12 15h7M12 19.5h7" stroke="#143949" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Factura local en pesos</div><div class="idesc">Bel factura en Argentina, en pesos, al dólar oficial del Banco Nación (billete, tipo vendedor) del día de la factura. Se paga por transferencia, sin girar al exterior.</div></div>
     <div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M5 8.75h20v16.25H5zM5 13.75h20M10 5v5M20 5v5" stroke="#143949" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Un solo pago</div><div class="idesc"><b>2027:</b> al activar el colegio, en abril o mayo. <b>2028:</b> Tinta Fresca compra las licencias y paga en febrero de 2028, antes de la activación del 1 de marzo.</div></div>
     <div class="irow"><span class="ib"><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M11.25 13.75a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5zM3.75 25v-2.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V25M20 6.4a3.75 3.75 0 0 1 0 7.2M26.25 25v-2.5a5 5 0 0 0-3.75-4.8" stroke="#143949" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="iname">Cupo por colegio</div><div class="idesc">Tinta Fresca habilita las licencias y los profes no pueden pasarse del cupo. Las licencias se cotizan por alumno de secundaria del colegio.</div></div>
   </div></div></div>
 </section>
 
-<div class="wrap"><footer>Bel · Propuesta +Mate para Tinta Fresca, noviembre de 2026. Precios en dólares, por alumno, facturados en pesos al dólar oficial del Banco Nación (billete, tipo vendedor) del día de la factura. Los pesos de este documento usan el del 27-nov-2026 (ARS 1.625), redondeados a la centena. Las condiciones finales se recogen en el term sheet firmado.</footer></div>
+<div class="wrap"><footer>Bel · Propuesta +Mate para Tinta Fresca, noviembre de 2026. Precios en dólares, por alumno. Los pesos de este documento son una referencia al dólar oficial del Banco Nación (billete, tipo vendedor) del 27-nov-2026, ARS 1.625, redondeados a la centena. Las condiciones finales se recogen en el term sheet firmado.</footer></div>
 </main>
 <div class="pie"><div class="wrap"><b>BEL COMMUNITY</b><span>bel.community</span></div></div>
 
