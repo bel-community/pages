@@ -1061,6 +1061,10 @@ footer .foot-lang button{background:none;color:var(--white);opacity:.75;padding:
 footer .foot-lang button.on{background:none;color:var(--white);opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 @media (max-width:760px){.lang .lang-btn{height:40px;padding:0 10px}.lang .lang-btn .chev{display:none}}
+
+/* v4.15 · nombres de alumnos en cada grupo */
+.g-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.g-name{background:var(--beige);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1265,9 +1269,9 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
       <p class="sub center" data-ar="Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptás la clase para unos pocos: la organizás para todos, según dónde está cada uno.">Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptas la clase para unos pocos: la organizas para todos, según dónde está cada uno.</p>
     </div>
     <div class="groups">
-      <div class="group"><div class="g-top"><span class="tag tag-red">Grupo 1 · 9 alumnos</span></div><h3>Volver a enseñar</h3><p data-ar="Les faltan bases de años anteriores. Sabés exactamente quiénes son y qué tema no entendieron.">Les faltan bases de cursos anteriores. Sabes exactamente quiénes son y qué tema no entendieron.</p><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; se lo explicás solo a ellos. &lt;b&gt;La app:&lt;/b&gt; su ruta empieza por esa base."><b>Tú:</b> se lo explicas solo a ellos. <b>La app:</b> su ruta empieza por esa base.</div></div>
-      <div class="group"><div class="g-top"><span class="tag tag-yellow">Grupo 2 · 9 alumnos</span></div><h3>Practicar mucho más</h3><p data-ar="Tienen la base, pero todavía necesitan mucha más práctica en los temas de la prueba.">Tienen la base, pero todavía necesitan mucha más práctica en los temas del examen.</p><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; retomás la idea errónea más común. &lt;b&gt;La app:&lt;/b&gt; ejercicios de esos temas, sin que tengas que prepararlos."><b>Tú:</b> retomas la idea errónea más común. <b>La app:</b> ejercicios de esos temas, sin que tengas que prepararlos.</div></div>
-      <div class="group"><div class="g-top"><span class="tag tag-lime">Grupo 3 · 6 alumnos</span></div><h3>Ya lo domina</h3><p data-ar="Ya dominan los temas de la prueba. Es el momento de llevarlos más lejos.">Ya dominan los temas del examen. Es el momento de llevarlos más lejos.</p><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; un desafío o que ayuden a otros. &lt;b&gt;La app:&lt;/b&gt; lo que viene después."><b>Tú:</b> un reto o que ayuden a otros. <b>La app:</b> lo que viene después.</div></div>
+      <div class="group"><div class="g-top"><span class="tag tag-red">Grupo 1 · 9 alumnos</span></div><h3>Volver a enseñar</h3><p data-ar="Les faltan bases de años anteriores. Sabés exactamente quiénes son y qué tema no entendieron.">Les faltan bases de cursos anteriores. Sabes exactamente quiénes son y qué tema no entendieron.</p><div class="g-names" data-g="1"></div><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; se lo explicás solo a ellos. &lt;b&gt;La app:&lt;/b&gt; su ruta empieza por esa base."><b>Tú:</b> se lo explicas solo a ellos. <b>La app:</b> su ruta empieza por esa base.</div></div>
+      <div class="group"><div class="g-top"><span class="tag tag-yellow">Grupo 2 · 9 alumnos</span></div><h3>Practicar mucho más</h3><p data-ar="Tienen la base, pero todavía necesitan mucha más práctica en los temas de la prueba.">Tienen la base, pero todavía necesitan mucha más práctica en los temas del examen.</p><div class="g-names" data-g="2"></div><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; retomás la idea errónea más común. &lt;b&gt;La app:&lt;/b&gt; ejercicios de esos temas, sin que tengas que prepararlos."><b>Tú:</b> retomas la idea errónea más común. <b>La app:</b> ejercicios de esos temas, sin que tengas que prepararlos.</div></div>
+      <div class="group"><div class="g-top"><span class="tag tag-lime">Grupo 3 · 6 alumnos</span></div><h3>Ya lo domina</h3><p data-ar="Ya dominan los temas de la prueba. Es el momento de llevarlos más lejos.">Ya dominan los temas del examen. Es el momento de llevarlos más lejos.</p><div class="g-names" data-g="3"></div><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; un desafío o que ayuden a otros. &lt;b&gt;La app:&lt;/b&gt; lo que viene después."><b>Tú:</b> un reto o que ayuden a otros. <b>La app:</b> lo que viene después.</div></div>
     </div>
     <p class="g-src" data-ar="Grupos reales de un 1.º año de 24 alumnos, frente a una prueba de triángulos (noviembre de 2026).">Grupos reales de un 1.º de ESO de 24 alumnos, frente a un examen de triángulos (noviembre de 2026).</p>
   </div>
@@ -1481,6 +1485,17 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 <script src="videos-data.js"></script>
 <script src="i18n.js"></script>
 <script>
+// Nombres de alumnos de ejemplo para "Una clase, tres ritmos", típicos de cada país (9 · 9 · 6)
+window.BEL_NAMES={
+ es:[["Lucía","Hugo","Martina","Pablo","Sofía","Mateo","Daniela","Álvaro","Paula"],["Alejandro","Julia","Daniel","Valeria","Marcos","Carmen","Adrián","Sara","Javier"],["Manuel","Elena","David","Noa","Mario","Irene"]],
+ ca:[["Laia","Pol","Júlia","Arnau","Martina","Jan","Ona","Marc","Aina"],["Biel","Clàudia","Nil","Mariona","Oriol","Abril","Pau","Berta","Roger"],["Jordi","Carla","Èric","Mireia","Ferran","Núria"]],
+ ar:[["Valentina","Santiago","Martina","Benjamín","Catalina","Joaquín","Sofía","Thiago","Emma"],["Bautista","Isabella","Mateo","Delfina","Lautaro","Camila","Tomás","Olivia","Felipe"],["Juana","Facundo","Mía","Agustín","Lucía","Ignacio"]],
+ en:[["Emma","Liam","Olivia","Noah","Ava","Ethan","Sophia","Mason","Mia"],["Lucas","Isabella","Jackson","Harper","Aiden","Chloe","Logan","Ella","Caleb"],["Abigail","Wyatt","Grace","Owen","Zoe","Carter"]]
+};
+window.renderNames=function(c){var N=BEL_NAMES[c]||BEL_NAMES.es;document.querySelectorAll('.g-names').forEach(function(el){var g=+el.dataset.g-1;el.innerHTML=N[g].map(function(n){return '<span class="g-name">'+n+'</span>'}).join('')})};
+</script>
+
+<script>
 // Vídeos: se arman según el país; cada uno es el reproductor real (TikTok o YouTube)
 window.renderVideos=function(c){var r=document.getElementById('vrow');if(!r)return;var tc={azul:'#4074B5',navy:'#143949',pink:'#E8ADCA'};var play='<svg viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z"/></svg>';r.innerHTML=BEL_VIDEOS[c].map(function(x){return '<div class="vcard"><div class="vframe"><iframe src="'+belPlayer(x)+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="'+x.t+'"></iframe><span class="vtitle" style="color:'+(tc[x.c]||'#143949')+'">'+x.t+'</span></div><div class="vpills"><span class="vpill">'+x.h+'</span>'+(x.v?'<span class="vpill v">'+play+x.v+' vistas</span>':'')+'</div></div>'}).join('')};
 // El play es el del propio reproductor (así suena con voz). Al tocarlo, el foco pasa al iframe:
@@ -1518,6 +1533,7 @@ window.addEventListener('message',function(e){var d=e.data;if(typeof d==='string
     document.querySelectorAll('.country button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)});
     document.querySelectorAll('.lang-cur').forEach(function(e){e.textContent=c.toUpperCase()});document.querySelectorAll('.lang').forEach(function(d){d.classList.remove('open')});
     document.documentElement.lang={es:'es-ES',ar:'es-AR',en:'en-US',ca:'ca-ES'}[c];
+    if(window.renderNames)renderNames(c);
     if(window.renderVideos)renderVideos(base);
     if(window.__drawMap)window.__drawMap();
     try{history.replaceState(null,'',c==='es'?location.pathname:'#'+c)}catch(e){}
