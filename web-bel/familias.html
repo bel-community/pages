@@ -1454,6 +1454,25 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 /* Familias: píldora del GPS y etiquetas numeradas */
 .profes{position:relative;padding-bottom:150px}
 .p-k b{margin-right:2px}
+
+/* Familias · orden de colegios: rosa (partida) → liso → celeste (ruta) → lisos → panel azul → precios */
+#clases{background:var(--white)!important;background-image:none!important;padding:112px 0}
+#asi-funciona{background:var(--beige)!important}
+#profes{background:var(--white)!important;padding-bottom:112px}
+#resultados{background:var(--beige)!important;color:var(--navy);padding:112px 0}
+#resultados .p-panel{padding:64px}
+#resultados .t-head h2,#resultados .t-head .sub{color:var(--white)}
+.ruta-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1040px;margin:0 auto}
+.ruta-opt{background:var(--white);border-radius:32px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.ruta-opt .ro-tag{align-self:flex-start;border-radius:14px;padding:5px 12px;font-weight:700;font-size:13px}
+.ruta-opt h3{font-size:28px;line-height:1.15}
+.ruta-opt p{font-size:17px;line-height:1.45}
+.ruta-opt ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;margin-bottom:6px}
+.ruta-opt li{display:flex;gap:10px;align-items:baseline}
+.ruta-opt li .dot{flex:0 0 12px;height:12px;border-radius:6px}
+.ruta-opt .btn{align-self:flex-start;margin-top:auto}
+@media (max-width:980px){.ruta-two{grid-template-columns:1fr}}
+@media (max-width:760px){html .ruta-opt{padding:24px}html .ruta-opt h3{font-size:21px}html .ruta-opt p,html .ruta-opt li{font-size:15px}html #resultados .p-panel{padding:36px 20px}}
 </style>
 </head>
 </head>
@@ -1718,16 +1737,17 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="p-steps">
       <div class="p-step"><span class="p-n">01</span><span class="g3-ill" style="background:var(--yellow)"><img loading="lazy" decoding="async" src="img/ilus/destino.svg" alt=""></span><span class="k">El destino</span><h3>Su próximo examen</h3><p>Todo se ordena hacia esa fecha: qué temas entran y qué le falta para llegar.</p></div>
       <a class="p-step" href="#mapa"><span class="p-n">02</span><span class="g3-ill" style="background:var(--rosa)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><span class="k">El punto de partida</span><h3>El diagnóstico gratis</h3><p>En 15 minutos sabemos dónde está de verdad y dónde empieza lo que le cuesta.</p><span class="p-go">Ver cómo →</span></a>
-      <a class="p-step" href="#gratis"><span class="p-n">03</span><span class="g3-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><span class="k">La ruta</span><h3>Con la app o con un profe</h3><p>Practica gratis con vídeos y ejercicios en orden, o avanza con un profe que sigue su plan.</p><span class="p-go">Ver cómo →</span></a>
+      <a class="p-step" href="#ruta"><span class="p-n">03</span><span class="g3-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><span class="k">La ruta</span><h3>Con la app o con un profe</h3><p>Practica gratis con vídeos y ejercicios en orden, o avanza con un profe que sigue su plan.</p><span class="p-go">Ver cómo →</span></a>
     </div>
   </div>
 </section>
 
-<!-- 5 · Por qué suspende: el mapa -->
-<section class="sec diag2" id="mapa" style="background-color:var(--beige);background-image:none">
+<!-- 02 · El punto de partida (rosa con trama) -->
+<section class="sec p-sec p-rosa" id="mapa">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
   <div class="wrap">
     <div class="p-head">
-      <div><span class="p-k"><b>02</b>El punto de partida</span><h2 class="center">Por qué suspende de verdad</h2></div>
+      <div><span class="pin-chip"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt="">El punto de partida</span><h2 class="center">Por qué suspende de verdad</h2></div>
       <p class="sub center">En matemáticas cada tema se apoya en otros anteriores. Si falla uno de la base, todo lo de encima se cae. Por eso primero lo buscamos, con un diagnóstico gratis de 15 minutos.</p>
     </div>
     <div class="km-grid" style="grid-template-columns:1fr">
@@ -1752,36 +1772,69 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <span>15 minutos, desde el móvil. Sin tarjeta.</span>
     </div>
   </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z" style="fill:var(--beige)"/></svg>
 </section>
-
-<!-- 9 · La app para tu hijo (gratis) -->
-<section class="sec videos ruta-sec free" id="gratis">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+<!-- 02 · Así lo vive tu hijo (liso, entre las dos secciones con trama) -->
+<section class="sec p-sec" id="alumno">
   <div class="wrap">
     <div class="p-head">
-      <div><span class="p-k"><b>03</b>La ruta, sin coste</span><h2 class="center">Practica solo, gratis, con la app de Bel</h2></div>
-      <p class="sub center">Aunque no contrates clases. Para que sepas en qué punto está tu hijo y tenga con qué practicar.</p>
+      <div><span class="pin-chip"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt="">El punto de partida</span>
+      <h2>Así lo vive tu hijo</h2></div>
+      <p class="sub">15 minutos, en casa, desde el móvil, la tablet o el ordenador. Responde, dice cómo de seguro está y recibe su plan.</p>
     </div>
-    <div class="free-list">
-      <div class="fl"><span class="sit-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><div><h3>El diagnóstico</h3><p>15 minutos. Las veces que quiera, antes de cada examen.</p></div></div>
-      <div class="fl"><span class="sit-ill" style="background:var(--beige)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><div><h3>Su plan para practicar</h3><p>En orden: primero lo que más le cuesta.</p></div></div>
-      <div class="fl"><span class="sit-ill" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><div><h3>Más de 5.000 vídeos</h3><p>Cortos, de profes que explican con gracia.</p></div></div>
-    </div>
-    <div class="vrow" id="vrow"></div>
-    <div class="mid-cta">
-      <a class="btn btn-primary" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
-      <span>Desde el móvil, el ordenador o la tablet. Sin tarjeta.</span>
+    <div class="p-story">
+      <div class="ps-steps">
+        <div class="ps-step on" data-i="0"><span class="n">1</span><h3>Responde</h3><p>Preguntas cortas de su curso y de las bases que lo sostienen.</p><div class="shot-phone ps-inline"><img loading="lazy" decoding="async" src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"></div></div>
+        <div class="ps-step" data-i="1"><span class="n">2</span><h3>Dice cómo de seguro está</h3><p>Y por qué eligió esa respuesta. Así sabemos si es un despiste o una idea errónea.</p><div class="shot-phone ps-inline"><img loading="lazy" decoding="async" src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"></div></div>
+        <div class="ps-step" data-i="2"><span class="n">3</span><h3>Recibe su plan para practicar</h3><p>En orden: primero lo que más le cuesta, con los vídeos de cada paso. Y tú ves su resultado ese mismo día.</p><div class="shot-phone ps-inline"><img loading="lazy" decoding="async" src="img/pantalla-plan-rosa.png" data-ar-src="img/pantalla-plan-rosa-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden, con los vídeos de cada paso"></div></div>
+      </div>
+      <div class="ps-phone"><div class="shot-phone"><img loading="lazy" decoding="async" class="on" src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"><img loading="lazy" decoding="async" src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"><img loading="lazy" decoding="async" src="img/pantalla-plan-rosa.png" data-ar-src="img/pantalla-plan-rosa-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden, con los vídeos de cada paso"></div></div>
     </div>
   </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--lime)"/></svg>
 </section>
-
-<!-- 6 · Clases con contexto -->
-<section class="sec ctx grid-bg" id="clases">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--celeste)"/></svg>
+<!-- 03 · La ruta (celeste con trama): dos caminos -->
+<section class="sec p-sec p-celeste grid-bg" id="ruta">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+  <span id="gratis"></span>
   <div class="wrap">
     <div class="p-head">
-      <div><span class="p-k"><b>03</b>La ruta, con un profe</span><h2 class="center">Clases con contexto. Nunca improvisadas.</h2></div>
+      <div><span class="pin-chip ruta-chip"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt="">La ruta</span>
+      <h2>Dos maneras de recorrerla</h2></div>
+      <p class="sub">Las dos parten de su diagnóstico y van hacia su próximo examen. Tú eliges cómo.</p>
+    </div>
+    <div class="ruta-two">
+      <div class="ruta-opt">
+        <span class="ro-tag" style="background:var(--lime)">Gratis</span>
+        <h3>Solo, con la app de Bel</h3>
+        <p>Para que sepas en qué punto está y tenga con qué practicar, aunque no contrates clases.</p>
+        <ul>
+          <li><span class="dot" style="background:var(--rosa)"></span>Diagnóstico ilimitado, antes de cada examen</li>
+          <li><span class="dot" style="background:var(--yellow)"></span>Su plan para practicar, en orden</li>
+          <li><span class="dot" style="background:var(--celeste)"></span>Más de 5.000 vídeos cortos y ejercicios</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
+      </div>
+      <div class="ruta-opt">
+        <span class="ro-tag" style="background:var(--yellow)">Clases con contexto</span>
+        <h3>Con un profe que sigue su plan</h3>
+        <p>Para que apruebe el próximo examen y cierre los temas de atrás que lo hacen tropezar.</p>
+        <ul>
+          <li><span class="dot" style="background:var(--rosa)"></span>Su profe llega con el diagnóstico leído</li>
+          <li><span class="dot" style="background:var(--yellow)"></span>Un plan hasta su próximo examen</li>
+          <li><span class="dot" style="background:var(--lime)"></span>Un resumen para ti después de cada clase</li>
+        </ul>
+        <a class="btn btn-primary" href="#clases">Ver cómo son las clases</a>
+      </div>
+    </div>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z" style="fill:var(--white)"/></svg>
+</section>
+
+<!-- 03 · Clases con contexto (liso blanco) -->
+<section class="sec p-sec ctx" id="clases">
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="pin-chip ruta-chip"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt="">La ruta · con un profe</span><h2 class="center">Clases con contexto. Nunca improvisadas.</h2></div>
       <p class="sub center">El objetivo es que apruebe. Y para que apruebe este examen y el siguiente, su profe trabaja el tema del examen y los temas de atrás de los que depende.</p>
     </div>
     <div class="scene-wrap"><span class="scene"><img loading="lazy" decoding="async" src="img/ilus/destino.svg" alt="" style="width:28px;height:28px">Sol tiene examen de ecuaciones el jueves</span></div>
@@ -1809,11 +1862,9 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <span>Conoce a su profe gratis: 30 minutos, antes de pagar nada.</span>
     </div>
   </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--white)"/></svg>
 </section>
-
 <!-- 7 · Cómo funciona -->
-<section class="sec how" id="asi-funciona">
+<section class="sec p-sec how" id="asi-funciona">
   <div class="wrap how-grid">
     <div>
       <div class="sec-head" style="margin-bottom:36px">
@@ -1834,9 +1885,8 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     </div>
   </div>
 </section>
-
 <!-- 8 · Los profes y cómo explican -->
-<section class="sec profes" id="profes">
+<section class="sec p-sec profes" id="profes">
   <div class="wrap">
     <div class="sec-head pf-head">
       <div>
@@ -1864,13 +1914,16 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <article class="pf-card" data-f="selectividad examen"><img decoding="async" class="pf-av" src="img/profes/juliaf.jpg" alt="Julia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Julia</h3><span class="pf-cl">146 clases</span></div><span class="pf-fm">Estudia Física</span><p>“Desde hace 4 años doy clases de Física, Matemáticas y Química. Este año he preparado la selectividad.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">ESO y Bachillerato</span></div></div></article>
     </div>
     <p class="pf-note">¿Y si el profe no encaja con tu hijo? Te buscamos otro, sin coste.</p>
+    <div class="pf-vids">
+      <h3 class="pf-vt">Así explican los profes de Bel en redes</h3>
+      <div class="p-videos"><div class="vrow" id="vrow"></div></div>
+    </div>
   </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z" style="fill:var(--azul)"/></svg>
 </section>
-
 <!-- 10 · Reseñas -->
-<section class="sec testi grid-bg" id="resultados">
+<section class="sec p-sec testi" id="resultados">
   <div class="wrap">
+    <div class="p-panel">
     <div class="sec-head t-head">
       <div>
         <span class="p-k">Familias de Bel</span>
@@ -1889,12 +1942,12 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <div class="tq"><span class="qm">“</span><p class="q">¡Estoy muy contenta! Va muy bien en el cole: ha aprobado todos los exámenes.</p><p class="who"><b>Laura</b>Madre de José · 4.º primaria</p></div>
       <div class="tq"><span class="qm">“</span><p class="q">Lleva tiempo con Bel y termina las clases motivado.</p><p class="who"><b>Alejandra</b>Madre de Martín · 2.º ESO</p></div>
     </div></div>
+    </div>
   </div>
 </section>
-
 <!-- 11 · Precios -->
 <section class="sec precio grid-bg" id="precio">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--azul)"/></svg>
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
   <div class="wrap">
     <div class="p-head">
       <div><span class="p-k">Precios</span><h2>Precios claros</h2></div>
@@ -1931,6 +1984,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       </div>
     </div>
   </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z" style="fill:var(--beige)"/></svg>
 </section>
 
 <!-- 12 · Formulario -->
@@ -2016,14 +2070,14 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img decoding="async" src="img/deco/cierre-rosa.png" alt=""><img decoding="async" class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
 </section>
 
-<nav class="p-gps" aria-label="Pasos del GPS"><a href="#como-funciona"><b>01</b><span>El destino</span></a><a href="#mapa"><b>02</b><span>Punto de partida</span></a><a href="#gratis"><b>03</b><span>La ruta</span></a></nav>
+<nav class="p-gps" aria-label="Pasos del GPS"><a href="#como-funciona"><b>01</b><span>El destino</span></a><a href="#mapa"><b>02</b><span>Punto de partida</span></a><a href="#ruta"><b>03</b><span>La ruta</span></a></nav>
 <!-- Footer -->
 <footer>
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="index.html"><img loading="lazy" decoding="async" src="img/bel-logo.png" alt="Bel"></a><p>Detectamos las lagunas de cada alumno y las cerramos antes del examen.</p></div>
       <div><h4>Bel para</h4><ul><li><a href="index.html">Colegios</a></li><li><a href="academias.html">Academias</a></li><li><a href="familias.html">Familias</a></li></ul></div>
-      <div><h4>Familias</h4><ul><li><a href="#como-funciona">Cómo te ayuda Bel</a></li><li><a href="#gratis">La app gratis</a></li><li><a href="#clases">Clases particulares</a></li><li><a href="#precio">Precios</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Familias</h4><ul><li><a href="#como-funciona">Cómo te ayuda Bel</a></li><li><a href="#ruta">La app gratis</a></li><li><a href="#clases">Clases particulares</a></li><li><a href="#precio">Precios</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="https://app.belcommunity.com/legal#privacidad">Privacidad</a></li><li><a href="https://app.belcommunity.com/legal#cookies">Cookies</a></li><li><a href="https://app.belcommunity.com/legal#terminos">Aviso legal</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Bel Community · <a href="https://wa.me/34621190084" target="_blank" rel="noopener">WhatsApp +34 621 19 00 84</a> · <a href="mailto:contact@bel.community">contact@bel.community</a></span></div>
@@ -2164,7 +2218,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   if(root.classList.contains('p-static')){var k0=document.querySelector('#mapa .kmap');if(k0)k0.classList.add('in');return}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io=window.IntersectionObserver;
-  var sel='.p-head,.sec-head,.p-step,.sit-grid>.sit,.suena-foot,.scene-wrap,.cmp-col,.mid-cta,.s4,.how-phone,.pf-fs,.free-list>.fl,.pr-card,.timeline,.lead-form,.faq-list details,.cband,.pf-note';
+  var sel='.p-head,.sec-head,.p-step,.ruta-opt,.p-videos,.sit-grid>.sit,.suena-foot,.scene-wrap,.cmp-col,.mid-cta,.s4,.how-phone,.pf-fs,.free-list>.fl,.pr-card,.timeline,.lead-form,.faq-list details,.cband,.pf-note';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return els.indexOf(x)>-1});e.style.setProperty('--d',(Math.min(sib.indexOf(e),5)*0.09)+'s');e.setAttribute('data-rv','')});
   var ca=document.querySelector('.cierre-anim'),km=document.querySelector('#mapa .kmap');
@@ -2178,6 +2232,10 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
     var ric=window.requestIdleCallback||function(f){setTimeout(f,1200)};
     if(document.readyState==='complete')ric(prep);else addEventListener('load',function(){ric(prep)});
     var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();prep().then(function(){requestAnimationFrame(function(){ca.classList.add('in')})})}},{threshold:.35});co.observe(ca)}
+  // el alumno: el móvil cambia de pantalla según el paso (como colegios)
+  var steps=[].slice.call(document.querySelectorAll('.ps-step')),pimgs=[].slice.call(document.querySelectorAll('.ps-phone img'));
+  var so=new io(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;steps.forEach(function(x,j){x.classList.toggle('on',j===i)});pimgs.forEach(function(x,j){x.classList.toggle('on',j===i)})})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(x){so.observe(x)});
   // el mapa aparece pregunta por pregunta
   if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
     var ok=new io(function(es){if(es[0].isIntersecting){km.classList.add('in');ok.disconnect()}},{threshold:.3});ok.observe(km)}
@@ -2188,7 +2246,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
 (function(){
   var gps=document.querySelector('.p-gps');if(!gps||!window.IntersectionObserver)return;
   var links=[].slice.call(gps.querySelectorAll('a'));
-  var ids=['como-funciona','mapa','gratis','clases','asi-funciona','profes'],step=[0,1,2,2,2,2],vis={};
+  var ids=['como-funciona','mapa','alumno','ruta','clases','asi-funciona','profes'],step=[0,1,1,2,2,2,2],vis={};
   var go=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var cur=-1;ids.forEach(function(id,i){if(vis[id])cur=step[i]});gps.classList.toggle('show',cur>-1);links.forEach(function(a,i){a.classList.toggle('on',i===cur)})},{rootMargin:'-50% 0px -50% 0px'});
   ids.forEach(function(id){var el=document.getElementById(id);if(el)go.observe(el)});
 })();
