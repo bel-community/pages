@@ -1787,7 +1787,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       </div>
     </div>
   </div>
-  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img loading="lazy" decoding="async" src="img/deco/cierre-rosa.png" alt=""><img loading="lazy" decoding="async" class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
+  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img src="img/deco/cierre-rosa.png" alt=""><img class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
 </section>
 
 <!-- Descarga del case study -->
@@ -1990,7 +1990,13 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   })},{threshold:.15});
   els.forEach(function(e){o.observe(e)});
   var ca=document.querySelector('.cierre-anim');
-  if(ca){var ready=Promise.all([].map.call(ca.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):0}));var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();ready.then(function(){ca.classList.add('in')})}},{threshold:.35});co.observe(ca)}
+  // los Mats del cierre: se decodifican con tiempo (cuando el navegador está libre), nunca en medio del scroll
+  if(ca){var cimgs=[].slice.call(ca.querySelectorAll('img')),ready=null;
+    function dec(i){return new Promise(function(ok){function d(){(i.decode?i.decode():Promise.resolve()).then(ok,ok)}if(i.complete&&i.naturalWidth)d();else{i.addEventListener('load',d);i.addEventListener('error',ok)}})}
+    function prep(){return ready||(ready=Promise.all(cimgs.map(dec)))}
+    var ric=window.requestIdleCallback||function(f){setTimeout(f,1200)};
+    if(document.readyState==='complete')ric(prep);else addEventListener('load',function(){ric(prep)});
+    var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();prep().then(function(){requestAnimationFrame(function(){ca.classList.add('in')})})}},{threshold:.35});co.observe(ca)}
   // 2 · el mapa aparece pregunta por pregunta
   var km=document.querySelector('#mapa .kmap');
   if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
