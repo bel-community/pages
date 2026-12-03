@@ -1768,7 +1768,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <div class="ans"><p>Sigue su ruta en la app de Bel (iOS y Android): vídeos cortos de creators de matemáticas y ejercicios, en orden, empezando por lo que más le cuesta. Puede autoevaluarse antes de cada examen las veces que quiera.</p></div></details>
       <details><summary><span class="fi" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/familia.svg" alt=""></span><span class="q">¿Cómo se lo cobro a las familias?</span><span class="pm">+</span></summary>
         <div class="ans"><p>Como prefieras: puedes incluirlo en la matrícula o en la cuota mensual, como parte de tu servicio. Bel te factura 6 € por alumno al mes, con un mínimo de 10 alumnos.</p></div></details>
-      <details><summary><span class="fi" style="background:var(--yellow)"><img loading="lazy" decoding="async" src="img/ilus/bombilla.svg" alt=""></span><span class="q">¿Qué pasa después del mes gratis?</span><span class="pm">+</span></summary>
+      <details><summary><span class="fi" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/bombilla.svg" alt=""></span><span class="q">¿Qué pasa después del mes gratis?</span><span class="pm">+</span></summary>
         <div class="ans"><p>Decides tú. Si sigues, pagas 6 € por alumno al mes, sin permanencia. Si no, no pasa nada: no te pedimos tarjeta para empezar.</p></div></details>
       <details><summary><span class="fi" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/candado.svg" alt=""></span><span class="q">¿Qué pasa con los datos de los alumnos?</span><span class="pm">+</span></summary>
         <div class="ans"><p>Los datos son de la academia y solo se usan para el aprendizaje de cada alumno. No los vendemos ni los usamos para publicidad. Cumplimos el RGPD.</p><p>Cada profe ve solo sus alumnos, y cada familia, solo el informe de su hijo.</p></div></details>
@@ -1787,7 +1787,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       </div>
     </div>
   </div>
-  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img loading="lazy" decoding="async" src="img/deco/cierre-rosa.png" alt=""><img loading="lazy" decoding="async" class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
+  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img src="img/deco/cierre-rosa.png" alt=""><img class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
 </section>
 
 <!-- Descarga del case study -->
@@ -1990,7 +1990,13 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   })},{threshold:.15});
   els.forEach(function(e){o.observe(e)});
   var ca=document.querySelector('.cierre-anim');
-  if(ca){var ready=Promise.all([].map.call(ca.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):0}));var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();ready.then(function(){ca.classList.add('in')})}},{threshold:.35});co.observe(ca)}
+  // los Mats del cierre: se decodifican con tiempo (cuando el navegador está libre), nunca en medio del scroll
+  if(ca){var cimgs=[].slice.call(ca.querySelectorAll('img')),ready=null;
+    function dec(i){return new Promise(function(ok){function d(){(i.decode?i.decode():Promise.resolve()).then(ok,ok)}if(i.complete&&i.naturalWidth)d();else{i.addEventListener('load',d);i.addEventListener('error',ok)}})}
+    function prep(){return ready||(ready=Promise.all(cimgs.map(dec)))}
+    var ric=window.requestIdleCallback||function(f){setTimeout(f,1200)};
+    if(document.readyState==='complete')ric(prep);else addEventListener('load',function(){ric(prep)});
+    var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();prep().then(function(){requestAnimationFrame(function(){ca.classList.add('in')})})}},{threshold:.35});co.observe(ca)}
   // 2 · el mapa aparece pregunta por pregunta
   var km=document.querySelector('#mapa .kmap');
   if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
