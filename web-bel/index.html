@@ -1066,6 +1066,30 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 /* v4.15 · nombres de alumnos en cada grupo */
 .g-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
 .g-name{background:var(--beige);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:700}
+/* v4.16 · descarga del case study con mail */
+.case-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:var(--navy);text-decoration:none;font-size:15px}
+.case-link .ico{width:22px;height:22px;flex:none}
+.case-link b{text-decoration:underline;text-underline-offset:3px}
+.case-link:hover b{text-decoration-thickness:2px}
+.case-link.light{color:var(--white);margin-top:4px}
+.cs-modal{position:fixed;inset:0;z-index:100;background:rgba(20,57,73,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.cs-modal[hidden]{display:none}
+.cs-box{position:relative;background:var(--white);border-radius:28px;padding:32px;max-width:520px;width:100%;display:grid;gap:14px}
+.cs-box .tag{justify-self:start}
+.cs-box h3{font-family:"Roc";font-size:40px;line-height:.85;text-transform:uppercase}
+.cs-box>p{font-size:16px}
+.cs-x{position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:18px;border:0;background:var(--beige);font-size:22px;cursor:pointer;color:var(--navy)}
+#caseForm{display:grid;gap:12px}
+#caseForm label{display:grid;gap:6px;font-size:14px;font-weight:700}
+#caseForm .consent{display:flex;font-weight:400}
+#caseForm input:not([type=checkbox]),#caseForm select{font:inherit;font-weight:400;font-size:16px;color:var(--navy);background:var(--beige);border:2px solid transparent;border-radius:14px;padding:11px 14px;width:100%}
+#caseForm .bad{border-color:var(--red)!important}
+.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#caseForm .btn{justify-self:start}
+.cs-ok{background:var(--lime);border-radius:18px;padding:18px;display:grid;gap:4px}
+.cs-ok[hidden]{display:none}
+#caseForm.sent>:not(.f-ok){display:none}
+@media (max-width:760px){.cs-two{grid-template-columns:1fr}.cs-box{padding:24px}.cs-box h3{font-size:32px}}
 </style>
 </head>
 <body>
@@ -1103,6 +1127,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
         <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</a>
       </div>
       <p class="note"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.">Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.</span></p>
+      <a class="case-link" href="#" data-case><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b data-ar="Descargá el caso real de un colegio">Descarga el caso real de un colegio</b> · <span data-ar="PDF, 5 páginas">PDF, 5 páginas</span></span></a>
     </div>
     <div class="hero-visual">
       <div class="board">
@@ -1351,6 +1376,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     <div class="mid-cta">
       <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</a>
       <span data-ar="Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.">Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.</span>
+      <a class="case-link light" href="#" data-case><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b data-ar="Descargá el caso real de un colegio">Descarga el caso real de un colegio</b> · <span data-ar="PDF, 5 páginas">PDF, 5 páginas</span></span></a>
     </div>
   </div>
   </section>
@@ -1389,7 +1415,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
       </div>
     </div>
     <div class="lead-col">
-    <form class="lead-form" id="leadForm" data-form="Colegios" data-slack="#b2b">
+    <form class="lead-form" id="leadForm" data-form="Colegio interesado" data-slack="#b2b">
       <div class="f-row two">
         <label>Nombre y apellido<input name="Nombre" required autocomplete="name"></label>
         <label><span data-ar="Mail del colegio">Email del colegio</span><input name="Email" type="email" required autocomplete="email"></label>
@@ -1483,16 +1509,38 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   </div>
 </footer>
 
+<!-- Descarga del case study: pide el mail antes de bajar el PDF -->
+<div class="cs-modal" id="caseModal" hidden>
+  <div class="cs-box" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+    <button class="cs-x" type="button" aria-label="Cerrar">×</button>
+    <span class="tag" style="background:var(--yellow)">Caso real</span>
+    <h3 id="csTitle" data-ar="Descargá el caso de un colegio">Descarga el caso de un colegio</h3>
+    <p data-ar="De 17 a 7 lagunas en una semana: cómo un curso de 24 alumnos usó Bel antes de la prueba.">De 17 a 7 lagunas en una semana: cómo un curso de 24 alumnos usó Bel antes del examen.</p>
+    <form id="caseForm" data-form="Caso descargado · web de colegios" data-slack="#b2b">
+      <label><span data-ar="Tu mail">Tu email</span><input name="Email" type="email" required autocomplete="email" placeholder="nombre@colegio.es"></label>
+      <div class="cs-two">
+        <label><span>Colegio (opcional)</span><input name="Colegio" autocomplete="organization"></label>
+        <label><span>Tu rol (opcional)</span><select name="Rol"><option value="">Elige una opción</option><option>Profesor/a de matemáticas</option><option>Coordinación de matemáticas</option><option>Dirección</option><option>Otro</option></select></label>
+      </div>
+      <label class="consent"><input type="checkbox" required><span><span>Acepto que Bel me escriba sobre este caso y el piloto.</span> <a href="https://app.belcommunity.com/legal#privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+      <button class="btn btn-primary" type="submit" data-ar="Descargar el PDF">Descargar el PDF</button>
+      <p class="f-err" hidden>Revisa los campos marcados.</p>
+      <p class="f-err f-fail" hidden data-ar="No pudimos enviarlo. Probá de nuevo.">No pudimos enviarlo. Prueba de nuevo.</p>
+      <div class="cs-ok f-ok" hidden><b>¡Gracias! La descarga empieza ahora.</b><span>Si no empieza, <a href="#" class="cs-again">haz clic aquí</a>.</span></div>
+    </form>
+  </div>
+</div>
+
 <script src="bel.js?v=2"></script>
 <script src="videos-data.js"></script>
 <script src="i18n.js"></script>
 <script>
 // Nombres de alumnos de ejemplo para "Una clase, tres ritmos", típicos de cada país (9 · 9 · 6)
 window.BEL_NAMES={
- es:[["Lucía","Hugo","Martina","Pablo","Sofía","Mateo","Daniela","Álvaro","Paula"],["Alejandro","Julia","Daniel","Valeria","Marcos","Carmen","Adrián","Sara","Javier"],["Manuel","Elena","David","Noa","Mario","Irene"]],
+ es:[["Claudia","Hugo","Martina","Pablo","Sofía","Mateo","Daniela","Álvaro","Paula"],["Alejandro","Julia","Daniel","Valeria","Marcos","Carmen","Adrián","Sara","Javier"],["Manuel","Elena","David","Noa","Mario","Irene"]],
  ca:[["Laia","Pol","Júlia","Arnau","Martina","Jan","Ona","Marc","Aina"],["Biel","Clàudia","Nil","Mariona","Oriol","Abril","Pau","Berta","Roger"],["Jordi","Carla","Èric","Mireia","Ferran","Núria"]],
- ar:[["Valentina","Santiago","Martina","Benjamín","Catalina","Joaquín","Sofía","Thiago","Emma"],["Bautista","Isabella","Mateo","Delfina","Lautaro","Camila","Tomás","Olivia","Felipe"],["Juana","Facundo","Mía","Agustín","Lucía","Ignacio"]],
- en:[["Emma","Liam","Olivia","Noah","Ava","Ethan","Sophia","Mason","Mia"],["Lucas","Isabella","Jackson","Harper","Aiden","Chloe","Logan","Ella","Caleb"],["Abigail","Wyatt","Grace","Owen","Zoe","Carter"]]
+ ar:[["Valentina","Santiago","Martina","Benjamín","Catalina","Joaquín","Sofía","Thiago","Renata"],["Bruno","Isabella","Mateo","Delfina","Lautaro","Camila","Tomás","Olivia","Felipe"],["Juana","Facundo","Mía","Agustín","Abril","Ignacio"]],
+ en:[["Lily","Liam","Olivia","Noah","Ava","Ethan","Sophia","Mason","Mia"],["Lucas","Isabella","Jackson","Harper","Aiden","Chloe","Logan","Ella","Caleb"],["Abigail","Wyatt","Grace","Owen","Zoe","Carter"]]
 };
 window.renderNames=function(c){var N=BEL_NAMES[c]||BEL_NAMES.es;document.querySelectorAll('.g-names').forEach(function(el){var g=+el.dataset.g-1;el.innerHTML=N[g].map(function(n){return '<span class="g-name">'+n+'</span>'}).join('')})};
 </script>
@@ -1581,6 +1629,22 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   })}
   window.__drawMap=draw;window.addEventListener('load',draw);window.addEventListener('resize',draw);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+<script>
+// Descarga del caso de un colegio: el formulario lo envía bel.js (como todos); acá se abre la ventana y se baja el PDF del idioma de la página.
+(function(){
+  var m=document.getElementById('caseModal'),f=document.getElementById('caseForm');if(!m)return;
+  function pdf(){var c={'es-es':'es','es-ar':'ar','en-us':'en','ca-es':'ca'}[(document.documentElement.lang||'es-es').toLowerCase()]||'es';return 'case/bel-caso-'+c+'.pdf'}
+  function download(){var a=document.createElement('a');a.href=pdf();a.download='';document.body.appendChild(a);a.click();a.remove()}
+  function open(e){e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.Email.focus()},50)}
+  function close(){m.hidden=true;document.body.style.overflow=''}
+  document.querySelectorAll('[data-case]').forEach(function(a){a.addEventListener('click',open)});
+  m.querySelector('.cs-x').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+  m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
+  // bel.js guarda el formulario y avisa en #b2b; cuando lo marca como enviado (clase sent), baja el PDF.
+  new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 </body>
