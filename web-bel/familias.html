@@ -1,22 +1,2171 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bel para familias · próximamente</title>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js-anim");if(/static/.test(location.search))document.documentElement.classList.add("p-static")</script>
+<title>Bel para familias</title>
+<meta name="description" content="Bel para familias: la app gratis para saber dónde está tu hijo en matemáticas y clases particulares con contexto, con un plan hasta su próximo examen.">
 <style>
 @font-face{font-family:"Roc";src:url("fonts/RocGrotesk-CondensedBlack.otf") format("opentype");font-weight:900}
-@font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Regular.otf") format("opentype")}
+@font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Medium.otf") format("opentype");font-weight:500}
 @font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Bold.otf") format("opentype");font-weight:700}
-:root{--navy:#143949;--beige:#F7F3EC;--bg:#C7D574;--orange:#E08241}
+@font-face{font-family:"Verveine";src:url("fonts/VerveineRegular.TTF") format("truetype")}
+:root{
+  --navy:#143949;--cream:#F4EFE8;--beige:#F7F3EC;--white:#fff;--lime:#C7D574;--tq:#9FCBB9;
+  --orange:#E08241;--yellow:#F4D860;--pink:#E8ADCA;--rosa:#F4D7D2;--celeste:#8BADD9;--azul:#4074B5;
+  --red:#D44A30;--grey:#5A6A72;--line:#DCD5C9;
+  --wrap:1200px;--gut:120px;--r:24px;--bar:82px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Apercu",system-ui,sans-serif;color:var(--navy);background:var(--bg);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;text-align:center;
-background-image:linear-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.55) 1.5px,transparent 1.5px);background-size:30px 30px}
-img{height:40px;margin-bottom:40px}
-h1{font-family:"Roc";text-transform:uppercase;font-size:clamp(48px,9vw,88px);line-height:.85;margin-bottom:18px}
-p{font-size:18px;max-width:520px;margin:0 auto 28px}
-a.btn{display:inline-flex;height:56px;align-items:center;padding:0 28px;border-radius:28px;background:var(--orange);color:#fff;font-weight:700;text-decoration:none}
-</style></head><body>
-<img src="img/bel-logo.png" alt="Bel">
-<h1>Bel para familias</h1>
-<p>Estamos armando esta página: el diagnóstico gratis, la app con un plan para cada examen y las clases particulares con un profe de Bel que sigue el mapa de tu hijo.</p>
-<a class="btn" href="index.html">Volver a Bel para colegios</a>
+html{scroll-behavior:smooth}
+body{font-family:"Apercu",system-ui,sans-serif;color:var(--navy);background:var(--beige);font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[id]{scroll-margin-top:calc(var(--bar) + 24px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.roc{font-family:"Roc",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:0}
+h2{font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.01em}
+.sub{font-size:20px;max-width:720px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:40px;background:var(--white)}
+.sec{padding:112px 0;position:relative}
+.sec-head{display:grid;gap:16px;margin-bottom:56px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:28px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--orange);color:var(--white)}
+.btn-secondary{background:var(--white);color:var(--navy);border-color:var(--navy)}
+.btn-ghost{color:var(--navy);border-color:var(--navy)}
+.btn-sm{height:44px;padding:0 20px;font-size:15px}
+.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.55) 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px}
+.wave-top{position:absolute;left:0;right:0;top:-1px;height:72px;width:100%;display:block}
+.wave-bot{position:absolute;left:0;right:0;bottom:-1px;height:72px;width:100%;display:block}
+.wave-top path,.wave-bot path{fill:var(--beige)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.tag-red{background:var(--red);color:var(--white)}
+.tag-lime{background:var(--lime)}
+.tag-yellow{background:var(--yellow)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:30px;padding:7px 14px;font-weight:500;font-size:14px;white-space:nowrap}
+.pill svg{width:17px;height:17px}
+.src{font-size:14px;color:var(--grey);margin-top:20px}
+.ph{background:var(--rosa);border-radius:6px;padding:0 5px}
+/* pantallas reales */
+.shot-phone{border:3px solid var(--navy);border-radius:40px;overflow:hidden;background:var(--white)}
+.shot-phone img{width:100%}
+.shot-phone.baked{border:0;border-radius:0;background:none}
+
+/* 1 barra */
+.bar{position:sticky;top:0;z-index:30;background:var(--beige);border-bottom:1px solid rgba(20,57,73,.08)}
+.bar .wrap{display:flex;align-items:center;height:var(--bar);gap:36px}
+.bar .logo img{height:36px;width:auto}
+.bar nav{display:flex;gap:30px;align-items:center;font-weight:500;font-size:16px;flex:1;white-space:nowrap}
+.dd{position:relative}
+.dd-btn{background:none;border:0;font:inherit;color:var(--navy);display:flex;gap:4px;align-items:center;cursor:pointer;padding:28px 0}
+.dd-btn .chev{width:18px;height:18px;transition:transform .2s}
+.dd:hover .chev,.dd.open .chev{transform:rotate(180deg)}
+.dd-panel{display:none;position:absolute;top:100%;left:-18px;background:var(--white);border-radius:24px;padding:10px;box-shadow:6px 6px 0 var(--navy);min-width:380px;z-index:40;white-space:normal}
+.dd:hover .dd-panel,.dd.open .dd-panel{display:grid;gap:2px}
+.dd-item{display:flex;gap:14px;align-items:center;padding:10px 12px;border-radius:16px;text-decoration:none}
+.dd-item:hover{background:var(--beige)}
+.dd-item b{display:block;font-size:16px}
+.dd-item small{display:block;font-size:14px;color:var(--grey);font-weight:400}
+.wi.sm{width:52px;height:52px}
+.wi.sm img{width:46px;height:46px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.bar .acts{display:flex;gap:12px;align-items:center}
+.country{display:inline-flex;background:var(--cream);border-radius:30px;padding:4px}
+.country button{border:0;background:none;color:var(--navy);font:inherit;font-weight:700;font-size:13px;padding:7px 12px;border-radius:26px;cursor:pointer}
+.country button.on{background:var(--navy);color:var(--white)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:22px;border:2px solid var(--navy);background:none;align-items:center;justify-content:center;color:var(--navy);cursor:pointer}
+.menu{display:none}
+.focus-card{animation:focus 1.6s ease}
+@keyframes focus{0%,40%{box-shadow:0 0 0 4px var(--navy)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* 2 hero · lima a sangre con trama */
+.hero{background-color:var(--lime);padding:80px 0 150px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center}
+.hero h1{font-size:60px;margin:22px 0 24px;max-width:600px}
+.hero p.lead{font-size:20px;max-width:520px}
+.hero .ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.hero .note{margin-top:18px;font-size:15px;display:flex;gap:8px;align-items:center;font-weight:500}
+.hero-visual{position:relative;min-height:600px}
+/* tablero del profe */
+.board{background:var(--white);border-radius:24px;width:412px;box-shadow:8px 8px 0 var(--navy);position:relative;z-index:1;overflow:hidden}
+.board .win{display:flex;gap:7px;align-items:center;padding:14px 20px;background:var(--cream);font-size:13px;font-weight:500;color:var(--grey)}
+.board .win i{width:10px;height:10px;border-radius:5px;background:var(--line)}
+.board .win span{margin-left:10px}
+.board .b-in{padding:22px 24px 24px}
+.board .k{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.board .b-title{font-size:40px;margin:8px 0 14px}
+.board .pills{display:flex;gap:8px;flex-wrap:wrap}
+.board .pills .pill{background:var(--cream);font-size:13px;padding:6px 12px}
+.board .b-sec{font-weight:700;font-size:15px;margin:20px 0 4px}
+.board .b-hint{font-size:13px;color:var(--grey);margin-bottom:12px}
+.topic{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;margin-bottom:10px;font-size:14px;font-weight:500}
+.topic small{display:block;font-weight:400;color:var(--grey);font-size:12px}
+.seg{display:flex;gap:3px;height:22px}
+.seg i{border-radius:6px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:11px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--grey);margin-top:12px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+.board .tip{display:flex;gap:12px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--beige);font-size:14px;line-height:1.4}
+.board .tip img{width:40px;height:40px;flex:none}
+.hero-phone{position:absolute;right:-40px;top:130px;width:236px;height:500px;z-index:2;box-shadow:8px 8px 0 rgba(20,57,73,.3)}
+.hero .wave-bot path{fill:var(--beige)}
+
+/* 3 problema */
+.prob-grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:24px}
+.big-card{grid-row:span 2;background:var(--red);color:var(--white);border-radius:32px;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.big-card .roc{font-size:150px}
+.big-card p{font-size:26px;font-weight:700;line-height:1.25;max-width:480px;margin-top:20px}
+.big-card .src{color:var(--white);opacity:.85}
+.stat-card{background:var(--white);border-radius:32px;padding:36px 36px 32px}
+.stat-card .roc{font-size:96px;color:var(--azul)}
+.stat-card p{font-size:20px;line-height:1.35;margin-top:12px}
+
+/* 4 ciclo + países */
+.cycle{background:var(--celeste);padding-top:150px;padding-bottom:150px}
+.cycle-row{display:grid;grid-template-columns:repeat(5,1fr);position:relative;margin-top:8px}
+.cyc{text-align:center;padding:0 10px;position:relative}
+.cyc .n{width:96px;height:96px;border-radius:50%;background:var(--white);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.cyc .n svg{width:40px;height:40px;stroke-width:1.8}
+.cyc .num{font-family:"Roc";font-size:22px;position:absolute;top:-6px;left:-6px;width:36px;height:36px;border-radius:18px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;line-height:1}
+.cyc:not(:last-child)::after{content:"";position:absolute;top:48px;left:calc(50% + 58px);right:calc(-50% + 58px);border-top:3px dashed var(--navy)}
+.cyc h3{font-size:22px;font-weight:700;line-height:1.15;margin-bottom:8px}
+.cyc p{font-size:16px;line-height:1.4}
+.loop-note{margin:48px auto 0;display:flex;justify-content:center}
+.loop-note span{display:inline-flex;gap:10px;align-items:center;background:var(--white);border-radius:40px;padding:12px 22px;font-weight:700;font-size:16px}
+.countries-h{font-size:28px;font-weight:700;margin:96px 0 24px;text-align:center}
+.countries{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.country-card{background:var(--white);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.country-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.country-card .roc{font-size:48px}
+.country-card .score{text-align:right;font-size:13px;color:var(--grey);line-height:1.2}
+.country-card .score b{display:block;font-family:"Roc";font-size:40px;line-height:.85;color:var(--azul)}
+.country-card h3{font-size:20px;line-height:1.25}
+.country-card p{font-size:16px}
+.country-card .us{padding-top:14px;border-top:1.5px dashed var(--line);font-size:15px;font-weight:500}
+.vs{text-align:center;margin-top:24px;font-size:15px}
+
+/* 5 gps */
+.gps-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gps-card{background:var(--white);border-radius:32px;padding:36px;text-align:center}
+.gps-card .ill{width:168px;height:168px;border-radius:50%;margin:0 auto 24px;display:flex;align-items:center;justify-content:center}
+.gps-card .ill img{width:150px;height:150px}
+.gps-card .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.gps-card h3{font-family:"Roc";font-size:46px;line-height:.8;text-transform:uppercase;margin:10px 0 14px}
+.gps-card p{font-size:18px}
+
+/* 6 diagnóstico · pantallas reales */
+.diag{background-color:var(--pink);padding-top:150px;padding-bottom:150px}
+.diag-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:start}
+.dstep .shot-phone{max-width:300px;margin:0 auto;height:560px}
+.dstep .cap{max-width:300px;margin:24px auto 0;display:flex;gap:14px}
+.dstep .cap .n{font-family:"Roc";font-size:28px;line-height:1;width:44px;height:44px;border-radius:22px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.dstep .cap b{display:block;font-size:19px;line-height:1.2;margin-bottom:4px}
+.dstep .cap span{font-size:16px}
+.avail{padding-top:112px}
+.avail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.av{background:var(--white);border-radius:24px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.av .roc{font-size:40px}
+.av p{font-size:16px;color:var(--grey);flex:1}
+.av .go{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;border-top:1.5px dashed var(--line);padding-top:14px}
+.av:hover{box-shadow:6px 6px 0 var(--navy)}
+.avail-cta{display:flex;justify-content:center;margin-top:40px;gap:14px;flex-wrap:wrap}
+
+/* 7 vistas */
+.views{background:var(--tq);padding-top:150px;padding-bottom:150px}
+.views .sub{max-width:820px}
+.views-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.view{background:var(--white);border-radius:32px;padding:16px 16px 32px;display:flex;flex-direction:column}
+.view .shot{border-radius:22px;height:220px;margin-bottom:24px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.view .who{padding:0 16px}
+.view h3{font-size:24px;font-weight:700;margin:10px 0 8px}
+.view p{font-size:17px}
+.mini{background:var(--white);border-radius:18px 18px 0 0;width:78%;padding:16px 16px 0;font-size:12px;line-height:1.3}
+.mini .l{height:8px;border-radius:4px;background:var(--cream);margin:8px 0}
+.mini .h{font-weight:700;font-size:13px}
+.mini-img{width:64%;border:3px solid var(--navy);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;height:190px}
+
+/* vídeos (formato TikTok, se reproducen en la página) */
+.videos{background:var(--yellow);padding-top:150px;padding-bottom:150px;margin-top:112px}
+.videos .vpill{background:var(--white)}
+.videos .vpill.v{background:var(--beige)}
+.vrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.vframe{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy)}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vtitle{position:absolute;left:10px;right:10px;top:54px;z-index:2;pointer-events:none;font-family:"Roc",Impact,sans-serif;text-transform:uppercase;font-size:22px;line-height:.9;-webkit-text-stroke:6px #fff;paint-order:stroke fill;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:3px 3px 0}
+.vtitle{transition:opacity .4s}
+.vcard.playing .vtitle{opacity:0}
+.vpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vpill{display:inline-flex;align-items:center;gap:5px;max-width:100%;background:var(--white);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vpill.v{background:var(--cream)}
+.vpill svg{width:10px;height:10px;fill:var(--navy);flex:none}
+/* 8 para quién */
+.who-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.who-card{background:var(--white);border-radius:32px;padding:36px;display:flex;flex-direction:column;gap:16px}
+.who-card .tag{align-self:flex-start}
+.wi{width:96px;height:96px;border-radius:48px;display:flex;align-items:center;justify-content:center;flex:none}
+.wi img{width:84px;height:84px}
+.who-card h3{font-family:"Roc";font-size:56px;line-height:.8;text-transform:uppercase}
+.who-card p{font-size:17px;flex:1}
+.price{border-top:1.5px dashed var(--line);padding-top:18px}
+.price .from{font-size:14px;color:var(--grey)}
+.price .amt{font-family:"Roc";font-size:36px;line-height:.9;margin:4px 0 2px}
+.price .per{font-size:15px}
+.price .ref{font-size:14px;color:var(--grey)}
+.who-card .btn{align-self:stretch}
+.premium{margin-top:24px;background:var(--navy);color:var(--white);border-radius:32px;padding:32px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+.premium .tag{color:var(--navy)}
+.premium h3{font-size:24px;margin:8px 0 4px}
+.premium p{font-size:16px;opacity:.9}
+.premium .amt{font-family:"Roc";font-size:36px;line-height:.9;text-align:right}
+.premium .amt small{display:block;font-family:"Apercu";font-size:14px;text-transform:none;font-weight:400;opacity:.85}
+.premium .btn-secondary{border-color:var(--white)}
+.fx{display:flex;justify-content:flex-end;margin-top:20px;font-size:13px;color:var(--grey)}
+
+/* 9 un aula */
+.proof{background:var(--azul);color:var(--white);padding-top:150px;padding-bottom:112px}
+.proof .wave-bot path{fill:var(--lime)}
+.case{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;margin-bottom:72px}
+.case-card{background:var(--white);color:var(--navy);border-radius:32px;padding:40px}
+.case-card .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.case-card h3{font-size:26px;line-height:1.25;margin:8px 0 28px}
+.bar-row{margin-bottom:22px}
+.bar-row .lbl{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:8px}
+.bar-row .lbl b{font-family:"Roc";font-size:40px;line-height:.8}
+.bar-row .track{height:28px;border-radius:14px;background:var(--cream);overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:14px}
+.case-card .src{margin-top:8px}
+.case-txt .roc{font-size:120px}
+.case-txt p{font-size:20px;max-width:440px;margin-top:16px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.num-card{border-top:3px solid rgba(255,255,255,.6);padding-top:16px}
+.num-card .roc{font-size:56px}
+.num-card p{font-size:15px;margin-top:8px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{background:var(--white);color:var(--navy);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:24px}
+.quote q{font-size:20px;line-height:1.4;quotes:"“" "”";flex:1}
+.quote .by{display:flex;gap:14px;align-items:center}
+.quote .av{width:52px;height:52px;border-radius:26px;background:var(--cream);flex:none}
+.quote .by b{display:block;font-size:16px}
+.quote .by span{font-size:14px;color:var(--grey)}
+
+/* 10 empezar gratis */
+.start{background-color:var(--lime);padding-top:170px}
+.start-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.start h2{font-family:"Roc";font-size:96px;line-height:.8;text-transform:uppercase;font-weight:900}
+.start .sub{margin:24px 0 28px}
+.gets{display:grid;gap:20px;margin-bottom:36px}
+.gets li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:500}
+.chk{flex:none;width:28px;height:28px;border-radius:14px;background:var(--white);display:flex;align-items:center;justify-content:center;margin-top:-1px}
+.chk svg{width:16px;height:16px;stroke-width:3}
+.timeline{background:var(--white);border-radius:32px;padding:36px}
+.timeline .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:20px}
+.tdot{width:56px;height:56px;border-radius:28px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:"Roc";font-size:30px;line-height:1;position:relative;z-index:1}
+.tbody{padding:4px 0 28px}
+.tbody .when{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul)}
+.tbody b{display:block;font-size:19px;margin:2px 0}
+.tbody span{font-size:16px;color:var(--grey)}
+.tl-row{display:grid;grid-template-columns:56px 1fr;gap:18px;position:relative}
+.tl-row:not(:last-child)::before{content:"";position:absolute;left:26.5px;top:56px;bottom:0;border-left:3px dashed var(--navy)}
+
+/* 11 faq */
+.faq-list{max-width:960px;margin:0 auto;display:grid;gap:14px}
+details{background:var(--white);border-radius:24px;padding:20px 26px 20px 20px}
+summary{list-style:none;display:flex;gap:18px;align-items:center;font-weight:700;font-size:20px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary .fi{flex:none;width:72px;height:72px;border-radius:36px;display:flex;align-items:center;justify-content:center}
+summary .fi img{width:60px;height:60px}
+summary .q{flex:1}
+summary .pm{flex:none;width:36px;height:36px;border-radius:18px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary .pm{transform:rotate(45deg)}
+.ans{padding:14px 0 6px 90px;display:grid;gap:12px;font-size:17px;max-width:860px}
+.ans ul{padding-left:20px;display:grid;gap:6px}
+
+/* 12 cierre */
+.close{background-color:var(--yellow);padding:120px 0 0;overflow:hidden}
+.close-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.close h2{font-family:"Roc";font-size:120px;line-height:.8;text-transform:uppercase;font-weight:900}
+.close .sub{margin:24px 0 32px}
+.close .ctas{display:flex;gap:14px;flex-wrap:wrap;padding-bottom:120px}
+.close .mats{align-self:end;margin-bottom:-6px}
+
+/* footer */
+footer{background:var(--navy);color:var(--white);padding:72px 0 40px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.foot .logo img{height:40px;filter:brightness(0) invert(1)}
+.foot p{font-size:15px;opacity:.8;margin-top:16px;max-width:300px}
+.foot h4{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:10px;font-size:16px}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.2);margin-top:56px;padding-top:24px;font-size:14px;flex-wrap:wrap}
+footer .country{background:rgba(255,255,255,.12)}
+footer .country button{color:#fff}
+footer .country button.on{background:var(--white);color:var(--navy)}
+
+/* ============ responsive ============ */
+@media (max-width:1280px){.bar .acts .btn-ghost{display:none}}
+@media (max-width:1180px){
+  :root{--gut:40px}
+  .bar nav{gap:18px;font-size:15px}
+  .bar .acts .btn-ghost{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{min-height:560px}
+  .cycle-row{grid-template-columns:repeat(3,1fr);row-gap:40px}
+  .cyc:nth-child(3)::after{display:none}
+  .views-row{grid-template-columns:repeat(2,1fr)}
+  .vrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .bar nav{display:none}
+  .bar .logo{flex:1}
+  .menu-btn{display:flex}
+  .menu.open{display:grid;gap:4px;padding:8px var(--gut) 20px;background:var(--beige);border-top:1px solid rgba(20,57,73,.08)}
+  .menu a{text-decoration:none;font-weight:700;font-size:19px;padding:8px 0}
+  .mgroup{display:grid;padding:8px 0;border-bottom:1px solid rgba(20,57,73,.1)}
+  .mh{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding-top:6px}
+}
+@media (max-width:760px){
+  :root{--gut:16px;--bar:68px}
+  body{font-size:17px}
+  .sec{padding:72px 0}
+  .sec-head{margin-bottom:36px}
+  h2{font-size:32px}
+  .sub{font-size:18px}
+  .bar .wrap{gap:10px}
+  .bar .logo img{height:28px}
+  .bar .acts{gap:8px}
+  .bar .acts .btn-primary{display:none}
+  .country button{padding:6px 10px}
+  .hero{padding:40px 0 96px}
+  .hero h1{font-size:46px;margin:18px 0}
+  .eyebrow{border-radius:16px}
+  .hero p.lead{font-size:18px}
+  .hero .ctas .btn{width:100%}
+  .hero-visual{min-height:0}
+  .board{width:100%;box-shadow:6px 6px 0 var(--navy)}
+  .board .b-in{padding:18px}
+  .board .b-title{font-size:34px}
+  .topic{grid-template-columns:104px 1fr;gap:10px;font-size:13px}
+  .hero-phone{position:relative;top:auto;right:auto;width:220px;height:400px;margin:20px 0 0 auto}
+  .prob-grid,.gps-row,.views-row,.who-row,.quotes,.start-grid,.close-grid,.foot,.countries,.diag-row,.avail-grid,.case,.nums{grid-template-columns:1fr}
+  .big-card{grid-row:auto;padding:32px 28px;border-radius:28px}
+  .big-card .roc{font-size:96px}
+  .big-card p{font-size:21px}
+  .stat-card{padding:28px;border-radius:28px}
+  .stat-card .roc{font-size:76px}
+  .cycle,.views,.proof,.diag,.videos{padding-top:104px;padding-bottom:104px}
+  .videos{margin-top:72px}
+  .wave-top,.wave-bot{height:40px}
+  .cycle-row{grid-template-columns:1fr;row-gap:0}
+  .cyc{display:grid;grid-template-columns:72px 1fr;gap:4px 18px;text-align:left;padding:0 0 28px}
+  .cyc .n{width:72px;height:72px;margin:0;grid-row:span 2}
+  .cyc .n svg{width:30px;height:30px}
+  .cyc .num{width:30px;height:30px;font-size:18px}
+  .cyc h3{margin:8px 0 0;font-size:20px}
+  .cyc:not(:last-child)::after{display:block;top:80px;bottom:6px;left:35px;right:auto;border-top:0;border-left:3px dashed var(--navy)}
+  .cyc:nth-child(3)::after{display:block}
+  .countries-h{font-size:24px;margin-top:56px}
+  .country-card{padding:26px}
+  .gps-card,.who-card{padding:28px;border-radius:28px}
+  .gps-card h3{font-size:44px}
+  .gps-card .ill{width:140px;height:140px}
+  .gps-card .ill img{width:124px;height:124px}
+  .dstep .shot-phone{height:420px;max-width:250px}
+  .diag-row{gap:48px}
+  .avail{padding-top:72px}
+  .who-card h3{font-size:48px}
+  .premium{grid-template-columns:1fr;padding:28px;gap:18px}
+  .premium .amt{text-align:left}
+  .view .shot{height:190px}
+  .vrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .views-row{grid-template-columns:1fr}
+  .case{gap:32px;margin-bottom:48px}
+  .case-card{padding:28px}
+  .case-txt .roc{font-size:88px}
+  .nums{gap:20px}
+  .quote{padding:26px;border-radius:24px}
+  .quote q{font-size:18px}
+  .start-grid{gap:36px}
+  .start h2{font-size:64px}
+  .start .btn{width:100%}
+  .timeline{padding:26px}
+  summary{font-size:17px;gap:12px}
+  summary .fi{width:52px;height:52px}
+  summary .fi img{width:44px;height:44px}
+  details{padding:16px}
+  .ans{padding-left:0;font-size:16px}
+  .close{padding-top:72px}
+  .close h2{font-size:76px}
+  .close .ctas{padding-bottom:16px}
+  .close .ctas .btn{width:100%}
+  .close .mats{max-width:340px;margin:0 auto -6px}
+  .fx{justify-content:flex-start}
+}
+
+/* Decoración (exploración 2-dic-26) */
+.deco{position:absolute;pointer-events:none;display:block}
+.hero-grid{position:relative;z-index:2}
+.hero .wave-bot{z-index:3}
+.hero-mat{width:320px;left:calc(50% - 240px);bottom:-6px;z-index:1}
+.problem .sec-head{margin-bottom:140px}
+.prob-grid{position:relative}
+.prob-grid>div{position:relative;z-index:1}
+.problem-mat{width:200px;right:14px;top:-244px;z-index:0}
+.videos{overflow:hidden}
+.videos .wrap{position:relative;z-index:1}
+.v-pildoras{width:77px;left:30px;top:60px}
+.v-estrella{width:150px;right:-10px;top:70px}
+.v-doodle{width:240px;left:calc(50% + 269px);bottom:28px}
+.faq{overflow:hidden}
+.faq-destello{width:90px;left:calc(50% - 580px);top:110px}
+.faq-monito{width:202px;right:0;top:60px}
+.close{position:relative}
+.close-grid{grid-template-columns:1fr}
+.close .ctas{padding-bottom:210px}
+.close .cierre-mats{width:640px;right:max(0px,calc(50% - 720px));bottom:0}
+@media (max-width:980px){.hero-mat,.problem-mat,.faq-destello{display:none}.problem .sec-head{margin-bottom:36px}}
+@media (max-width:760px){
+  .faq-monito{display:none}
+  .v-pildoras{width:44px;left:12px;top:56px}.v-estrella{width:84px;top:48px}.v-doodle{width:150px;left:auto;right:16px;bottom:16px}
+  .close .ctas{padding-bottom:24px}
+  .close .cierre-mats{position:static;width:100%;max-width:420px;margin:0 0 0 auto}
+}
+
+/* ============ v2 (2-dic-26): Home solo para colegios ============ */
+.bar nav{gap:28px}
+.hero-visual .sticker{position:absolute;right:-40px;top:52px;z-index:3;font-family:"Roc";text-transform:uppercase;font-size:24px;line-height:.9;background:var(--pink);padding:12px 16px 9px;border-radius:14px;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--navy);max-width:220px}
+/* alcance */
+.reach{padding:8px 0 0}
+.reach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.reach-row>div{display:flex;gap:16px;align-items:center;background:var(--white);border-radius:24px;padding:20px 24px}
+.reach-row b{font-size:48px;line-height:.8;color:var(--azul);flex:none}
+.reach-row span{font-size:16px;line-height:1.3;font-weight:500}
+/* vaca morada */
+.cow{padding-bottom:40px}
+.cow-row{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cow-card{border-radius:32px;padding:40px 0 0 40px;display:grid;grid-template-columns:1fr 210px;gap:24px;overflow:hidden;align-items:end;min-height:520px}
+.cow-txt{display:flex;flex-direction:column;gap:14px;align-self:start;padding-bottom:40px}
+.cow-txt .tag{align-self:flex-start}
+.cow-txt h3{font-family:"Roc";font-size:48px;line-height:.85;text-transform:uppercase}
+.cow-txt p{font-size:17px}
+.cow-fact{display:flex;gap:14px;align-items:center;background:var(--white);border-radius:20px;padding:16px 18px;margin-top:6px}
+.cow-fact b{font-size:44px;line-height:.8;color:var(--red);flex:none}
+.cow-fact span{font-size:15px;line-height:1.3}
+.cow-phone{height:420px;border-bottom:0;border-radius:36px 36px 0 0;border-right:0}
+.cow-quote{background:var(--white);border-radius:20px;padding:16px 18px;font-weight:700;font-size:17px;line-height:1.3;margin-top:6px}
+.cow-quote span{display:block;font-weight:400;font-size:13px;color:var(--grey);margin-top:6px}
+.cow-thumbs{display:grid;gap:10px;align-self:stretch;padding:0 0 0 0;margin-top:-6px;position:relative}
+.cow-thumbs img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:18px 0 0 18px;border:3px solid var(--navy);border-right:0}
+.cow-thumbs img:nth-child(2){transform:translateX(-24px)}
+/* tensión */
+.problem .sec-head h2{max-width:900px}
+.stat-card.identity{background:var(--navy);color:var(--white)}
+.stat-card.identity p{font-size:22px;margin-top:0}
+.stat-card.identity .src{color:var(--white);opacity:.75}
+.stat-card .src{margin-top:12px}
+.big-card .roc{font-size:140px}
+/* tres ritmos */
+.rhythms{background:var(--celeste);padding-top:150px;padding-bottom:150px}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.group{background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.group .tag{font-size:12px}
+.group h3{font-family:"Roc";font-size:52px;line-height:.82;text-transform:uppercase;margin-top:6px}
+.group p{font-size:17px;flex:1}
+.g-do{border-top:1.5px dashed var(--line);padding-top:14px;font-size:16px}
+.videos{margin-top:0}
+#diagnostico .wave-bot path{fill:var(--yellow)}
+#videos>.wave-top{display:none}
+.g-src{text-align:center;margin-top:28px;font-size:15px}
+/* resultados */
+.proof{padding-top:112px;margin-top:-1px}
+.proof .sec-head h2{font-size:56px}
+.case{grid-template-columns:1.1fr 1fr;align-items:stretch;margin-bottom:40px}
+.case-card h3{margin:8px 0 20px}
+.case-side{display:grid;gap:28px;align-content:center}
+.case-side .num-card .roc{font-size:72px}
+.case-side .num-card p{font-size:18px}
+.quotes.two{grid-template-columns:repeat(2,1fr)}
+.honest{margin-top:40px;font-size:17px;max-width:760px;opacity:.95}
+/* piloto */
+.start{padding-top:150px}
+.start-head{max-width:820px;margin-bottom:48px}
+.stack{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.piece{background:var(--white);border-radius:24px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+.pn{flex:none;width:52px;height:52px;border-radius:26px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1}
+.piece b{display:block;font-family:"Roc";font-size:34px;line-height:.85;text-transform:uppercase;margin:4px 0 8px}
+.piece span{font-size:16px}
+.spots{margin-top:28px;font-size:16px;font-weight:500}
+/* formulario */
+.lead-sec{padding-top:112px}
+.lead-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+.lead-copy .sub{margin:20px 0 32px}
+.lead-form{background:var(--white);border-radius:32px;padding:36px;display:grid;gap:18px;box-shadow:8px 8px 0 var(--navy)}
+.f-row{display:grid;gap:8px;font-size:15px;font-weight:700;border:0}
+.f-row.two{grid-template-columns:1fr 1fr;gap:16px}
+.f-row.two>label{display:grid;gap:8px}
+.lead-form input:not([type=radio]):not([type=checkbox]),.lead-form select,.lead-form textarea{font:inherit;font-weight:400;font-size:16px;color:var(--navy);background:var(--beige);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{outline:none;border-color:var(--azul)}
+.lead-form .bad{border-color:var(--red)!important}
+.lead-form legend{margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:9px 14px;border-radius:30px;border:2px solid var(--navy);font-weight:500;font-size:15px;cursor:pointer}
+.chip input:checked+span{background:var(--navy);color:var(--white)}
+.chip input:focus-visible+span{outline:3px solid var(--azul);outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--grey)}
+.consent input{margin-top:3px;width:18px;height:18px;flex:none}
+.lead-form .btn{justify-self:start}
+.f-err{color:var(--red);font-weight:700;font-size:15px}
+.f-ok{background:var(--lime);border-radius:20px;padding:20px;display:grid;gap:6px}
+.f-ok[hidden],.f-err[hidden]{display:none}
+.lead-form.sent>*:not(.f-ok){display:none}
+.lead-form.sent .f-ok{display:grid}
+@media (max-width:1180px){.cow-row,.lead-grid{grid-template-columns:1fr}.hero-visual .sticker{right:auto;left:300px}}
+@media (max-width:760px){
+  .reach-row,.groups,.stack,.quotes.two,.f-row.two{grid-template-columns:1fr}
+  .reach-row{gap:12px}.reach-row b{font-size:40px}
+  .cow-card{grid-template-columns:1fr;padding:28px 28px 0;min-height:0}
+  .cow-txt{padding-bottom:0}.cow-txt h3{font-size:40px}
+  .cow-fact{flex-direction:column;align-items:flex-start;gap:8px}
+  .cow-phone{height:300px;width:220px;margin-left:auto;border-right:3px solid var(--navy)}
+  .cow-thumbs{grid-template-columns:repeat(3,1fr);margin:0 -28px 0 0;padding-bottom:28px}
+  .cow-thumbs img,.cow-thumbs img:nth-child(2){transform:none;border-radius:14px;border-right:3px solid var(--navy)}
+  .big-card .roc{font-size:96px}
+  .rhythms{padding-top:104px;padding-bottom:104px}
+  .group{padding:26px;border-radius:28px}.group h3{font-size:44px}
+  .proof .sec-head h2{font-size:38px}
+  .case-side .num-card .roc{font-size:56px}
+  .piece b{font-size:30px}
+  .lead-form{padding:24px;box-shadow:5px 5px 0 var(--navy)}
+  .lead-form .btn{width:100%}
+  .hero-visual .sticker{position:relative;left:auto;right:auto;top:auto;display:inline-block;margin-top:20px;font-size:20px}
+}
+
+/* v2.1 */
+button,input,select,textarea{font-family:inherit}
+.globo{position:absolute;z-index:4;background:var(--yellow);color:var(--navy);font-weight:500;font-size:19px;line-height:1.25;padding:14px 20px;border-radius:16px;max-width:240px}
+.globo .colita{position:absolute;left:30px;bottom:-26px;width:34px;height:28px}
+.globo .colita path{fill:var(--yellow)}
+.hero-mat{width:250px;left:calc(50% - 215px)}
+.hero{padding-bottom:230px}
+.hero-globo{left:calc(50% - 470px);bottom:150px}
+.hero-mat{bottom:20px}
+.hero-globo .colita{left:auto;right:-30px;bottom:6px;width:34px;height:30px}
+.stack{grid-template-columns:repeat(3,1fr);gap:24px}
+.piece{flex-direction:column;gap:14px;padding:32px;border-radius:32px}
+.piece .tag{align-self:flex-start;font-size:12px}
+.piece b{font-size:52px;line-height:.82;margin:4px 0 0}
+.piece span:not(.tag){font-size:18px}
+.spots{font-size:18px;font-weight:700;margin-top:32px;display:inline-block;background:var(--white);border-radius:30px;padding:12px 22px}
+.num-card p.small{font-size:15px;opacity:.85;margin-top:6px}
+@media (max-width:980px){.hero-globo{display:none}}
+@media (max-width:760px){.stack{grid-template-columns:1fr}.piece{padding:26px}.piece b{font-size:42px}.spots{border-radius:18px}}
+
+/* v2.2 */
+.problem .sec-head{margin-bottom:56px}
+.problem .sec-head h2,.problem .sec-head .sub{max-width:min(900px,calc(100% - 260px))}
+.proof{padding-bottom:112px}
+.start{padding-top:150px}
+@media (max-width:980px){.problem .sec-head h2,.problem .sec-head .sub{max-width:none}}
+
+/* v2.3 · tamaños calcados de headspace.com (2-dic-26): secciones 80–96 px, H2 40, cuerpo 18, títulos Roc de tarjeta ~36 */
+@media (min-width:761px){
+  .sec{padding:88px 0}
+  .sec-head{margin-bottom:40px;gap:12px}
+  h2{font-size:40px}
+  .sub{font-size:18px}
+  .hero{padding:64px 0 200px}
+  .hero h1{font-size:60px;margin:18px 0 20px}
+  .hero p.lead{font-size:18px}
+  .hero .ctas{margin-top:28px}
+  .hero-visual{min-height:540px}
+  .reach-row b{font-size:40px}
+  .reach-row>div{padding:16px 20px}
+  .cow{padding-bottom:24px}
+  .cow-card{min-height:440px;padding:32px 0 0 32px}
+  .cow-txt{padding-bottom:32px}
+  .cow-txt h3{font-size:38px}
+  .cow-phone{height:360px}
+  .cow-fact b{font-size:36px}
+  .problem .sec-head{margin-bottom:40px}
+  .big-card{padding:40px}
+  .big-card .roc{font-size:100px}
+  .big-card p{font-size:22px}
+  .stat-card{padding:28px 32px}
+  .stat-card .roc{font-size:72px}
+  .stat-card p,.stat-card.identity p{font-size:18px}
+  .problem-mat{width:170px;top:-206px}
+  .rhythms,.diag,.videos{padding-top:120px;padding-bottom:120px}
+  .group{padding:28px;border-radius:28px}
+  .group h3{font-size:38px}
+  .group p{font-size:16px}
+  .g-do{font-size:15px}
+  .gps-card{padding:28px}
+  .gps-card .ill{width:132px;height:132px;margin-bottom:18px}
+  .gps-card .ill img{width:116px;height:116px}
+  .gps-card h3{font-size:36px}
+  .gps-card p{font-size:16px}
+  .diag-row{max-width:1040px;margin:0 auto;gap:48px}
+  .dstep .shot-phone{height:560px;max-width:300px}
+  .dstep .cap{max-width:300px;margin-top:20px;gap:12px;line-height:1.35}
+  .dstep .cap .n{width:36px;height:36px;border-radius:18px;font-size:22px}
+  .dstep .cap b{font-size:18px;margin-bottom:2px}
+  .dstep .cap span{font-size:15px;display:block}
+  .proof{padding-top:88px;padding-bottom:96px}
+  .proof .sec-head h2{font-size:40px}
+  .case-card{padding:32px}
+  .case-card h3{font-size:20px}
+  .bar-row .lbl b{font-size:32px}
+  .bar-row .track{height:22px}
+  .case-side .num-card .roc{font-size:56px}
+  .case-side .num-card p{font-size:16px}
+  .quote{padding:28px}
+  .quote q{font-size:18px}
+  .honest{font-size:16px;margin-top:28px}
+  .start{padding-top:120px}
+  .start h2{font-size:64px}
+  .start-head{margin-bottom:32px}
+  .start .sub{margin:16px 0 0}
+  .piece{padding:28px;border-radius:28px}
+  .piece b{font-size:36px}
+  .piece span:not(.tag){font-size:16px}
+  .spots{font-size:16px;margin-top:24px}
+  .lead-sec{padding-top:88px}
+  .lead-copy .sub{margin:14px 0 24px}
+  .lead-form{padding:32px;gap:16px}
+  .timeline{padding:28px}
+  .tdot{width:44px;height:44px;font-size:24px}
+  .tl-row{grid-template-columns:44px 1fr}
+  .tl-row:not(:last-child)::before{left:20.5px;top:44px}
+  .tbody{padding-bottom:20px}
+  .tbody b{font-size:17px}
+  .tbody span{font-size:15px}
+  summary{font-size:18px}
+  summary .fi{width:56px;height:56px}
+  summary .fi img{width:48px;height:48px}
+  .ans{padding-left:74px;font-size:16px}
+  details{padding:16px 22px 16px 16px}
+  .close{padding-top:96px}
+  .close h2{font-size:80px}
+  .close .ctas{padding-bottom:170px}
+  .close .cierre-mats{width:520px}
+  footer{padding:56px 0 32px}
+}
+
+/* v2.4 · Dos cosas que solo hace Bel (alternativa B) */
+.cow-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.cow-card{position:relative;overflow:hidden;border-radius:32px;padding:40px;display:flex;flex-direction:column;gap:16px;min-height:0;align-items:stretch}
+.cow-card>*{position:relative;z-index:1}
+.cow-card .tag{align-self:flex-start}
+.cow-card h3{font-family:"Roc";font-size:44px;line-height:.85;text-transform:uppercase;max-width:440px}
+.cow-card>p{font-size:17px;max-width:460px}
+.diag-card{background:var(--pink)}
+.prac-card{background:var(--yellow);padding-bottom:0}
+.cow-card .deco{position:absolute;z-index:0}
+.cc-destello{width:120px;right:-26px;top:-26px}
+.cc-estrella{width:56px;right:150px;bottom:40px}
+.cc-monito{width:150px;right:-22px;bottom:20px}
+.cc-pildoras{width:70px;right:-14px;top:120px}
+.ans-card{background:var(--white);border-radius:22px;padding:16px 18px;display:grid;gap:12px;box-shadow:4px 4px 0 rgba(20,57,73,.12)}
+.ans-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.opt{display:inline-flex;gap:8px;align-items:center;background:var(--cream);border-radius:12px;padding:6px 12px;font-weight:700;font-size:17px}
+.opt small{font-size:12px;color:var(--grey)}
+.conf{display:inline-flex;gap:5px}
+.conf i{font-style:normal;width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.conf i.on{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.conf-l{font-size:14px;font-weight:700;color:var(--grey)}
+.ans-bot{display:flex;align-items:center;gap:12px;font-size:15px}
+.ans-bot .tag{flex:none}
+.cc-fact{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:6px}
+.cc-fact b{font-size:44px;line-height:.8;color:var(--red);flex:none}
+.cc-fact span{font-size:15px;max-width:260px}
+.creators{display:flex;flex-wrap:wrap;gap:8px}
+.cpill{display:inline-flex;gap:8px;align-items:center;background:var(--white);border-radius:20px;padding:7px 13px;font-weight:700;font-size:13px}
+.cpill b{font-weight:400;color:var(--grey)}
+.cc-phone{margin:12px auto 0;width:300px;height:330px;overflow:hidden}
+.cc-phone img{width:100%;display:block}
+@media (max-width:1180px){.cow-row{grid-template-columns:1fr}}
+@media (max-width:760px){.cow-card{padding:26px}.prac-card{padding-bottom:0}.cow-card h3{font-size:38px}.cc-phone{width:240px;height:280px}.conf i{width:26px;height:26px}.cc-destello{width:90px}}
+
+@media (max-width:760px){.stack{grid-template-columns:minmax(0,1fr)}.piece{min-width:0}.piece b{font-size:32px;overflow-wrap:anywhere}.cc-monito,.cc-estrella{display:none}}
+
+/* v2.5 · tarjetas más cortas y el dato dentro del ejemplo */
+.cow-card{padding:32px;gap:12px}
+.prac-card{padding-bottom:0}
+.cow-card h3{font-size:38px}
+.cow-card>p{font-size:16px;line-height:1.4}
+.ans-card{padding:12px 16px;gap:8px;border-radius:18px}
+.conf i{width:26px;height:26px;font-size:12px;border-radius:7px}
+.opt{font-size:15px;padding:4px 10px}
+.ans-bot{font-size:14px}
+.ans-data{display:flex;align-items:center;gap:10px;border-top:1.5px dashed var(--line);padding-top:8px;font-size:14px}
+.ans-data b{flex:none;background:var(--rosa);color:var(--red);font-weight:700;border-radius:20px;padding:3px 10px;font-size:14px}
+.cc-phone{width:250px;height:250px;margin-top:6px}
+.cc-destello{width:96px;right:-22px;top:-22px}
+.cc-monito{width:120px;right:-18px;bottom:14px}
+.cc-estrella{display:none}
+.cpill{padding:5px 11px;font-size:12px}
+.creators{gap:6px}
+@media (max-width:760px){.cow-card{padding:24px}.prac-card{padding-bottom:0}.cc-phone{width:220px;height:220px}}
+
+/* v2.6 · móvil: teléfono del hero centrado y menos aire abajo */
+@media (max-width:980px){.hero{padding-bottom:110px}}
+@media (max-width:760px){.hero{padding-bottom:72px}.hero-phone{margin:24px auto 0}}
+
+/* v2.7 · hero como lo corrigió Josefina en Figma (Hero v2 · para corregir): tablero alineado al texto, Mat chico saliendo del móvil, globo apuntándole */
+.hv-mat,.hv-globo{display:none}
+@media (min-width:981px){
+  .hero{padding:100px 0 140px}
+  .hero-visual{min-height:518px}
+  .board{margin:0 0 0 -20px}
+  .hero-phone{top:118px;right:-20px}
+  .hv-mat{display:block;position:absolute;z-index:1;width:222px;right:-30px;top:-45px}
+  .hv-globo{display:block;left:auto;right:-118px;top:-92px;width:186px;max-width:none;font-size:18px;line-height:1.3;padding:14px 20px;border-radius:4px}
+  .hv-globo .colita{left:22px;right:auto;bottom:-24px;width:34px;height:28px;transform:none}
+}
+@media (min-width:981px) and (max-width:1180px){.hero-visual{margin-top:110px}}
+
+/* v2.8 · frases de profes en globos, sin nombre */
+.voices{margin-top:8px;display:grid;gap:18px}
+.voices-k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.bubbles{display:flex;flex-wrap:wrap;gap:22px 18px;align-items:flex-start;justify-content:space-between}
+.bub{position:relative;background:var(--bg);color:var(--navy);font-weight:500;font-size:18px;line-height:1.35;padding:16px 22px;border-radius:20px;flex:1 1 260px;max-width:360px;margin-bottom:14px}
+.bub::after{content:"";position:absolute;bottom:-16px;left:28px;border-style:solid;border-width:16px 18px 0 0;border-color:var(--bg) transparent transparent transparent}
+.bub.r::after{left:auto;right:28px;border-width:16px 0 0 18px}
+.bub:nth-child(2){margin-top:34px}.bub:nth-child(3){margin-top:8px}.bub:nth-child(4){margin-top:40px}
+@media (max-width:760px){.bub{font-size:16px;max-width:none}.bub:nth-child(n){margin-top:0}}
+
+/* v2.9 · tarjetas de "Dos cosas" más bajas: sin monito, Ceci a la derecha y las pills encima */
+@media (min-width:761px){
+  .prac-card{padding-bottom:32px}
+  .prac-card>h3,.prac-card>p{max-width:300px}
+  .prac-card .creators{max-width:430px;position:relative;z-index:3}
+  .prac-card .cpill{box-shadow:3px 3px 0 rgba(20,57,73,.15)}
+  .cc-phone{position:absolute;right:28px;top:110px;width:210px;height:auto;margin:0;z-index:2}
+  .cc-pildoras{display:none}
+}
+
+/* v2.10 · título práctica en 2 líneas, creators en una columna */
+@media (min-width:761px){
+  .prac-card>h3{max-width:none}
+  .prac-card>p{max-width:290px}
+  .prac-card .creators{flex-direction:column;align-items:flex-start;max-width:none}
+  .cc-phone{top:150px}
+}
+
+/* v3 · mapa de conocimientos */
+.km-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-bottom:64px}
+.kk{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:14px}
+.kmap{background:var(--white);border-radius:28px;padding:28px 32px;position:relative}
+.kn{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;position:relative;padding-bottom:18px}
+.kn:not(:nth-last-child(2))::before{content:"";position:absolute;left:19px;top:40px;bottom:-2px;border-left:2.5px dashed var(--line)}
+.kmark{width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;z-index:1}
+.kn.bad .kmark{background:var(--red);color:#fff}
+.kn.ok .kmark{background:var(--lime)}
+.kbox{border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;gap:2px}
+.kbox b{font-size:17px}
+.kbox small{font-size:14px;color:var(--grey)}
+.klvl{font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul)}
+.kn.gap .kbox{border-color:var(--red);background:var(--rosa);box-shadow:4px 4px 0 var(--red)}
+.kn.gap .kbox::after{content:"LAGUNA";position:absolute;right:14px;top:-10px;background:var(--red);color:#fff;font-weight:700;font-size:11px;letter-spacing:.08em;padding:3px 9px;border-radius:12px}
+.kn.ok{margin-left:54px}
+.kn.ok .kbox{border-style:dashed}
+.klegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--grey);margin-top:4px}
+.klegend span{display:inline-flex;gap:6px;align-items:center}
+.klegend i{width:12px;height:12px;border-radius:6px;display:inline-block}
+.okd{background:var(--lime)}.badd{background:var(--red)}.gapd{background:var(--rosa);border:2px solid var(--red)}
+.kcompare{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.kc-test{background:var(--cream);border-radius:28px;padding:24px 32px;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center}
+.kc-test .kk{grid-column:1/-1;margin-bottom:6px}
+.kc-test b{font-size:64px;line-height:.8;color:var(--grey)}
+.kc-test p{font-size:17px}
+.kc-bel{background:var(--white);border-radius:28px;padding:24px 32px;box-shadow:6px 6px 0 var(--navy)}
+.kc-bel ol{list-style:none;counter-reset:k;display:grid;gap:12px;margin-bottom:18px}
+.kc-bel li{counter-increment:k;position:relative;padding-left:42px;font-size:16px;line-height:1.4;min-height:30px}
+.kc-bel li::before{content:counter(k);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:15px;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.kstates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kstates span{border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.3}
+.kstates b{display:block;font-size:14px}
+.km-h{text-align:center;font-size:24px;font-weight:700;margin-bottom:32px}
+.courses{margin-top:56px;text-align:center}
+.crow{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.crow span{font-family:"Roc";text-transform:uppercase;font-size:26px;line-height:1;background:var(--white);border-radius:16px;padding:12px 18px 9px}
+.courses p{font-size:16px}
+@media (max-width:980px){.km-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.kmap,.kc-bel,.kc-test{padding:22px}.kstates{grid-template-columns:repeat(2,1fr)}.kn.ok{margin-left:0}.crow span{font-size:20px}}
+
+/* v3.1 · mapa de conceptos (ejemplo de Sol: ecuaciones y signos) */
+.km-grid{grid-template-columns:1fr;gap:20px}
+.kmap{padding:28px 32px 24px}
+.kmap-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kcanvas{position:relative;width:680px;height:400px;margin:0 auto}
+.band{position:absolute;left:0;right:0;border-radius:14px}
+.band span{position:absolute;left:14px;top:10px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.b1{top:0;height:130px}.b2{top:130px;height:132px;background:var(--cream)}.b3{top:262px;height:138px}
+.klines{position:absolute;inset:0;width:100%;height:100%}
+.klines path{stroke:var(--navy);stroke-width:1.6;fill:none}
+.cn{position:absolute;width:200px;min-height:64px;background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:9px 12px;display:grid;gap:4px;box-shadow:3px 3px 0 rgba(20,57,73,.12)}
+.cn b{font-size:15px;line-height:1.2}
+.cn .ex{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--grey)}
+.cn.gap{background:#FBE9A6;border-width:2.5px;box-shadow:4px 4px 0 var(--navy)}
+.gap-tag{position:absolute;left:18px;bottom:-34px;background:var(--yellow);border:2px solid var(--navy);border-radius:8px;padding:3px 10px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.ord,.ordl{position:absolute;right:-10px;top:-10px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--celeste);border:2px solid var(--navy);font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ordl{position:static;min-width:20px;height:20px;font-size:10px}
+.m{font-style:normal;width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:none}
+.m.bad{background:var(--red);color:#fff}.m.ok{background:var(--lime);color:var(--navy)}
+.klegend{justify-content:flex-start;margin-top:16px}
+.kcap{font-size:13px;color:var(--grey);margin-top:8px}
+.kcompare{grid-template-columns:1fr 2fr;grid-template-rows:auto;align-items:stretch}
+.kc-test{grid-template-columns:1fr;align-content:center}
+@media (max-width:980px){.kcompare{grid-template-columns:1fr}}
+@media (max-width:760px){.kmap{padding:20px 16px}}
+
+@media (min-width:1181px){
+  .km-grid{grid-template-columns:744px 1fr}
+  .kcompare{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .kc-test{grid-template-columns:auto 1fr}
+  .kstates{grid-template-columns:repeat(2,1fr)}
+}
+.klegend,.kcap{max-width:680px;margin-left:auto;margin-right:auto}
+
+.km-grid>*,.kmap{min-width:0}
+.kswipe{display:none;font-size:13px;font-weight:700;color:var(--azul);margin-top:8px}
+@media (max-width:760px){.kswipe{display:block}}
+
+/* v3.2 · sin sombras, color de la paleta, una sola card de comparación */
+@media (min-width:1181px){.km-grid{grid-template-columns:1fr}.kcompare{grid-template-columns:1fr auto 2fr}.kstates{grid-template-columns:repeat(4,1fr)}}
+.kcompare{display:grid;grid-template-columns:1fr auto 2fr;gap:0;background:var(--white);border-radius:28px;padding:28px 32px;align-items:stretch}
+.kc-test,.kc-bel{background:none;box-shadow:none;border-radius:0;padding:0}
+.kc-test{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.kc-test b{font-size:72px;color:var(--navy)}
+.kc-test p{font-size:18px}
+.kc-vs{position:relative;margin:0 32px;display:flex;align-items:center;justify-content:center}
+.kc-vs::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed var(--line)}
+.kc-vs span{position:relative;background:var(--white);font-weight:700;font-size:13px;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;padding:8px 0}
+.cn{box-shadow:none}
+.cn.gap{background:var(--yellow);border-width:2px;box-shadow:none}
+.gap-tag{background:var(--white)}
+.klegend{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:13px;color:var(--navy);border-top:1.5px dashed var(--line);padding-top:14px;margin-top:20px}
+.klegend>span{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.klegend .m{width:18px;height:18px}
+.ordl{position:static;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:0;padding:0;border-radius:10px;background:var(--celeste);border:1.5px solid var(--navy);font-size:10px;font-weight:700;font-style:normal}
+.gapl{width:20px;height:14px;border-radius:4px;background:var(--yellow);border:1.5px solid var(--navy);display:inline-block}
+@media (max-width:980px){.kcompare{grid-template-columns:1fr}.kc-vs{margin:20px 0;height:20px}.kc-vs::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:2px dashed var(--line)}.kc-vs span{padding:0 10px}}
+@media (max-width:760px){.kcompare{padding:22px}.kstates{grid-template-columns:repeat(2,1fr)}}
+
+.klegend i.m{width:18px;height:18px;border-radius:9px}
+.klegend i.ordl{width:20px;height:20px;border-radius:10px}
+.klegend i.gapl{width:22px;height:14px;border-radius:4px}
+
+/* v3.3 · mapa más ancho, líneas calculadas, leyenda con iconos Lucide (set de RECURSOS › Icons) */
+.kcanvas{width:100%;min-width:880px;height:430px}
+.b1{height:150px}.b2{top:150px;height:150px}.b3{top:300px;height:130px}
+.cn{width:24%;min-width:200px}
+.klines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.klines line{stroke:var(--navy);stroke-width:1.6}
+.cn .m{width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.cn .m svg,.lg svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.m.ok,.lg.ok{background:var(--lime);color:var(--navy)}
+.m.bad,.lg.bad{background:var(--red);color:#fff}
+.lg.seq{background:var(--celeste);color:var(--navy)}
+.lg.gap{background:var(--yellow);color:var(--navy)}
+.lg.seq svg,.lg.gap svg{stroke-width:2.4}
+.klegend2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding-top:18px;border-top:1.5px dashed var(--line)}
+.klegend2>span{display:inline-flex;align-items:center;gap:10px;background:var(--beige);border-radius:30px;padding:6px 14px 6px 6px;font-size:14px;font-weight:500}
+.lg{width:28px;height:28px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lg svg{width:15px;height:15px}
+.kcap{max-width:none;margin-top:12px}
+
+/* v3.4 · barra por cliente: Colegios · Academias · Familias */
+.bar nav{gap:32px}
+.bar nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* v3.5 · desafía a todos: sube si le va bien, baja si le cuesta */
+.kboth{background:var(--navy);color:var(--white);border-radius:28px;padding:28px 32px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px 32px;align-items:start}
+.kboth .kk{color:var(--white);opacity:.7}
+.kb-head h3{font-family:"Roc";text-transform:uppercase;font-size:38px;line-height:.85}
+.kb-dir{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.kb-ico{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--navy)}
+.kb-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.kb-dir b{display:block;font-size:18px;margin-bottom:4px}
+.kb-dir p{font-size:15px;line-height:1.4;opacity:.9}
+.kb-foot{grid-column:1/-1;border-top:1.5px dashed rgba(255,255,255,.3);padding-top:14px;font-weight:700;font-size:17px}
+@media (max-width:980px){.kboth{grid-template-columns:1fr}}
+@media (max-width:760px){.kboth{padding:22px}.kb-head h3{font-size:32px}}
+
+/* v4 · orden nuevo: hero → creators → problema → mapa → tres ritmos → alumno → vídeos */
+.creators-strip{padding:20px 0 0}
+.cs-in{display:flex;align-items:center;gap:20px 28px;flex-wrap:wrap;background:var(--white);border-radius:24px;padding:18px 24px}
+.cs-txt{display:flex;align-items:center;gap:14px;max-width:300px}
+.cs-txt b{font-size:44px;line-height:.8;color:var(--azul);flex:none}
+.cs-txt span{font-size:15px;line-height:1.3;font-weight:500}
+.cs-pills{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.cs-pills .cpill{text-decoration:none;background:var(--beige);transition:background .15s}
+.cs-pills .cpill:hover{background:var(--yellow)}
+.cs-go{font-weight:700;font-size:15px;color:var(--azul);text-decoration:none;white-space:nowrap}
+.cs-go:hover{text-decoration:underline}
+.problem{padding-top:72px}
+.gps-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.gps-chips>span{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:30px;padding:6px 16px 6px 6px;font-size:15px}
+.gps-chips img{width:34px;height:34px;border-radius:17px;background:var(--beige)}
+#diagnostico .wave-bot path{fill:var(--celeste)}
+.rhythms>.wave-top{display:none}
+.rhythms{padding-top:104px}
+.alumno{background:var(--beige)}
+#videos>.wave-top{display:block}
+.videos{margin-top:0}
+@media (max-width:760px){.cs-in{padding:16px}.cs-txt{max-width:none}.problem{padding-top:56px}}
+
+.cs-pills .cpill,.cs-pills .cpill b{white-space:nowrap}
+@media (max-width:760px){.cs-pills{flex-basis:100%}.cs-pills .cpill{font-size:12px}}
+
+/* v4.1 · franja de creators: centrada, en lima, cifra grande arriba */
+.cs-in{flex-direction:column;align-items:center;text-align:center;gap:18px;background:var(--lime);border-radius:28px;padding:28px 32px}
+.cs-txt{flex-direction:column;gap:6px;max-width:none}
+.cs-txt b{font-size:64px;color:var(--navy)}
+.cs-txt span{font-size:17px;font-weight:500}
+.cs-pills{justify-content:center;flex:none;max-width:1000px}
+.cs-pills .cpill{background:var(--white);font-size:14px;padding:8px 14px}
+.cs-pills .cpill:hover{background:var(--yellow)}
+.cs-go{color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){.cs-in{padding:22px 16px}.cs-txt b{font-size:52px}.cs-pills .cpill{font-size:12px;padding:6px 11px}}
+
+.cs-pills{max-width:none}
+@media (min-width:1181px){.cs-pills{flex-wrap:nowrap}}
+@media (min-width:761px) and (max-width:1180px){.cs-pills{max-width:700px}}
+
+/* v4.2 · el GPS vuelve como cabecera del diagnóstico */
+.gps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:64px}
+.g3{background:var(--white);border-radius:28px;padding:24px;display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}
+.g3-ill{width:104px;height:104px;border-radius:52px;display:flex;align-items:center;justify-content:center}
+.g3-ill img{width:92px;height:92px}
+.g3 .k{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.g3 h3{font-family:"Roc";font-size:30px;line-height:.85;text-transform:uppercase;margin:6px 0 8px}
+.g3 p{font-size:15px;line-height:1.4}
+.km-head{text-align:center;max-width:760px;margin:0 auto 32px}
+.km-head h3{font-size:28px;font-weight:700;line-height:1.2;margin-bottom:10px}
+.km-head p{font-size:17px}
+@media (max-width:1180px){.gps3{grid-template-columns:1fr}}
+@media (max-width:760px){.g3{grid-template-columns:80px 1fr;padding:18px}.g3-ill{width:80px;height:80px}.g3-ill img{width:70px;height:70px}.km-head h3{font-size:22px}}
+
+/* v4.3 · franja de creators acotada al ancho del contenido */
+.creators-strip{padding:20px var(--gut) 0}
+.creators-strip .cs-in{max-width:var(--wrap);margin:0 auto}
+
+/* v4.4 · GPS (rosa con trama) y diagnóstico en su propia sección rosa claro */
+.gps-sec{padding-bottom:120px}
+.gps-sec .gps3{margin-bottom:0}
+.diag2{background:var(--rosa);padding-top:72px;padding-bottom:150px;position:relative}
+.diag2 .wave-bot path{fill:var(--celeste)}
+.pin-chip{display:inline-flex;align-items:center;gap:10px;align-self:center;margin:0 auto;background:var(--white);border-radius:30px;padding:5px 16px 5px 5px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.pin-chip img{width:34px;height:34px;border-radius:17px;background:var(--rosa)}
+#diagnostico .wave-bot path{fill:var(--rosa)}
+
+/* v4.5 · GPS en beige y con tarjetas que llevan a su sección; la ruta en celeste */
+.gps-sec{background:none;padding:72px 0 96px}
+.g3-link{text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s;position:relative}
+.g3-link:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--navy)}
+.g3-go{display:inline-block;margin-top:8px;font-weight:700;font-size:14px;color:var(--azul)}
+.diag2{padding-top:150px}
+.ruta-sec{background:var(--celeste)}
+.ruta-sec .deco{display:none}
+.ruta-chip img{background:var(--celeste)}
+.ruta-sec .vpill{background:var(--white)}
+.ruta-sec .vpill.v{background:var(--beige)}
+
+/* v4.6 · trama crema clarita en las dos secciones clave: el diagnóstico y la ruta */
+.diag2,.ruta-sec{background-image:linear-gradient(rgba(247,243,236,.75) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(247,243,236,.75) 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px}
+.ruta-sec{background-color:var(--celeste)}
+.diag2{background-color:var(--rosa)}
+
+/* v4.7 · trama de la ruta: fina y en azul intermedio, para que el título se lea */
+.ruta-sec{background-image:linear-gradient(rgba(64,116,181,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(64,116,181,.22) 1px,transparent 1px)}
+
+/* v4.8 · banda de creators compacta en lima (Figma › banda compacta v2 › 6) */
+.cband-sec{padding:24px var(--gut) 0}
+.cband{max-width:1166px;margin:0 auto;background:var(--lime);border-radius:28px;padding:20px 32px;display:flex;align-items:center;gap:32px}
+.cb-left{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--navy);flex:none}
+.cb-covers{display:flex}
+.cb-covers img{width:48px;height:68px;object-fit:cover;border-radius:10px;border:2px solid var(--lime);margin-left:-14px}
+.cb-covers img:first-child{margin-left:0}
+.cb-num{display:flex;flex-direction:column;gap:2px}
+.cb-num b{font-size:52px;line-height:.85}
+.cb-num span{font-size:14px;font-weight:500}
+.cb-num u{font-size:14px;font-weight:700;text-decoration:none}
+.cb-left:hover u{text-decoration:underline}
+.cb-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cpill2{display:inline-flex;gap:5px;align-items:center;background:var(--white);border-radius:20px;padding:6px 11px;font-weight:700;font-size:13px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.cpill2 b{font-weight:400;color:var(--grey)}
+.cpill2:hover{background:var(--yellow)}
+@media (max-width:980px){.cband{flex-direction:column;align-items:flex-start;gap:18px}}
+@media (max-width:760px){.cband-sec{padding:16px var(--gut) 0}.cband{padding:18px}.cpill2{font-size:12px}}
+
+/* v4.9 · banda de creators en celeste (guiño a la ruta) y trama de la ruta un poco más gruesa */
+.cband{background:var(--celeste)}
+.cb-covers img{border-color:var(--celeste)}
+.ruta-sec{background-image:linear-gradient(rgba(64,116,181,.24) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(64,116,181,.24) 1.5px,transparent 1.5px)}
+
+/* v4.10 · botones a mitad de página y contacto directo */
+.mid-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:48px;text-align:center}
+.mid-cta span{font-size:15px;font-weight:500}
+.proof .mid-cta span{color:var(--white)}
+.lead-col{display:grid;gap:16px;align-content:start}
+.f-direct{font-size:16px;text-align:center}
+.f-direct a{font-weight:700}
+
+/* v4.11 · contacto directo en pastillas · preguntas frecuentes sobre blanco */
+.f-direct{display:grid;justify-items:center;gap:10px;text-align:center}
+.f-direct>span{font-size:15px;font-weight:500;color:var(--grey)}
+.fd-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.fd-pill{display:inline-flex;align-items:center;gap:10px;background:var(--white);border-radius:30px;padding:6px 18px 6px 6px;text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;transition:background .15s}
+.fd-pill:hover{background:var(--cream)}
+.fd-pill b{font-weight:400;color:var(--grey)}
+.fd-pill i{width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;color:var(--navy)}
+.fd-pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.faq{background:var(--white)}
+.faq details{background:var(--beige)}
+.faq summary .pm{background:var(--white)}
+
+/* v4.12 · contacto directo dentro de la tarjeta del formulario */
+.lead-form .f-direct{border-top:1.5px dashed var(--line);padding-top:18px;margin-top:4px;justify-items:stretch;text-align:left}
+.lead-form .fd-pills{justify-content:flex-start}
+.lead-form .fd-pill{background:var(--beige)}
+.lead-form .fd-pill:hover{background:var(--cream)}
+
+/* v4.13 · el problema sobre blanco (con la banda de creators), el GPS queda en beige */
+.hero .wave-bot path{fill:var(--white)}
+.cband-sec{background:var(--white)}
+.problem{background:var(--white);padding-bottom:140px}
+.problem .stat-card:not(.identity){background:var(--beige)}
+
+.cb-num .cb-pre{font-size:14px;font-weight:700;margin-bottom:2px}
+
+/* v4.14 · selector de país e idioma: un botón como "Entrar" con menú; en el pie, enlaces de texto */
+.lang .lang-btn{height:44px;padding:0 14px;border:2px solid var(--navy);border-radius:22px;gap:6px;font-weight:700;font-size:15px}
+.lang .lang-btn .ico{width:18px;height:18px}
+.lang .lang-btn .chev{width:16px;height:16px}
+.lang .lang-panel{left:auto;right:0;min-width:220px;padding:8px;background:var(--white);border-radius:20px}
+.lang .lang-panel.country{display:none;background:var(--white);border-radius:20px;padding:8px}
+.lang:hover .lang-panel,.lang.open .lang-panel{display:grid;gap:2px}
+.lang .lang-panel button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;font-size:15px;background:none;color:var(--navy)}
+.lang .lang-panel button small{font-weight:400;color:var(--grey);font-size:13px}
+.lang .lang-panel button:hover:not([disabled]){background:var(--beige)}
+.lang .lang-panel button.on{background:var(--beige)}
+.lang .lang-panel button[disabled]{opacity:.45;cursor:default}
+.foot-lang{background:none!important;padding:0;gap:4px}
+footer .foot-lang button{background:none;color:var(--white);opacity:.75;padding:4px 8px;font-weight:500}
+footer .foot-lang button.on{background:none;color:var(--white);opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+footer .foot-lang button[disabled]{opacity:.4;cursor:default}
+@media (max-width:760px){.lang .lang-btn{height:40px;padding:0 10px}.lang .lang-btn .chev{display:none}}
+
+/* v4.15 · nombres de alumnos en cada grupo */
+.g-names{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.g-name{background:var(--beige);border-radius:20px;padding:4px 11px;font-size:13px;font-weight:700}
+
+/* v4.16 · descarga del case study con mail */
+.case-link{display:inline-flex;align-items:center;gap:10px;margin-top:14px;color:var(--navy);text-decoration:none;font-size:15px}
+.case-link .ico{width:22px;height:22px;flex:none}
+.case-link b{text-decoration:underline;text-underline-offset:3px}
+.case-link:hover b{text-decoration-thickness:2px}
+.case-link.light{color:var(--white);margin-top:4px}
+.cs-modal{position:fixed;inset:0;z-index:100;background:rgba(20,57,73,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.cs-modal[hidden]{display:none}
+.cs-box{position:relative;background:var(--white);border-radius:28px;padding:32px;max-width:520px;width:100%;display:grid;gap:14px}
+.cs-box .tag{justify-self:start}
+.cs-box h3{font-family:"Roc";font-size:40px;line-height:.85;text-transform:uppercase}
+.cs-box>p{font-size:16px}
+.cs-x{position:absolute;right:16px;top:14px;width:36px;height:36px;border-radius:18px;border:0;background:var(--beige);font-size:22px;cursor:pointer;color:var(--navy)}
+#caseForm{display:grid;gap:12px}
+#caseForm label{display:grid;gap:6px;font-size:14px;font-weight:700}
+#caseForm .consent{display:flex;font-weight:400}
+#caseForm input:not([type=checkbox]),#caseForm select{font:inherit;font-weight:400;font-size:16px;color:var(--navy);background:var(--beige);border:2px solid transparent;border-radius:14px;padding:11px 14px;width:100%}
+#caseForm .bad{border-color:var(--red)!important}
+.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#caseForm .btn{justify-self:start}
+.cs-ok{background:var(--lime);border-radius:18px;padding:18px;display:grid;gap:4px}
+.cs-ok[hidden]{display:none}
+#caseForm.sent>:not(.f-ok){display:none}
+@media (max-width:760px){.cs-two{grid-template-columns:1fr}.cs-box{padding:24px}.cs-box h3{font-size:32px}}
+
+/* Hero · ejercicio del diagnóstico en la ficha (3-dic-26) */
+.board .ejer{margin-top:16px;padding:12px 16px 14px;border-radius:16px;background:var(--beige)}
+.board .ej-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.board .ej-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 6px;font-weight:700;font-size:22px;white-space:nowrap}
+.board .ej-a{background:var(--red);color:#fff;border-radius:40px;padding:1px 12px;font-size:19px}
+.board .ej-pill{margin-left:auto;background:var(--rosa);border-radius:40px;padding:3px 10px;font-size:12px;font-weight:700}
+.board .ej-r{font-size:14px;line-height:1.4}
+@media (min-width:981px){
+  .hero{padding-top:72px}
+  .hv-globo{top:-62px}
+}
+@media (min-width:1400px){
+  .board{width:452px;margin-left:-28px}
+  .hv-globo{right:-96px}
+}
+/* El móvil pisa el borde del tablero: las filas y el ejercicio terminan antes del móvil */
+@media (min-width:1181px){
+  .hero-visual{container-type:inline-size}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(608px - 100cqw + 12px))}
+}
+@media (min-width:1400px){
+  .hero-phone{right:10px}
+  .hv-mat{right:0}
+  .hv-globo{right:-66px}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(658px - 100cqw))}
+}
+
+/* ===== Propuesta de orden (3-dic-26) ===== */
+.p-sec{background:var(--beige);padding:112px 0}
+/* trama: toda sección de color pleno la lleva; las beige y blancas, no */
+.p-rosa{background-image:linear-gradient(rgba(247,243,236,.75) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(247,243,236,.75) 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px}
+.p-celeste{background-image:linear-gradient(rgba(64,116,181,.24) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(64,116,181,.24) 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px}
+.p-lime{background-image:linear-gradient(rgba(255,255,255,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.55) 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px}
+.p-rosa{background-color:var(--rosa);padding:150px 0}
+.p-celeste{background-color:var(--celeste);padding:150px 0}
+#faq.p-sec{background:var(--white)}
+.p-head{display:grid;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center;margin-bottom:56px}
+.p-head h2{max-width:1040px}
+.p-head .sub{max-width:720px}
+.p-head .pin-chip{margin-bottom:4px}
+.p-head.light .sub{color:var(--white);opacity:.85}
+.p-k{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.p-k b{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--navy);color:var(--white);letter-spacing:0;font-size:14px}
+.p-head.light .p-k b{background:var(--white);color:var(--azul)}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;margin-top:150px}
+#problema .p-head{align-items:start}
+.p-two .problem-mat{top:-252px;right:40px}
+.p-stat{position:relative;z-index:1;background:var(--white);border-radius:32px;padding:44px;display:flex;flex-direction:column;gap:16px}
+.p-stat .roc{font-size:104px;color:var(--azul);white-space:nowrap}
+.p-stat.red{background:var(--red);color:var(--white)}
+.p-stat.red .roc{color:var(--white)}
+.p-stat p{font-size:22px;font-weight:700;line-height:1.3;max-width:460px}
+.p-stat .src{margin-top:auto}
+.p-stat.red .src{color:var(--white);opacity:.85}
+.p-identity{font-size:22px;max-width:780px;margin-top:40px}
+.p-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.p-step{position:relative;background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:transform .25s ease, box-shadow .25s ease}
+a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.10)}
+.p-step .p-n{position:absolute;top:28px;right:32px;font-family:"Roc";font-size:44px;line-height:.8;color:var(--line)}
+.p-step .g3-ill{width:88px;height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.p-step .g3-ill img{width:60px;height:60px}
+.p-step .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.p-step h3{font-size:26px;line-height:1.15}
+.p-step p{font-size:17px;flex:1}
+.p-go{font-weight:700;font-size:16px;margin-top:6px}
+#mapa .kmap{background:var(--white);border-radius:32px;padding:32px}
+.p-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+#mapa .kcompare{margin-top:24px}
+#alumno .p-head{margin-bottom:24px}
+.board .ej-q{align-items:center}
+.board .ej-a{background:none;color:var(--azul);font-family:"Verveine",cursive;font-weight:400;font-size:30px;line-height:1;padding:0 2px;border-radius:0;transform:rotate(-3deg);display:inline-block}
+.board .ej-x{width:30px;height:30px;fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round;margin-left:-2px;transform:rotate(4deg)}
+.p-card{background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.p-card .kb-ico{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.p-card .kb-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.p-card h3{font-size:24px;line-height:1.15}
+.p-card p{font-size:17px}
+.p-card .kstates{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.p-card .kstates span{border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.2}
+.p-card .kstates b{display:block;font-size:14px}
+.p-sub-head{display:grid;justify-items:center;text-align:center;gap:10px;margin:104px 0 40px}
+.p-h3{font-size:32px;line-height:1.15}
+.p-sub-head p{font-size:18px;max-width:620px}
+.p-story{display:grid;grid-template-columns:1fr minmax(0,380px);gap:80px;align-items:start}
+.ps-step{min-height:62vh;display:grid;grid-template-columns:52px 1fr;column-gap:20px;align-content:center;opacity:.3;transition:opacity .5s ease}
+.ps-step.on{opacity:1}
+.ps-step .n{grid-row:span 2;font-family:"Roc";font-size:28px;width:52px;height:52px;border-radius:26px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.ps-step h3{font-size:36px;line-height:1.1}
+.ps-step p{font-size:20px;margin-top:10px;max-width:460px}
+.ps-inline{display:none}
+.ps-phone{position:sticky;top:calc(50vh - 300px)}
+.ps-phone .shot-phone{position:relative;height:600px}
+.ps-phone img{position:absolute;inset:0;width:100%;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .55s ease,transform .55s ease}
+.ps-phone img.on{opacity:1;transform:none}
+#ruta .group h3{font-family:inherit;font-size:28px;line-height:1.15;text-transform:none}
+#ruta .g-src{margin-top:16px;font-size:14px;color:var(--grey)}
+.p-videos .vpill{background:var(--white)}
+.p-panel{background:var(--azul);color:var(--white);border-radius:40px;padding:72px}
+.p-panel .case{margin-bottom:56px}
+.p-panel .p-head{margin-bottom:48px}
+.p-panel .voices{margin-bottom:32px}
+.p-incl{list-style:none;display:grid;gap:10px;margin:28px 0}
+.p-incl li{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:20px;padding:14px 18px;font-size:17px}
+.p-incl .tag{font-size:11px;flex:none}
+.p-spots{margin-top:20px;font-weight:700;font-size:16px}
+#pedir .lead-copy h2{margin-bottom:12px}
+#faq .faq-destello{display:none}
+
+/* progreso del GPS, fijo abajo */
+.p-gps{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--navy);box-shadow:0 10px 30px rgba(20,57,73,.25);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.p-gps.show{transform:translate(-50%,0)}
+.p-gps a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:24px;color:var(--white);font-weight:700;font-size:14px;text-decoration:none;opacity:.6;transition:background .3s,opacity .3s,color .3s}
+.p-gps a b{font-family:"Roc";font-size:18px;line-height:.8}
+.p-gps a.on{background:var(--white);color:var(--navy);opacity:1}
+.cierre-anim{aspect-ratio:1280/790;height:auto}
+.cierre-anim img{position:absolute;left:0;top:0;width:100%;height:100%}
+.js-anim .cierre-anim .cm-mats{transform:translateY(102%);transition:transform 1.2s cubic-bezier(.2,.9,.3,1.08)}
+.cierre-anim.in .cm-mats{transform:none}
+@media (max-width:760px){.cierre-anim{position:relative!important}}
+/* modo estático (?static): para capturas y Figma */
+.p-static [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+.p-static .ps-step{min-height:0;opacity:1;margin-bottom:48px}
+.p-static .p-story{grid-template-columns:1fr}
+.p-static .ps-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.p-static .ps-step{grid-template-columns:44px 1fr;align-content:start}
+.p-static .ps-step h3{font-size:26px}.p-static .ps-step p{font-size:17px}
+.p-static .ps-phone{display:none}
+.p-static .ps-inline{display:block;grid-column:1/-1;max-width:300px;height:560px;margin-top:24px}
+.p-static .p-gps{display:none}
+.p-static #mapa .cn{opacity:1;transform:none}
+.p-static .cierre-anim .cm-mats{transform:none!important;transition:none}
+.p-static .hero .ej-a,.p-static .hero .ej-x path{animation:none}
+/* animaciones */
+[data-rv]{opacity:0;transform:translateY(20px);transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+.hero .seg{transform-origin:left center;animation:pgrow 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .topic:nth-of-type(2) .seg{animation-delay:.15s}.hero .topic:nth-of-type(3) .seg{animation-delay:.3s}.hero .topic:nth-of-type(4) .seg{animation-delay:.45s}.hero .topic:nth-of-type(5) .seg{animation-delay:.6s}
+@keyframes pgrow{from{transform:scaleX(0)}}
+.js-anim .hero .ej-a{animation:pwrite .9s steps(9,end) .9s both}
+@keyframes pwrite{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+.js-anim .hero .ej-x path{stroke-dasharray:40;animation:pdraw .28s ease-out 1.9s both}
+.js-anim .hero .ej-x path+path{animation-delay:2.15s}
+@keyframes pdraw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.hero .ej-pill{animation:ppop .5s cubic-bezier(.3,1.6,.5,1) 2.5s both}
+@keyframes ppop{from{transform:scale(.4);opacity:0}}
+.hero .hv-mat{animation:ppeek .9s cubic-bezier(.2,.9,.3,1.2) .5s both}
+@keyframes ppeek{from{transform:translateY(60%)}}
+.hero .hv-globo{animation:ppop .5s cubic-bezier(.3,1.6,.5,1) 1.3s both}
+.js-anim #mapa .cn{opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .5s ease}
+#mapa .kmap.in .cn{opacity:1;transform:none}
+.case-card .track i{transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.js-anim .hero .ej-a,.js-anim .hero .ej-x path{animation:none}.cierre-anim .cm-mats{transform:none;transition:none}[data-rv]{opacity:1;transform:none;transition:none}.hero .seg,.hero .ej-a,.hero .ej-pill,.hero .hv-mat,.hero .hv-globo{animation:none}#mapa .cn{opacity:1;transform:none}.ps-phone img{transition:none}}
+@media (max-width:980px){
+  .p-cards{grid-template-columns:1fr}
+  .p-steps,.p-cards{grid-template-columns:1fr}
+  .p-two{grid-template-columns:1fr;margin-top:0}
+  .p-story{grid-template-columns:1fr}
+  .ps-phone{display:none}
+  .ps-step{min-height:0;opacity:1;margin-bottom:56px;grid-template-columns:44px 1fr}
+  .ps-step .n{width:44px;height:44px}
+  .ps-inline{display:block;grid-column:1/-1;max-width:280px;height:500px;margin-top:24px}
+  .p-panel{padding:40px 24px;border-radius:28px}
+  .p-sub-head{flex-direction:column;align-items:start;gap:12px;margin-top:72px}
+}
+@media (max-width:760px){
+  .p-sec{padding:72px 0}
+  .p-stat{padding:32px 28px}.p-stat .roc{font-size:84px}.p-stat p{font-size:19px}
+  .p-identity{font-size:19px}
+  .p-gps a span{display:none}.p-gps a{padding:9px 14px}
+  .ps-step h3{font-size:28px}.ps-step p{font-size:18px}
+}
+
+/* Móvil: tamaños más contenidos (revisado contra claude.com, 3-dic-26) */
+@media (max-width:760px){
+  :root:root{--gut:20px}
+  html .p-step,html .p-card{padding:24px}
+  html body{font-size:16px}
+  html .hero h1{font-size:38px}
+  html .hero .lead{font-size:16px}
+  html section h2{font-size:28px}
+  html .sub{font-size:16px}
+  html .p-step h3,html .p-card h3,html #ruta .group h3{font-size:21px}
+  html .p-step p,html .p-card p,html #ruta .group p,html .g-do{font-size:15px}
+  html .p-step .g3-ill{width:64px;height:64px}html .p-step .g3-ill img{width:44px;height:44px}
+  html .p-h3{font-size:24px}
+  html .ps-step h3{font-size:22px}html .ps-step p{font-size:16px}
+  html .big-card .roc{font-size:76px}html .big-card p{font-size:18px}
+  html .stat-card .roc{font-size:60px}html .stat-card p{font-size:16px}html .stat-card.identity p{font-size:17px}
+  html .num-card .roc{font-size:44px}
+  html .case-card h3{font-size:20px}
+  html .kc-test b{font-size:56px}html .kc-bel li{font-size:15px}
+  html .close h2{font-size:56px}
+  html details .q{font-size:16px}html details .ans p{font-size:15px}
+  html .p-incl li{font-size:15px}
+}
+
+/* Academias (3-dic-26) */
+.p-lime{background-color:var(--lime);padding:150px 0}
+.p-foot{text-align:center;font-weight:700;font-size:18px;max-width:720px;margin:28px auto 0}
+#mapa .kcompare{margin-top:40px}
+#problema .p-head,.problem .p-head{margin-bottom:48px}
+.p-inf{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;max-width:1080px;margin:0 auto}
+.p-inf .inf-list{margin-top:0}
+#informe .inf-card{background:var(--white);max-width:none}
+#precio .pr-notes .pr-note{background:var(--white)}
+@media (max-width:980px){.p-inf{grid-template-columns:1fr;gap:32px}}
+@media (max-width:760px){
+  .p-lime{padding:72px 0}
+  html .p-foot{font-size:16px}
+  html .inf-list div{font-size:16px}html .inf-why{font-size:16px}
+  html .sit h3{font-size:21px}html .sit p,html .sit .con{font-size:15px}
+  html .pr-main .amt{font-size:88px}html .pr-inc h3{font-size:22px}html .pr-inc li{font-size:15px}html .pr-note{font-size:15px}
+  html .inf-card .roc{font-size:32px}
+  html .pr-ex b{font-size:18px}
+}
+
+</style>
+<style>
+/* ===== Academias: ajustes sobre la base de la Home v4 ===== */
+.hero{background-color:var(--yellow)}
+.hero .hv-globo{background:var(--white)}
+.hero .hv-globo .colita path{fill:var(--white)}
+.hero .eyebrow{background:var(--white)}
+.hero .price-hint{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:15px;font-weight:500;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+/* Ficha del alumno en el hero */
+.board .st-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1.5px solid var(--cream);font-size:15px}
+.board .st-row small{display:block;font-size:12px;color:var(--grey)}
+.board .st{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
+/* Tu situación: tres casos con su respuesta */
+.sit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sit{background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.sit .sit-ill{width:64px;height:64px;border-radius:20px;display:grid;place-items:center}
+.sit .sit-ill img{width:44px;height:44px}
+.sit h3{font-size:24px;line-height:1.2}
+.sit p{font-size:17px}
+.sit .con{margin-top:auto;padding-top:16px;border-top:1.5px dashed var(--line);font-size:17px}
+.sit .con b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.problem .sit-grid{margin-top:8px}
+.problem{background:var(--white)}
+.problem .sit{background:var(--beige)}
+/* Olas según el orden de esta página */
+.diag2 .wave-bot path{fill:var(--beige)}
+.alumno .wave-bot path{fill:var(--celeste)}
+.ruta-sec .wave-bot path{fill:var(--white)!important}
+/* Informe para los padres */
+.informe{background:var(--white);padding-bottom:150px}
+.informe .wave-bot path{fill:var(--azul)}
+.inf-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.inf-card{background:var(--beige);border-radius:28px;padding:30px;box-shadow:8px 8px 0 var(--navy);max-width:500px}
+.inf-card .k{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.inf-card .roc{font-size:44px;margin:8px 0 6px}
+.inf-card .ex-tag{display:inline-block;font-size:12px;font-weight:700;background:var(--white);border-radius:20px;padding:4px 10px;margin-bottom:14px}
+.inf-card .st-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1.5px solid var(--line);font-size:16px}
+.inf-card .st{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.inf-card .next{margin-top:16px;background:var(--white);border-radius:16px;padding:14px 16px;font-size:15px;display:flex;gap:12px;align-items:center}
+.inf-card .next img{width:36px;height:36px;flex:none}
+.inf-list{display:grid;gap:18px;margin-top:28px}
+.inf-list div{display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.inf-list i{flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--lime)}
+.inf-list i svg{width:16px;height:16px;fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.inf-why{margin-top:28px;background:var(--rosa);border-radius:20px;padding:18px 22px;font-size:18px;font-weight:700}
+/* Precio */
+.precio{background-color:var(--lime);padding-top:150px}
+.pr-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:stretch}
+.pr-main{background:var(--white);border-radius:32px;padding:40px;box-shadow:8px 8px 0 var(--navy);display:flex;flex-direction:column;gap:18px}
+.pr-main .amt{font-family:"Roc";text-transform:uppercase;font-size:120px;line-height:.8}
+.pr-main .per{font-size:22px;font-weight:700}
+.pr-main .conds{display:flex;flex-wrap:wrap;gap:8px}
+.pr-main .conds .pill{background:var(--beige)}
+.pr-ex{border-top:1.5px dashed var(--line);padding-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pr-ex div{background:var(--beige);border-radius:16px;padding:12px 14px;font-size:14px}
+.pr-ex b{display:block;font-family:"Roc";font-size:30px;line-height:.9;text-transform:uppercase;margin-top:4px}
+.pr-main .btn{align-self:flex-start;margin-top:auto}
+.pr-inc{background:var(--white);border-radius:32px;padding:36px}
+.pr-inc .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.pr-inc h3{font-family:"Roc";text-transform:uppercase;font-size:40px;line-height:.85;margin:8px 0 18px;font-weight:900}
+.pr-inc ul{list-style:none;display:grid;gap:14px}
+.pr-inc li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.pr-inc li .dot{flex:none;width:12px;height:12px;border-radius:6px;margin-top:7px}
+.pr-inc li b{display:block}
+.pr-notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.pr-note{background:var(--white);border-radius:24px;padding:24px 26px;font-size:17px}
+.pr-note b{display:block;font-size:20px;margin-bottom:4px}
+/* Formulario corto */
+.lead-sec .lead-form .f-row.two{grid-template-columns:1fr 1fr}
+@media (max-width:980px){
+  .sit-grid{grid-template-columns:1fr}
+  .inf-grid,.pr-grid{grid-template-columns:1fr}
+  .pr-notes{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .pr-main{padding:28px}
+  .pr-main .amt{font-size:88px}
+  .pr-ex{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .pr-ex div{padding:10px}
+  .pr-ex b{font-size:24px}
+  .pr-inc{padding:28px}
+  .inf-card{padding:22px}
+  .lead-sec .lead-form .f-row.two{grid-template-columns:1fr}
+}
+
+
+/* ===== Familias (estilos propios) ===== */
+.tdot{width:56px;height:56px;border-radius:28px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:"Roc";font-size:36px;line-height:1;position:relative;z-index:1}
+.g3 h3{font-family:"Roc";font-size:36px;line-height:.85;text-transform:uppercase;margin:6px 0 8px}
+/* Profes: tarjetas horizontales, 2 × 2 visibles y scroll lateral */
+.pf-fs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.pf-f{border:2px solid var(--navy);background:var(--white);color:var(--navy);border-radius:22px;padding:9px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.pf-f.on{background:var(--navy);color:var(--white)}
+.pf-grid2{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 20px)/2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:none}
+.pf-grid2::-webkit-scrollbar{display:none}
+.pf-card{display:flex;background:var(--white);border-radius:28px;overflow:hidden;scroll-snap-align:start;min-height:250px}
+.pf-card[hidden]{display:none}
+.pf-ph{flex:0 0 236px;position:relative;overflow:hidden}
+.pf-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.pf-tx{padding:22px 24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pf-nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pf-nm h3{font-family:"Roc";font-size:36px;line-height:.8;text-transform:uppercase}
+.pf-cl{background:var(--yellow);border-radius:14px;padding:4px 10px;font-weight:700;font-size:12px}
+.pf-fm{font-size:14px;color:var(--grey)}
+.pf-tx p{font-size:15px;line-height:1.45}
+.pf-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pf-chip{background:var(--beige);border-radius:14px;padding:4px 10px;font-weight:700;font-size:12px}
+@media (max-width:760px){.pf-grid2{grid-auto-columns:88%}.pf-ph{flex-basis:140px}.pf-tx{padding:18px}.pf-nm h3{font-size:30px}}
+/* Profes · versión B: foto redonda chica, 3 por fila */
+.pf-grid2{grid-auto-columns:calc((100% - 40px)/3)!important}
+.pf-card{align-items:flex-start;gap:16px;padding:18px;min-height:0!important;border-radius:24px!important}
+.pf-av{width:92px;height:92px;border-radius:50%;object-fit:cover;flex:0 0 92px;display:block}
+.pf-card .pf-tx{padding:0!important;gap:6px!important}
+.pf-card .pf-nm h3{font-size:28px!important}
+.pf-card .pf-fm{font-size:13px}
+.pf-card .pf-tx p{font-size:14px!important;line-height:1.42!important}
+.pf-card .pf-tags{margin-top:4px}
+@media (max-width:980px){.pf-grid2{grid-auto-columns:calc((100% - 20px)/2)!important}}
+@media (max-width:760px){.pf-grid2{grid-auto-columns:88%!important}.pf-av{width:76px;height:76px;flex-basis:76px}}
+.pr-ex b{display:block;font-family:"Roc";font-size:36px;line-height:.9;text-transform:uppercase;margin-top:4px}
+
+/* ===== Familias: animaciones, móvil y ritmo (como colegios y academias, 3-dic-26) ===== */
+.suena .p-head,#gratis .p-head,#clases .p-head,#mapa .p-head,#precio .p-head,#faq .p-head{margin-bottom:48px}
+.pf-head .p-k,.t-head .p-k,.how .p-k,.lead-copy .p-k{display:inline-flex;margin-bottom:12px}
+.t-head .p-k{color:var(--white)}
+.suena-foot{margin-left:auto;margin-right:auto;text-align:center}
+.js-anim .hero .fam-phone{animation:ppeek .9s cubic-bezier(.2,.9,.3,1.2) .35s both}
+.js-anim .hero .board{animation:ppop .6s cubic-bezier(.3,1.4,.5,1) .15s both}
+@media (prefers-reduced-motion:reduce){.js-anim .hero .fam-phone,.js-anim .hero .board{animation:none}}
+.p-static .hero .fam-phone,.p-static .hero .board{animation:none}
+@media (max-width:760px){
+  html .suena .sit h3,html .cmp-col h3,html .s4 h3,html .pr-card h3,html .fl h3{font-size:20px}
+  html .suena .sit p,html .cmp-step,html .s4 p,html .fl p,html .pr-card li,html .tq .q{font-size:15px}
+  html .suena-foot{font-size:18px}
+  html .scene{font-size:15px}
+  html .cmp-col{padding:24px}html .cmp-end{font-size:15px}
+  html .pr-card{padding:24px}html .pr-card .amt{font-size:72px}html .pr-opt .amt{font-size:48px}
+  html .pf-card .pf-nm h3{font-size:24px!important}html .pf-card .pf-tx p{font-size:14px!important}
+  html .tq{padding:22px}html .tq .qm{font-size:48px}
+  html .how-phone img{max-width:300px}
+  html .p-k{font-size:12px}
+}
+</style>
+</head>
+</head>
+<body>
+<style>
+/* ===== Familias ===== */
+.hero{background-color:var(--pink)}
+.hero .hv-globo{background:var(--white)}
+.hero .hv-globo .colita path{fill:var(--white)}
+.hero .btn-ghost{border-color:var(--navy)}
+.trust{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:16px;font-weight:500}
+.trust b{font-weight:700}
+.trust .stars{color:var(--navy);letter-spacing:0}
+.fam-phone{position:absolute;right:-10px;bottom:-40px;width:300px;z-index:3}
+.fam-phone img{width:100%;display:block}
+.hero .board{max-width:440px}
+.ph{background:var(--pink);color:var(--navy);border-radius:6px;padding:0 6px;font-weight:700}
+/* Te suena */
+.suena .sit-grid{grid-template-columns:repeat(4,1fr)}
+.suena .sit h3{font-size:22px;line-height:1.25}
+.suena .sit p{font-size:16px}
+.suena-foot{margin-top:40px;font-size:22px;line-height:1.4;max-width:820px}
+.suena-foot b{font-weight:700}
+/* Clase normal vs clase de Bel */
+.ctx{background-color:var(--lime);padding-top:150px;padding-bottom:150px;position:relative}
+.ctx .grid-bg{}
+.cmp{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:stretch}
+.cmp-col{background:var(--white);border-radius:32px;padding:36px;display:flex;flex-direction:column;gap:18px}
+.cmp-col.normal{background:var(--beige)}
+.cmp-col .kk{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:0}
+.cmp-col h3{font-size:28px;line-height:1.2}
+.cmp-step{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.45}
+.cmp-step i{flex:0 0 32px;height:32px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px}
+.cmp-step b{display:block}
+.cmp-end{margin-top:auto;border-radius:20px;padding:16px 18px;font-weight:700;font-size:17px;line-height:1.4}
+.scene{display:inline-flex;align-items:center;gap:10px;background:var(--white);border-radius:24px;padding:10px 18px;font-weight:700;font-size:17px;margin:0 auto 28px}
+.scene-wrap{text-align:center}
+/* Cómo funciona */
+.how{background:var(--white);padding-top:110px;padding-bottom:140px}
+.how-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.steps4{display:flex;flex-direction:column;gap:0}
+.s4{display:flex;gap:20px;padding-bottom:28px;position:relative}
+.s4:not(:last-child)::before{content:"";position:absolute;left:23px;top:50px;bottom:4px;border-left:3px dotted var(--navy);opacity:1}
+.s4 .n{flex:0 0 48px;height:48px;border-radius:24px;display:grid;place-items:center;font-family:"Roc";font-size:26px;line-height:.8}
+.s4 .when{font-size:14px;font-weight:700;text-transform:uppercase;color:var(--grey)}
+.s4 h3{font-size:24px;line-height:1.2;margin:2px 0 6px}
+.s4 p{font-size:17px;line-height:1.45}
+.how-phone{position:relative;text-align:center}
+.how-phone img{width:100%;max-width:440px}
+.how-phone .cap2{font-size:15px;color:var(--grey);margin-top:6px}
+/* Profes */
+.profes{background:var(--beige);padding-top:110px;padding-bottom:140px}
+.pf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pf{background:var(--white);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.pf-img{aspect-ratio:246/223;overflow:hidden;position:relative}
+.pf-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-in{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.pf-in h3{font-family:"Roc";font-size:36px;line-height:.8;text-transform:uppercase}
+.pf-in .meta{font-size:13px;font-weight:700;text-transform:uppercase}
+.pf-in p{font-size:15px;line-height:1.45}
+.pf-note{margin-top:28px;font-size:17px}
+/* Gratis */
+.free{background-color:var(--celeste)}
+.free-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0 0 40px}
+.fl{background:var(--white);border-radius:28px;padding:24px;display:flex;gap:16px;align-items:flex-start}
+.fl .sit-ill{flex:0 0 72px;width:72px;height:72px;border-radius:20px;display:grid;place-items:center}
+.fl .sit-ill img{width:52px;height:52px;display:block}
+.fl h3{font-size:20px;line-height:1.25;margin-bottom:4px}
+.fl p{font-size:15px;line-height:1.45}
+/* Reseñas */
+.testi{background:var(--azul);color:var(--white);padding-top:110px;padding-bottom:120px}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tq{background:var(--white);color:var(--navy);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.tq .q{font-size:19px;line-height:1.45}
+.tq .who{margin-top:auto;font-size:15px}
+.tq .who b{display:block;font-size:17px}
+.tq .qm{font-family:"Roc";font-size:64px;line-height:.6;color:var(--azul);height:28px}
+.t-stats{display:flex;gap:16px;margin:0 0 36px;flex-wrap:wrap}
+.t-stats span{background:rgba(255,255,255,.14);border-radius:20px;padding:10px 16px;font-weight:700}
+/* Precios */
+.precio .pr-two{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px}
+.pr-card{background:var(--white);border-radius:32px;padding:36px;display:flex;flex-direction:column;gap:14px}
+.pr-card.free-c{background:var(--white)}
+.pr-card .kk{font-weight:700;font-size:14px;text-transform:uppercase}
+.pr-card h3{font-size:28px;line-height:1.2}
+.pr-card .amt{font-family:"Roc";font-size:96px;line-height:.8}
+.pr-card .per{font-size:17px}
+.pr-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pr-opt{border:2px solid var(--navy);border-radius:24px;padding:18px 20px}
+.pr-opt .t{font-size:15px;font-weight:700}
+.pr-opt .amt{font-size:64px;margin-top:8px}
+.pr-opt .per{font-size:15px}
+.pr-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.pr-card li{display:flex;gap:10px}
+.pr-card li .dot{flex:0 0 12px;height:12px;border-radius:6px;margin-top:6px}
+.pr-card .btn{align-self:flex-start;margin-top:auto}
+/* Formulario */
+.lead-form textarea{width:100%;min-height:84px;resize:vertical;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--navy)}
+.optional{font-weight:400;color:var(--grey)}
+.close{background-color:var(--yellow)}
+.precio{background-color:var(--tq)}
+.pr-card .pill{background:var(--beige)}
+#mapa{padding-bottom:110px}
+@media (max-width:980px){
+  .suena .sit-grid{grid-template-columns:1fr 1fr}
+  .cmp,.how-grid,.precio .pr-two{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr 1fr}
+  .free-list,.t-grid{grid-template-columns:1fr}
+  .fam-phone{position:relative;right:auto;bottom:auto;margin:24px auto 0;width:260px}
+}
+@media (max-width:760px){
+  .suena .sit-grid{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr}
+  .pr-opts{grid-template-columns:1fr}
+}
+
+/* Barra: Familias con subsecciones */
+.bar nav .dd{position:relative}
+.bar nav .dd-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.bar nav .dd-btn .chev{width:16px;height:16px}
+.nav-on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.fam-dd .dd-panel{min-width:340px}
+.fam-dd .dd-item .sit-ill{flex:0 0 44px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
+.fam-dd .dd-item .sit-ill img{width:32px;height:32px;display:block}
+.menu .mg-k{font-size:13px;font-weight:700;text-transform:uppercase;color:var(--grey);padding-top:8px}
+/* Profes: carrusel */
+.pf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.pc-nav{display:flex;gap:10px;flex:0 0 auto}
+.pc-arrow{width:48px;height:48px;border-radius:24px;border:2px solid var(--navy);background:var(--white);display:grid;place-items:center;cursor:pointer;color:var(--navy)}
+.pc-arrow .ico{width:22px;height:22px}
+.pc-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none}
+.pc-row::-webkit-scrollbar{display:none}
+.pc{flex:0 0 268px;scroll-snap-align:start;background:var(--white);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.pc-img{height:300px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pc-img img{position:relative;z-index:1;height:280px;width:auto;max-width:none;display:block}
+.pc-shape{position:absolute;z-index:0}
+.pc-shape.circle{width:230px;height:230px;border-radius:50%;right:-50px;bottom:-30px}
+.pc-shape.pill{width:150px;height:300px;border-radius:75px;right:-10px;bottom:-120px;transform:rotate(-24deg)}
+.pc-shape.arch{width:220px;height:260px;border-radius:110px 110px 0 0;left:50%;margin-left:-110px;bottom:-60px}
+.pc-in{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px}
+.pc-in h3{font-family:"Roc";font-size:40px;line-height:.8;text-transform:uppercase}
+.pc-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pc-pills .pill{background:var(--beige);font-size:13px;font-weight:700;padding:5px 10px;border-radius:14px}
+.pc-pills .pill.v{background:var(--yellow)}
+.pf-vids{margin-top:56px}
+.pf-vt{font-size:28px;margin-bottom:20px}
+/* Reseñas: carrusel horizontal, cada una con su altura */
+.t-wrap{position:relative}
+.t-grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;padding:4px 2px 8px;scrollbar-width:none}
+.t-grid::-webkit-scrollbar{display:none}
+.t-grid .tq{flex:0 0 360px;scroll-snap-align:start;display:flex}
+.t-wrap::after{content:"";position:absolute;top:0;right:-2px;bottom:0;width:160px;pointer-events:none;background:linear-gradient(90deg,rgba(64,116,181,0),var(--azul));transition:opacity .2s}
+.t-wrap.end::after{opacity:0}
+.t-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.t-head .pc-arrow{border-color:var(--white)}
+#gratis .wave-bot path{fill:var(--azul)!important}
+.pr-card .conds{display:flex;flex-wrap:wrap;gap:10px}
+.pr-card .conds .pill{padding:8px 14px;border-radius:18px;font-size:14px;font-weight:700}
+@media (max-width:980px){.pf-head,.t-head{flex-direction:column;align-items:flex-start}}
+@media (max-width:760px){.t-grid .tq{flex-basis:290px}.t-wrap::after{width:60px}.pc{flex-basis:240px}.pc-nav{display:none}}
+
+</style>
+
+<!-- 1 · Barra -->
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img decoding="async" src="img/bel-logo.png" alt="Bel"></a>
+    <nav>
+      <a href="index.html">Colegios</a>
+      <a href="academias.html">Academias</a>
+      <div class="dd fam-dd"><button class="dd-btn nav-on" aria-expanded="false">Familias<svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="dd-panel">
+          <a class="dd-item" href="#gratis"><span class="sit-ill" style="background:var(--yellow)"><img decoding="async" src="img/ilus/movil.svg" alt=""></span><span><b>La app para tu hijo</b><small>Gratis: diagnóstico, plan y vídeos</small></span></a>
+          <a class="dd-item" href="#clases"><span class="sit-ill" style="background:var(--lime)"><img decoding="async" src="img/ilus/libreta.svg" alt=""></span><span><b>Clases particulares</b><small>Con contexto, nunca improvisadas</small></span></a>
+          <a class="dd-item" href="#profes"><span class="sit-ill" style="background:var(--celeste)"><img decoding="async" src="img/ilus/familia.svg" alt=""></span><span><b>Los profes</b><small>Y cómo explican</small></span></a>
+          <a class="dd-item" href="#precio"><span class="sit-ill" style="background:var(--tq)"><img decoding="async" src="img/ilus/bombilla.svg" alt=""></span><span><b>Precios</b><small>Gratis o desde 19,99 € la hora</small></span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="acts">
+      <div class="dd lang"><button class="dd-btn lang-btn" aria-expanded="false" aria-label="País e idioma"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="lang-cur">ES</span><svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-panel lang-panel country" role="group" aria-label="País e idioma"><button data-c="es" class="on"><b>España</b><small>Español</small></button><button data-c="ca"><b>España</b><small>Català</small></button><button data-c="ar"><b>Argentina</b><small>Español</small></button><button data-c="en"><b>Estados Unidos</b><small>English</small></button></div></div>
+      <a class="btn btn-ghost btn-sm" href="https://bel.expo.app/intro">Entrar</a>
+      <a class="btn btn-primary btn-sm" href="#pedir">Quiero clases</a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="menu">
+    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a></div>
+    <div class="mgroup"><span class="mg-k">Familias</span><a href="#gratis">La app para tu hijo</a><a href="#clases">Clases particulares</a><a href="#profes">Los profes</a><a href="#precio">Precios</a><a href="https://bel.expo.app/intro">Entrar</a></div>
+    <a class="btn btn-primary" href="#pedir" style="margin-top:12px">Quiero clases</a>
+  </div>
+</header>
+
+<!-- 2 · Hero (rosa): el padre que ya no sabe explicar -->
+<section class="hero grid-bg">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Para familias · Mates de ESO y Bachillerato</span>
+      <h1 class="roc">Ya no sabes explicarle las mates. Su profe de Bel, sí.</h1>
+      <p class="lead">Clases particulares con contexto: antes de la primera clase sabemos dónde está tu hijo. Su profe trabaja con un plan para que apruebe el próximo examen y cierre los temas de atrás que lo hacen tropezar.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#pedir">Quiero clases para mi hijo</a>
+        <a class="btn btn-ghost" href="#gratis">Haz el diagnóstico gratis</a>
+      </div>
+      <p class="note"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20 6 9 17l-5-5"/></svg><span>Conoce a su profe gratis: 30 minutos, antes de pagar nada.</span></p>
+      <p class="trust"><span class="stars">★★★★★</span><span><b>4,8 sobre 5</b> · El 97 % de las familias vuelve a contratar</span></p>
+    </div>
+    <div class="hero-visual">
+      <div class="board">
+        <div class="win"><i></i><i></i><i></i><span>Antes de la primera clase · Lo que sabe su profe</span></div>
+        <div class="b-in">
+          <div class="k">3.º ESO · Matemáticas</div>
+          <div class="b-title roc">Sol</div>
+          <div class="pills">
+            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Examen el jueves 16</span>
+            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Diagnóstico: 15 min</span>
+          </div>
+          <div class="b-sec">Su plan, en orden</div>
+          <div class="st-row"><span>1 · Identidades notables<small>Base del tema · 1.º ESO</small></span><span class="st" style="background:var(--red);color:#fff">Por reforzar</span></div>
+          <div class="st-row"><span>2 · Ecuaciones de 2.º grado<small>Tema del examen</small></span><span class="st" style="background:var(--yellow)">Practicar</span></div>
+          <div class="st-row"><span>3 · Factorizar<small>Tema del examen</small></span><span class="st" style="background:var(--lime)">Ya lo domina</span></div>
+        </div>
+      </div>
+      <img decoding="async" class="hv-mat" src="img/deco/mat-anteojos.png" alt="">
+      <span class="globo hv-globo">¿De dónde viene su suspenso?<svg class="colita" viewBox="0 0 40 34"><path d="M0 0h40L6 34z"/></svg></span>
+      <div class="fam-phone"><img decoding="async" src="img/fam/clase-movil.webp" alt="Pantalla real del resumen de una clase: temas de hoy, tarea y nota de la profe"></div>
+    </div>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
+</section>
+
+<!-- 3 · Banda de creators -->
+<section class="cband-sec">
+  <div class="cband">
+    <a class="cb-left" href="#profes">
+      <span class="cb-covers"><img loading="lazy" decoding="async" src="img/videos/logaritmos.jpg" alt=""><img loading="lazy" decoding="async" src="img/videos/potencias.jpg" alt=""><img loading="lazy" decoding="async" src="img/videos/polinomios.jpg" alt=""><img loading="lazy" decoding="async" src="img/videos/potencias-sec.jpg" alt=""></span>
+      <span class="cb-num"><span class="cb-pre">Los profes que tu hijo ya ve en TikTok</span><b class="roc">+8 M</b><span>de reproducciones al mes</span><u>Ver sus vídeos →</u></span>
+    </a>
+    <div class="cb-pills"><a class="cpill2" href="#profes">@lucimaticas<b>5,2 M</b></a><a class="cpill2" href="#profes">@lanprofe<b>2,7 M</b></a><a class="cpill2" href="#profes">@elrincondelaprobado_<b>2,3 M</b></a><a class="cpill2" href="#profes">@apruebaconceci<b>2,2 M</b></a><a class="cpill2" href="#profes">@matesconflor<b>2 M</b></a><a class="cpill2" href="#profes">@klodimates<b>1,6 M</b></a><a class="cpill2" href="#profes">@paulimathteacher<b>477 mil</b></a><a class="cpill2" href="#profes">@giulisinlimite<b>271 mil</b></a></div>
+  </div>
+</section>
+
+<!-- 4 · ¿Te suena? -->
+<section class="sec problem suena">
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">Lo que pasa en casa</span><h2>¿Te suena alguna de estas?</h2></div>
+      <p class="sub">Hasta cierto curso podías ayudarle. Ahora abres su libro de mates y no sabes ni por dónde empezar.</p>
+    </div>
+    <div class="sit-grid">
+      <div class="sit"><span class="sit-ill" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/familia.svg" alt=""></span><h3>“En casa ya no sabemos cómo ayudarle”</h3><p>Lo intentas, pero lo explicas distinto que su profe y acabáis discutiendo.</p></div>
+      <div class="sit"><span class="sit-ill" style="background:var(--yellow)"><img loading="lazy" decoding="async" src="img/ilus/libreta.svg" alt=""></span><h3>“Estudia y suspende igual”</h3><p>Hace los ejercicios del tema, pero en el examen se bloquea.</p></div>
+      <div class="sit"><span class="sit-ill" style="background:var(--rosa)"><img loading="lazy" decoding="async" src="img/ilus/despertador.svg" alt=""></span><h3>“El examen es el jueves”</h3><p>Y vais a contrarreloj, buscando a alguien que le explique ya.</p></div>
+      <div class="sit"><span class="sit-ill" style="background:var(--tq)"><img loading="lazy" decoding="async" src="img/ilus/bombilla.svg" alt=""></span><h3>“Ya probamos con clases”</h3><p>Repasaban el último tema. Al siguiente examen, vuelta a empezar.</p></div>
+    </div>
+    <p class="suena-foot"><b>No es falta de esfuerzo.</b> Casi siempre el problema no está en el tema de hoy, sino en uno de hace uno o dos cursos que nadie revisó.</p>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
+</section>
+
+<!-- 5 · Por qué suspende: el mapa -->
+<section class="sec diag2" id="mapa" style="background-color:var(--beige);background-image:none">
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">El problema de fondo</span><h2 class="center">Por qué suspende de verdad</h2></div>
+      <p class="sub center">En matemáticas cada tema se apoya en otros anteriores. Si falla uno de la base, todo lo de encima se cae. Por eso primero lo buscamos, con un diagnóstico de 15 minutos.</p>
+    </div>
+    <div class="km-grid" style="grid-template-columns:1fr">
+      <div class="kmap">
+        <div class="kmap-scroll"><div class="kcanvas" data-edges="nA-nB,nA-nC,nC-nD,nD-nF,nA-nE">
+          <div class="band b1"><span>3.º ESO</span></div>
+          <div class="band b2"><span>1.º ESO</span></div>
+          <div class="band b3"><span>Primaria</span></div>
+          <svg class="klines"></svg>
+          <div class="cn " id="nA" style="left:27%;top:40px"><span class="ord">1</span><b>Ecuaciones de 2.º grado</b><span class="ex"><i class="m bad"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i>El tema del examen</span></div>
+          <div class="cn " id="nB" style="left:64%;top:40px"><span class="ord">3</span><b>Escribirla como</b><span class="ex"><i class="m ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>ax² + bx + c = 0</span></div>
+          <div class="cn gap" id="nC" style="left:27%;top:178px"><span class="ord">4·7</span><b>Potencias de negativos</b><span class="ex"><i class="m bad"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i>(−3)² vs −3²</span><span class="gap-tag">Laguna de aprendizaje</span></div>
+          <div class="cn " id="nD" style="left:64%;top:178px"><span class="ord">5</span><b>Regla de los signos</b><span class="ex"><i class="m ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>−3 − 5, (−2)(−4)</span></div>
+          <div class="cn " id="nE" style="left:5%;top:326px"><span class="ord">2</span><b>Raíz cuadrada</b><span class="ex"><i class="m ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>6.º de primaria</span></span></div>
+          <div class="cn " id="nF" style="left:64%;top:326px"><span class="ord">6</span><b>Jerarquía de operaciones</b><span class="ex"><i class="m ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span>5.º de primaria</span></span></div>
+        </div></div>
+        <p class="kcap">Sol, 3.º de ESO: suspendía ecuaciones, pero el problema empezaba en las potencias de negativos de 1.º de ESO. Repasar ecuaciones no lo iba a arreglar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Clases con contexto -->
+<section class="sec ctx grid-bg" id="clases">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">Clases particulares</span><h2 class="center">Clases con contexto. Nunca improvisadas.</h2></div>
+      <p class="sub center">El objetivo es que apruebe. Y para que apruebe este examen y el siguiente, su profe trabaja el tema del examen y los temas de atrás de los que depende.</p>
+    </div>
+    <div class="scene-wrap"><span class="scene"><img loading="lazy" decoding="async" src="img/ilus/destino.svg" alt="" style="width:28px;height:28px">Sol tiene examen de ecuaciones el jueves</span></div>
+    <div class="cmp">
+      <div class="cmp-col normal">
+        <span class="kk">Una clase particular de siempre</span>
+        <h3>Empieza por “¿qué tienes para el jueves?”</h3>
+        <div class="cmp-step"><i style="background:var(--white)">1</i><span>Repasan ecuaciones, el tema del examen.</span></div>
+        <div class="cmp-step"><i style="background:var(--white)">2</i><span>Hace ejercicios del libro con el profe al lado.</span></div>
+        <div class="cmp-step"><i style="background:var(--white)">3</i><span>Sola, en el examen, vuelve a fallar en el mismo paso.</span></div>
+        <div class="cmp-end" style="background:var(--white)">Nadie miró la base. El próximo examen, vuelta a empezar.</div>
+      </div>
+      <div class="cmp-col">
+        <span class="kk">Una clase de Bel</span>
+        <h3>Empieza sabiendo dónde está</h3>
+        <div class="cmp-step"><i style="background:var(--rosa)">1</i><span><b>Antes de la primera clase</b>Sol hace el diagnóstico: su profe ve que falla en potencias de negativos, de 1.º de ESO.</span></div>
+        <div class="cmp-step"><i style="background:var(--yellow)">2</i><span><b>Un plan hasta el jueves</b>Primera clase, la base que falta. Segunda, ecuaciones tipo examen.</span></div>
+        <div class="cmp-step"><i style="background:var(--celeste)">3</i><span><b>Entre clases</b>Vídeos cortos y ejercicios de su plan en la app, y una autoevaluación antes del examen.</span></div>
+        <div class="cmp-step"><i style="background:var(--lime)">4</i><span><b>Después de cada clase, un resumen para ti</b>Qué trabajaron, qué le sale y qué le falta, y la tarea.</span></div>
+        <div class="cmp-end" style="background:var(--lime)">Aprueba el jueves, y el próximo tema ya no se le cae.</div>
+      </div>
+    </div>
+    <div class="mid-cta">
+      <a class="btn btn-primary" href="#pedir">Quiero clases para mi hijo</a>
+      <span>Conoce a su profe gratis: 30 minutos, antes de pagar nada.</span>
+    </div>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--white)"/></svg>
+</section>
+
+<!-- 7 · Cómo funciona -->
+<section class="sec how" id="como-funciona">
+  <div class="wrap how-grid">
+    <div>
+      <div class="sec-head" style="margin-bottom:36px">
+        <span class="p-k">Paso a paso</span>
+        <h2>Así funciona</h2>
+        <p class="sub">Tú no tienes que buscar profe, ni explicarle nada, ni organizar nada.</p>
+      </div>
+      <div class="steps4">
+        <div class="s4"><span class="n" style="background:var(--rosa)">1</span><div><div class="when">Hoy · 15 minutos</div><h3>Hace el diagnóstico gratis</h3><p>Desde el móvil. Ves en qué temas está bien y dónde empieza el problema.</p></div></div>
+        <div class="s4"><span class="n" style="background:var(--yellow)">2</span><div><div class="when">En 24 horas</div><h3>Te llamamos</h3><p>Una persona de Bel mira el resultado contigo, te pregunta cuándo es su examen y elige al profe que encaja.</p></div></div>
+        <div class="s4"><span class="n" style="background:var(--celeste)">3</span><div><div class="when">Primera clase · gratis</div><h3>Conoce a su profe</h3><p>30 minutos, antes de pagar nada. El profe ya llega con su diagnóstico leído.</p></div></div>
+        <div class="s4"><span class="n" style="background:var(--lime)">4</span><div><div class="when">Cada semana</div><h3>Clases con su plan, y un resumen para ti</h3><p>Online, cuando os venga bien. Sin permanencia.</p></div></div>
+      </div>
+    </div>
+    <div class="how-phone">
+      <img loading="lazy" decoding="async" src="img/fam/clase-movil.webp" alt="Pantalla real del resumen de una clase">
+      <p class="cap2">El resumen que te llega después de cada clase.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Los profes y cómo explican -->
+<section class="sec profes" id="profes">
+  <div class="wrap">
+    <div class="sec-head pf-head">
+      <div>
+        <span class="p-k">Los profes</span>
+        <h2>Un profe para lo que necesita tu hijo</h2>
+        <p class="sub">Más de 1.000 profes ya han dado clases en Bel. Estos son algunos de los que más clases han dado: cada uno con su forma de explicar, y todos trabajando con el plan de tu hijo.</p>
+      </div>
+      <div class="pc-nav"><button class="pc-arrow" data-dir="-1" aria-label="Anteriores"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="pc-arrow" data-dir="1" aria-label="Siguientes"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    </div>
+    <div class="pf-fs" role="group" aria-label="Filtrar profes"><button class="pf-f on" data-f="todos" type="button">Todos</button><button class="pf-f" data-f="examen" type="button">Aprobar el próximo examen</button><button class="pf-f" data-f="selectividad" type="button">Selectividad / EBAU</button><button class="pf-f" data-f="ib" type="button">IB y colegios británicos</button><button class="pf-f" data-f="dificultades" type="button">Dislexia, TDAH y altas capacidades</button><button class="pf-f" data-f="ingles" type="button">En inglés</button></div>
+    <div class="pf-grid2" id="pcRow">
+      <article class="pf-card" data-f="examen selectividad dificultades"><img decoding="async" class="pf-av" src="img/profes/leo.jpg" alt="Leo, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Leo</h3><span class="pf-cl">1.561 clases</span></div><span class="pf-fm">Ingeniero químico</span><p>“Hace más de 10 años que enseño Matemáticas, Física y Química, de la ESO a la EBAU. Conecto cada tema con situaciones reales para que se entienda el cómo y el para qué.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">TDAH</span><span class="pf-chip">Dislexia</span></div></div></article>
+      <article class="pf-card" data-f="examen selectividad dificultades"><img decoding="async" class="pf-av" src="img/profes/rayan.jpg" alt="Rayan, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Rayan</h3><span class="pf-cl">820 clases</span></div><span class="pf-fm">Máster en Profesorado</span><p>“Más de 20 años enseñando y más de 600 alumnos preparados para entrar en la universidad. Mi método: planificar, motivar y sumar logros.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">TDAH</span><span class="pf-chip">Altas capacidades</span></div></div></article>
+      <article class="pf-card" data-f="selectividad ib ingles"><img decoding="async" class="pf-av" src="img/profes/ignacio.jpg" alt="Ignacio, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Ignacio</h3><span class="pf-cl">797 clases</span></div><span class="pf-fm">Ingeniero civil</span><p>“Más de ocho años como profe particular, preparando la EBAU, IGCSE e IB. Explico con ejemplos sencillos y un lenguaje cercano.”</p><div class="pf-tags"><span class="pf-chip">EBAU</span><span class="pf-chip">IB e IGCSE</span><span class="pf-chip">En inglés</span></div></div></article>
+      <article class="pf-card" data-f="examen selectividad ib dificultades ingles"><img decoding="async" class="pf-av" src="img/profes/maria.jpg" alt="María, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>María</h3><span class="pf-cl">693 clases</span></div><span class="pf-fm">Ingeniera mecánica</span><p>“Llevo 10 años dando clases, de primaria a selectividad. Tengo experiencia con Maths AA HL y con el método Innovamat.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">IB</span><span class="pf-chip">Dislexia</span></div></div></article>
+      <article class="pf-card" data-f="examen ib dificultades ingles"><img decoding="async" class="pf-av" src="img/profes/paula.jpg" alt="Paula, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Paula</h3><span class="pf-cl">380 clases</span></div><span class="pf-fm">Matemáticas e Informática</span><p>“Más de 6 años con alumnos de ESO, Bachillerato e IB. Mi especialidad: Matemáticas, Física y Química. Trabajo con chicos con TDAH, TEA y dislexia.”</p><div class="pf-tags"><span class="pf-chip">IB</span><span class="pf-chip">TDAH</span><span class="pf-chip">Altas capacidades</span></div></div></article>
+      <article class="pf-card" data-f="examen ib ingles"><img decoding="async" class="pf-av" src="img/profes/guillermo.jpg" alt="Guillermo, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Guillermo</h3><span class="pf-cl">368 clases</span></div><span class="pf-fm">Estudia Ingeniería Aeroespacial</span><p>“Doy clases de 1.º de ESO a 2.º de Bachillerato, del sistema español y de colegios británicos, y preparo los exámenes IGCSE.”</p><div class="pf-tags"><span class="pf-chip">Colegios británicos</span><span class="pf-chip">IGCSE</span><span class="pf-chip">En inglés</span></div></div></article>
+      <article class="pf-card" data-f="examen selectividad dificultades"><img decoding="async" class="pf-av" src="img/profes/juliaq.jpg" alt="Julia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Julia</h3><span class="pf-cl">274 clases</span></div><span class="pf-fm">Ingeniera química</span><p>“Mi especialidad son las Matemáticas, la Física y la Química para ESO, Bachillerato y EvAU.”</p><div class="pf-tags"><span class="pf-chip">EvAU</span><span class="pf-chip">TDAH</span><span class="pf-chip">Dislexia</span></div></div></article>
+      <article class="pf-card" data-f="examen selectividad dificultades"><img decoding="async" class="pf-av" src="img/profes/belen.jpg" alt="Belén, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Belén</h3><span class="pf-cl">268 clases</span></div><span class="pf-fm">Doctora en Ciencias Químicas</span><p>“Más de 25 años como docente, 20 de ellos en la universidad. En los últimos años me he especializado en preparar la selectividad.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">Innovamat</span><span class="pf-chip">Altas capacidades</span></div></div></article>
+      <article class="pf-card" data-f="examen dificultades"><img decoding="async" class="pf-av" src="img/profes/tomas.jpg" alt="Tomás, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Tomás</h3><span class="pf-cl">1.671 clases</span></div><span class="pf-fm">Ingeniero</span><p>“Llevo más de 30 años enseñando a alumnos del Colegio Alemán. Soy metódico: trabajo a fondo para que cada alumno entienda y avance con seguridad.”</p><div class="pf-tags"><span class="pf-chip">ESO y Bachillerato</span><span class="pf-chip">Dislexia</span></div></div></article>
+      <article class="pf-card" data-f="examen selectividad dificultades"><img decoding="async" class="pf-av" src="img/profes/claudiam.jpg" alt="Claudia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Claudia</h3><span class="pf-cl">262 clases</span></div><span class="pf-fm">Estudia Ingeniería Matemática</span><p>“Más de 3 años dando clases de Matemáticas, Física y Química a alumnos de ESO y Bachillerato. Quiero dedicarme a enseñar en bachillerato.”</p><div class="pf-tags"><span class="pf-chip">ESO y Bachillerato</span><span class="pf-chip">EvAU</span><span class="pf-chip">TDAH</span></div></div></article>
+      <article class="pf-card" data-f="examen ingles dificultades"><img decoding="async" class="pf-av" src="img/profes/manuel.jpg" alt="Manuel, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Manuel</h3><span class="pf-cl">254 clases</span></div><span class="pf-fm">Ingeniero</span><p>“Más de cinco años dando clases de matemáticas, de secundaria a cálculo universitario. Adapto los contenidos técnicos a cada nivel.”</p><div class="pf-tags"><span class="pf-chip">Bachillerato</span><span class="pf-chip">Altas capacidades</span><span class="pf-chip">En inglés</span></div></div></article>
+      <article class="pf-card" data-f="examen dificultades ingles"><img decoding="async" class="pf-av" src="img/profes/beatriz.jpg" alt="Beatriz, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Beatriz</h3><span class="pf-cl">227 clases</span></div><span class="pf-fm">Estudia Medicina</span><p>“Desde los 16 años doy clases particulares, sobre todo de Matemáticas y Química a alumnos de la ESO.”</p><div class="pf-tags"><span class="pf-chip">ESO</span><span class="pf-chip">TDAH</span><span class="pf-chip">En inglés</span></div></div></article>
+      <article class="pf-card" data-f="examen dificultades"><img decoding="async" class="pf-av" src="img/profes/claudiamed.jpg" alt="Claudia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Claudia</h3><span class="pf-cl">214 clases</span></div><span class="pf-fm">Estudia Medicina</span><p>“En mis clases empiezo revisando lo que el alumno ya sabe, y después explico de forma clara, paso a paso.”</p><div class="pf-tags"><span class="pf-chip">ESO</span><span class="pf-chip">TDAH</span><span class="pf-chip">Física y Química</span></div></div></article>
+      <article class="pf-card" data-f="selectividad examen"><img decoding="async" class="pf-av" src="img/profes/juliaf.jpg" alt="Julia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Julia</h3><span class="pf-cl">146 clases</span></div><span class="pf-fm">Estudia Física</span><p>“Desde hace 4 años doy clases de Física, Matemáticas y Química. Este año he preparado la selectividad.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">ESO y Bachillerato</span></div></div></article>
+    </div>
+    <p class="pf-note">¿Y si el profe no encaja con tu hijo? Te buscamos otro, sin coste.</p>
+    <div class="pf-vids">
+      <h3 class="pf-vt">Así explican los profes de Bel en redes</h3>
+      <div class="vrow" id="vrow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · La app para tu hijo (gratis) -->
+<section class="sec videos ruta-sec free" id="gratis">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">Gratis</span><h2 class="center">La app para tu hijo: gratis, para siempre</h2></div>
+      <p class="sub center">Aunque no contrates clases. Para que sepas en qué punto está tu hijo y tenga con qué practicar.</p>
+    </div>
+    <div class="free-list">
+      <div class="fl"><span class="sit-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><div><h3>El diagnóstico</h3><p>15 minutos. Las veces que quiera, antes de cada examen.</p></div></div>
+      <div class="fl"><span class="sit-ill" style="background:var(--beige)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><div><h3>Su plan para practicar</h3><p>En orden: primero lo que más le cuesta.</p></div></div>
+      <div class="fl"><span class="sit-ill" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><div><h3>Más de 5.000 vídeos</h3><p>Cortos, de profes que explican con gracia. Como los de arriba.</p></div></div>
+    </div>
+    <div class="mid-cta">
+      <a class="btn btn-primary" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
+      <span>Desde el móvil, el ordenador o la tablet. Sin tarjeta.</span>
+    </div>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--azul)"/></svg>
+</section>
+
+<!-- 10 · Reseñas -->
+<section class="sec testi grid-bg" id="resultados">
+  <div class="wrap">
+    <div class="sec-head t-head">
+      <div>
+        <span class="p-k">Familias de Bel</span>
+        <h2>El 97 % de las familias vuelve a contratar</h2>
+        <p class="sub" style="opacity:.9">4,8 sobre 5 de media. Pero mejor que te lo cuenten ellas.</p>
+      </div>
+      <div class="pc-nav"><button class="pc-arrow t-arrow" data-dir="-1" aria-label="Anteriores"><svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="pc-arrow t-arrow" data-dir="1" aria-label="Siguientes"><svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+    </div>
+    <div class="t-wrap" id="tWrap"><div class="t-grid" id="tGrid">
+      <div class="tq"><span class="qm">“</span><p class="q">Estaba muy floja en matemáticas. Ahora no solo ha mejorado muchísimo: presume de lo bien que lo entiende y ayuda a sus compañeros de clase.</p><p class="who"><b>Gema</b>Madre de Leire · 2.º ESO</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Desde que mi hijo empezó con Bel, los cambios fueron notorios. Mejoró sus notas, pero lo que más me sorprendió fue verlo más seguro de sí mismo y más responsable. Ya no tengo que estar recordándole las cosas: él solo se organiza con sus exámenes.</p><p class="who"><b>Luis</b>Padre de Pedro · 3.º ESO</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Mi hija ya pasó el examen de mates, que era lo que estaban trabajando y el gran desafío. Aprobó con un 6,60, después de haber suspendido todos los exámenes desde que empezaron las clases. Estamos súper contentos.</p><p class="who"><b>Jazmín</b>Madre de Ernestina</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Mucho más seguro cuando tiene exámenes. Exámenes aprobados y deberes hechos. Entiende mucho mejor las mates. ¡Excelente!</p><p class="who"><b>Helena</b>Madre de Pablo · 1.º ESO</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Me sirvió para concentrarme más en lo que debía hacer. Aprendí a estudiar solo y a no necesitar a mis padres. Ahora apruebo los exámenes, resumo bien la información y soy más ordenado.</p><p class="who"><b>Iñigo</b>Alumno · 2.º ESO</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Ha ganado confianza con las matemáticas. Tanto Laura antes como Hugo ahora le han ayudado mucho. Esta semana ha tenido un examen de mates: seguro que lo aprueba. ¡Os contaré!</p><p class="who"><b>Cayetana</b>Madre de Carlota · 1.º ESO</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">¡Estoy muy contenta! Va muy bien en el cole: ha aprobado todos los exámenes.</p><p class="who"><b>Laura</b>Madre de José · 4.º primaria</p></div>
+      <div class="tq"><span class="qm">“</span><p class="q">Lleva tiempo con Bel y termina las clases motivado.</p><p class="who"><b>Alejandra</b>Madre de Martín · 2.º ESO</p></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 11 · Precios -->
+<section class="sec precio grid-bg" id="precio">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--azul)"/></svg>
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">Precios</span><h2>Precios claros</h2></div>
+      <p class="sub">Empiezas gratis. Y si necesita clases, pagas solo las que hace.</p>
+    </div>
+    <div class="pr-two">
+      <div class="pr-card free-c">
+        <span class="kk">La app de Bel</span>
+        <h3>Para saber dónde está</h3>
+        <div class="amt">0 €</div>
+        <div class="per">Gratis, para siempre</div>
+        <ul>
+          <li><span class="dot" style="background:var(--rosa)"></span><span>Diagnóstico ilimitado, antes de cada examen</span></li>
+          <li><span class="dot" style="background:var(--yellow)"></span><span>Su plan para practicar, en orden</span></li>
+          <li><span class="dot" style="background:var(--celeste)"></span><span>Más de 5.000 vídeos y ejercicios</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
+      </div>
+      <div class="pr-card">
+        <span class="kk">Clases particulares con contexto</span>
+        <h3>Para que apruebe</h3>
+        <div class="pr-opts">
+          <div class="pr-opt"><div class="t">Profes universitarios</div><div class="amt roc">19,99 €</div><div class="per">por hora</div></div>
+          <div class="pr-opt"><div class="t">Profes titulados</div><div class="amt roc">24,99 €</div><div class="per">por hora</div></div>
+        </div>
+        <ul>
+          <li><span class="dot" style="background:var(--rosa)"></span><span><b>Su diagnóstico</b>, leído por el profe antes de empezar</span></li>
+          <li><span class="dot" style="background:var(--yellow)"></span><span><b>Un plan hasta su próximo examen</b>, con los temas de atrás que hacen falta</span></li>
+          <li><span class="dot" style="background:var(--lime)"></span><span><b>Un resumen después de cada clase</b>, para ti</span></li>
+          <li><span class="dot" style="background:var(--celeste)"></span><span><b>La app</b>, para practicar entre clases</span></li>
+        </ul>
+        <div class="conds"><span class="pill">Primer encuentro de 30 min gratis</span><span class="pill">Sin permanencia</span><span class="pill">Si el profe no encaja, te buscamos otro</span></div>
+        <a class="btn btn-primary" href="#pedir">Quiero clases para mi hijo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Formulario -->
+<section class="sec lead-sec" id="pedir">
+  <div class="wrap lead-grid">
+    <div class="lead-copy">
+      <span class="p-k">Te llamamos</span>
+      <h2>Cuéntanos qué necesita tu hijo</h2>
+      <p class="sub">En 24 horas te llamamos, sin compromiso, para entender dónde está y encontrar al profe que encaja.</p>
+      <div class="timeline">
+        <div class="k">Qué pasa después</div>
+        <div class="tl-wrap">
+          <div class="tl-row"><span class="tdot">1</span><div class="tbody"><div class="when">Hoy</div><b>Nos dejas tus datos</b><span>Un minuto.</span></div></div>
+          <div class="tl-row"><span class="tdot">2</span><div class="tbody"><div class="when">En 24 horas</div><b>Te llamamos</b><span>Por teléfono o WhatsApp. Le mandamos el diagnóstico a tu hijo si aún no lo hizo.</span></div></div>
+          <div class="tl-row"><span class="tdot">3</span><div class="tbody"><div class="when">Esa semana</div><b>Conoce a su profe gratis</b><span>30 minutos, con su diagnóstico ya leído.</span></div></div>
+          <div class="tl-row"><span class="tdot">4</span><div class="tbody" style="padding-bottom:0"><div class="when">Antes del examen</div><b>Clases con su plan</b><span>Y un resumen para ti después de cada una.</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="lead-col">
+    <form class="lead-form" id="familyForm" data-form="Familia interesada · clases" data-slack="#web-familias">
+      <div class="f-row two">
+        <label>Tu nombre<input name="Nombre" required autocomplete="name"></label>
+        <label>WhatsApp o teléfono<input name="WhatsApp" required autocomplete="tel" type="tel"></label>
+      </div>
+      <div class="f-row two">
+        <label><span>Curso de tu hijo</span><select name="Curso" required><option value="">Elige el curso</option><option>5.º de primaria</option><option>6.º de primaria</option><option>1.º ESO</option><option>2.º ESO</option><option>3.º ESO</option><option>4.º ESO</option><option>1.º Bachillerato</option><option>2.º Bachillerato</option><option>Otro</option></select></label>
+        <label><span>¿Cuándo es su próximo examen?</span><select name="Próximo examen" required><option value="">Elige una opción</option><option>Esta semana</option><option>En dos semanas</option><option>Este mes</option><option>Más adelante</option><option>No lo sé</option></select></label>
+      </div>
+      <label><span>¿Qué le cuesta? <span class="optional">(opcional)</span></span><textarea name="Qué le cuesta" placeholder="Ej.: las ecuaciones; se bloquea en los exámenes"></textarea></label>
+      <label><span>¿Cómo nos conociste?</span><select name="Cómo nos conoció"><option value="">Elige una opción</option><option>Por un profe en TikTok o Instagram</option><option>Por su colegio o academia</option><option>Me lo recomendaron</option><option>Google</option><option>Otro</option></select></label>
+      <label class="consent"><input type="checkbox" required><span><span>Acepto que Bel use estos datos para contactarme.</span> <a href="https://app.belcommunity.com/legal#privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+      <button class="btn btn-primary" type="submit">Quiero que me llaméis</button>
+      <p class="f-err" hidden>Revisa los campos marcados.</p>
+      <p class="f-err f-fail" hidden>No pudimos enviarlo. Prueba de nuevo o escríbenos por WhatsApp.</p>
+      <div class="f-ok" hidden><b>¡Listo! Te llamamos pronto.</b><span>Mientras tanto, tu hijo puede hacer el diagnóstico gratis.</span></div>
+      <div class="f-direct">
+        <span>¿Prefieres escribirnos directamente?</span>
+        <div class="fd-pills">
+          <a class="fd-pill" aria-label="WhatsApp" href="https://wa.me/34621190084" target="_blank" rel="noopener"><i style="background:var(--lime)"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i>+34 621 19 00 84</a>
+          <a class="fd-pill" aria-label="Email" href="mailto:contact@bel.community"><i style="background:var(--yellow)"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></i>contact@bel.community</a>
+        </div>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · Preguntas frecuentes -->
+<section class="sec faq" id="faq">
+  <img loading="lazy" decoding="async" class="deco faq-destello" src="img/deco/destello.png" alt="">
+  <img loading="lazy" decoding="async" class="deco faq-monito" src="img/deco/faq-monito.png" alt="">
+  <div class="wrap">
+    <div class="p-head"><div><span class="p-k">Dudas</span><h2>Preguntas frecuentes</h2></div></div>
+    <div class="faq-list">
+      <details open><summary><span class="fi" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/despertador.svg" alt=""></span><span class="q">¿El primer encuentro es gratis de verdad?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Sí. Son 30 minutos para que tu hijo conozca a su profe antes de pagar nada.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><span class="q">¿Por qué empezar con un diagnóstico?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Porque casi nunca el problema está en el tema del examen. En 15 minutos vemos qué temas domina y dónde empieza lo que le cuesta, y su profe llega a la primera clase sabiéndolo.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><span class="q">¿Las clases son online?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Sí, por videollamada, en el horario que os venga bien. Las hacemos online porque funcionan mejor que las presenciales:</p><p><b>Faltan menos.</b> En nuestro histórico, la asistencia a las clases online siempre ha sido más alta que a las presenciales: no hay desplazamientos que se complican ni clases que se caen por el tráfico o la lluvia.</p><p><b>El profe se queda.</b> Los profes cambian mucho menos, así que tu hijo sigue con la misma persona, que ya conoce su plan.</p><p><b>Una hora es una hora.</b> Para tu hijo y para el profe: sin traslados, toda la hora es clase.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/familia.svg" alt=""></span><span class="q">¿Puedo cambiar de profe?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Sí. Si el profe no encaja con tu hijo, te ayudamos a encontrar otro.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--rosa)"><img loading="lazy" decoding="async" src="img/ilus/bombilla.svg" alt=""></span><span class="q">¿Hay permanencia?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>No. Eliges las clases que necesita y empiezas cuando te venga bien.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--rosa)"><img loading="lazy" decoding="async" src="img/ilus/libreta.svg" alt=""></span><span class="q">¿Cómo sé cómo le va a mi hijo?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Después de cada clase recibes un resumen: qué temas trabajaron, cómo le fue en cada uno, la tarea y una nota del profe.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Cierre -->
+<section class="close grid-bg">
+  <div class="wrap close-grid">
+    <div>
+      <h2>Su primer encuentro es gratis</h2>
+      <p class="sub">30 minutos con su profe, con su diagnóstico ya leído. Sin compromiso.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#pedir">Quiero clases para mi hijo</a>
+      </div>
+    </div>
+  </div>
+  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img decoding="async" src="img/deco/cierre-rosa.png" alt=""><img decoding="async" class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html"><img loading="lazy" decoding="async" src="img/bel-logo.png" alt="Bel"></a><p>Detectamos las lagunas de cada alumno y las cerramos antes del examen.</p></div>
+      <div><h4>Bel para</h4><ul><li><a href="index.html">Colegios</a></li><li><a href="academias.html">Academias</a></li><li><a href="familias.html">Familias</a></li></ul></div>
+      <div><h4>Familias</h4><ul><li><a href="#gratis">La app para tu hijo</a></li><li><a href="#clases">Clases particulares</a></li><li><a href="#profes">Los profes</a></li><li><a href="#precio">Precios</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://app.belcommunity.com/legal#privacidad">Privacidad</a></li><li><a href="https://app.belcommunity.com/legal#cookies">Cookies</a></li><li><a href="https://app.belcommunity.com/legal#terminos">Aviso legal</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Bel Community · <a href="https://wa.me/34621190084" target="_blank" rel="noopener">WhatsApp +34 621 19 00 84</a> · <a href="mailto:contact@bel.community">contact@bel.community</a></span></div>
+  </div>
+</footer>
+
 <script src="bel.js?v=2"></script>
-</body></html>
+<script src="videos-data.js"></script>
+<script src="i18n.js"></script>
+<script>
+// Vídeos: se arman según el país y salen de la librería de Bel (sin cookies de terceros)
+window.renderVideos=function(c){var r=document.getElementById('vrow');if(!r)return;var tc={azul:'#4074B5',navy:'#143949',pink:'#E8ADCA'};var play='<svg viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z"/></svg>';r.innerHTML=BEL_VIDEOS[c].map(function(x){return '<div class="vcard"><div class="vframe"><video src="https://stream.mux.com/'+x.mux+'/720p.mp4" poster="https://image.mux.com/'+x.mux+'/thumbnail.jpg?time=1&width=540" preload="none" controls playsinline title="'+x.t+'"></video><span class="vtitle" style="color:'+(tc[x.c]||'#143949')+'">'+x.t+'</span></div><div class="vpills"><span class="vpill">'+x.h+'</span>'+(x.v?'<span class="vpill v">'+play+x.v+' vistas</span>':'')+'</div></div>'}).join('')};
+// Al darle play se oculta el título de ese vídeo y se pausan los demás.
+document.addEventListener('play',function(e){var card=e.target.closest('.vcard');if(!card)return;card.classList.add('playing');document.querySelectorAll('.vcard video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+</script>
+<script>
+(function(){
+  // España / Argentina: data-ar cambia el texto, data-ar-src la imagen, data-only muestra u oculta.
+  var els=[].slice.call(document.querySelectorAll('[data-ar]'));
+  els.forEach(function(e){e.dataset.es=e.innerHTML});
+  var imgs=[].slice.call(document.querySelectorAll('[data-ar-src]'));
+  imgs.forEach(function(i){i.dataset.esSrc=i.getAttribute('src')});
+  var I18N=window.BEL_I18N||{};
+  function norm(t){return t.replace(/\s+/g,' ').trim()}
+  function translate(c){
+    var dict=I18N[c]||{};
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('svg'))return 2;return 1}});
+    var n;while(n=w.nextNode()){
+      if(n.__es===undefined)n.__es=n.nodeValue;
+      var tr=dict[norm(n.__es)];
+      if(tr){var lead=n.__es.match(/^\s*/)[0],trail=n.__es.match(/\s*$/)[0];n.nodeValue=lead+tr+trail}else if(n.nodeValue!==n.__es)n.nodeValue=n.__es;
+    }
+    document.querySelectorAll('[placeholder]').forEach(function(e){if(e.dataset.esPh===undefined)e.dataset.esPh=e.placeholder;e.placeholder=dict['PH::'+e.dataset.esPh]||e.dataset.esPh});
+  }
+  function set(c){
+    var base=c==='ar'?'ar':'es';
+    els.forEach(function(e){e.innerHTML=base==='ar'?e.dataset.ar:e.dataset.es});
+    imgs.forEach(function(i){i.src=base==='ar'?i.dataset.arSrc:i.dataset.esSrc});
+    document.querySelectorAll('[data-only]').forEach(function(e){e.style.display=e.dataset.only===base?'':'none'});
+    translate(c);
+    document.querySelectorAll('.country button').forEach(function(b){b.classList.toggle('on',b.dataset.c===c)});
+    document.querySelectorAll('.lang-cur').forEach(function(e){e.textContent=c.toUpperCase()});document.querySelectorAll('.lang').forEach(function(d){d.classList.remove('open')});
+    document.documentElement.lang={es:'es-ES',ar:'es-AR',en:'en-US',ca:'ca-ES'}[c];
+    if(window.renderNames)renderNames(c);
+    if(window.renderVideos)renderVideos(base);
+    if(window.__drawMap)window.__drawMap();
+    try{history.replaceState(null,'',c==='es'?location.pathname:'#'+c)}catch(e){}
+  }
+  // Idioma: 1) #ar/#en/#ca en la URL, 2) lo que la persona eligió antes, 3) país por IP (Cloudflare), 4) idioma del navegador
+  var picked=false;
+  document.querySelectorAll('.country button').forEach(function(b){b.onclick=function(){picked=true;try{localStorage.setItem('belLang',b.dataset.c)}catch(e){}set(b.dataset.c)}});
+  (function(){
+    var h={'#ar':'ar','#en':'en','#ca':'ca'}[location.hash];
+    if(h)return set(h);
+    var saved;try{saved=localStorage.getItem('belLang')}catch(e){}
+    if(/^(es|ar|en|ca)$/.test(saved||''))return set(saved);
+    if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return set('es');
+    var l=String((navigator.languages&&navigator.languages[0])||navigator.language||'es').toLowerCase();
+    function byBrowser(){return /^ca/.test(l)?'ca':/^es-ar/.test(l)?'ar':/^es/.test(l)?'es':'en'}
+    function byCountry(cc){
+      if(cc==='AR')return 'ar';
+      if(cc==='ES')return /^ca/.test(l)?'ca':'es';
+      var b=byBrowser();return b==='ar'?'es':b;
+    }
+    var first=byBrowser();set(first);
+    function apply(cc){if(picked||!cc)return;var c=byCountry(cc);if(c!==first)set(c)}
+    var cc;try{cc=sessionStorage.getItem('belCC')}catch(e){}
+    if(cc)return apply(cc);
+    if(!window.fetch)return;
+    var ctl=window.AbortController?new AbortController():null;
+    setTimeout(function(){if(ctl)ctl.abort()},1500);
+    fetch('/cdn-cgi/trace',ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var m=/(?:^|\n)loc=([A-Z]{2})/.exec(t||'');if(!m)return;
+      try{sessionStorage.setItem('belCC',m[1])}catch(e){}
+      apply(m[1]);
+    }).catch(function(){});
+  })();
+
+  // Desplegables de la barra (clic para pantallas táctiles)
+  document.querySelectorAll('.dd-btn').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')});d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+  document.addEventListener('click',function(){document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')})});
+  document.querySelectorAll('.dd-item').forEach(function(a){a.addEventListener('click',function(){a.closest('.dd').classList.remove('open')})});
+  // Menú móvil
+  var mb=document.querySelector('.menu-btn'),menu=document.querySelector('.menu');
+  mb.onclick=function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open')})});
+
+  // Enlaces a una tarjeta: llevan a la tarjeta, centrada, y la marcan un momento.
+  document.querySelectorAll('a[data-focus]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var t=document.querySelector(a.getAttribute('href'));if(!t)return;
+      ev.preventDefault();
+      t.scrollIntoView({behavior:'smooth',block:'center'});
+      t.classList.remove('focus-card');void t.offsetWidth;t.classList.add('focus-card');
+    });
+  });
+})();
+</script>
+<script>
+// Mapa de conocimientos: dibuja las líneas entre conceptos según dónde quedó cada cuadro
+(function(){
+  function draw(){document.querySelectorAll('.kcanvas').forEach(function(c){
+    var svg=c.querySelector('.klines'),cr=c.getBoundingClientRect(),out='';
+    (c.dataset.edges||'').split(',').forEach(function(e){
+      var ab=e.split('-'),A=document.getElementById(ab[0]).getBoundingClientRect(),B=document.getElementById(ab[1]).getBoundingClientRect();
+      var ax,ay,bx,by;
+      if(Math.abs(A.top-B.top)<20){ // misma fila
+        var L=A.left<B.left?A:B,R=A.left<B.left?B:A;ax=L.right;ay=L.top+L.height/2;bx=R.left;by=R.top+R.height/2;
+      }else{
+        var U=A.top<B.top?A:B,D=A.top<B.top?B:A;
+        var ov=Math.min(U.right,D.right)-Math.max(U.left,D.left);
+        if(ov>60){ax=bx=Math.max(U.left,D.left)+ov/2;ay=U.bottom;by=D.top}
+        else{ax=U.left+30;ay=U.bottom;bx=D.left+D.width/2;by=D.top}
+      }
+      out+='<line x1="'+(ax-cr.left)+'" y1="'+(ay-cr.top)+'" x2="'+(bx-cr.left)+'" y2="'+(by-cr.top)+'"/>';
+    });
+    svg.innerHTML=out;
+  })}
+  window.__drawMap=draw;window.addEventListener('load',draw);window.addEventListener('resize',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+</script>
+<script>
+// Carrusel de profes y "Ver más opiniones"
+(function(){
+  var r=document.getElementById('pcRow');
+  var fs=document.querySelectorAll('.pf-f');fs.forEach(function(b){b.onclick=function(){fs.forEach(function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;document.querySelectorAll('.pf-card').forEach(function(c){c.hidden=f!=='todos'&&(' '+c.dataset.f+' ').indexOf(' '+f+' ')<0});r.scrollLeft=0}});
+  var g=document.getElementById('tGrid'),tw=document.getElementById('tWrap');
+  document.querySelectorAll('.pc-arrow').forEach(function(b){var row=b.classList.contains('t-arrow')?g:r;b.onclick=function(){row.scrollBy({left:(+b.dataset.dir)*(row.clientWidth*0.8),behavior:'smooth'})}});
+  function fade(){tw.classList.toggle('end',g.scrollLeft+g.clientWidth>=g.scrollWidth-4)}
+  g.addEventListener('scroll',fade);window.addEventListener('resize',fade);fade();
+})();
+</script>
+<script>
+// Animaciones (las mismas de colegios y academias): aparición al hacer scroll, mapa pregunta por pregunta y Mats del cierre
+(function(){
+  var root=document.documentElement;
+  if(root.classList.contains('p-static')){var k0=document.querySelector('#mapa .kmap');if(k0)k0.classList.add('in');return}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=window.IntersectionObserver;
+  var sel='.p-head,.sec-head,.sit-grid>.sit,.suena-foot,.scene-wrap,.cmp-col,.mid-cta,.s4,.how-phone,.pf-fs,.free-list>.fl,.pr-card,.timeline,.lead-form,.faq-list details,.cband,.pf-note';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return els.indexOf(x)>-1});e.style.setProperty('--d',(Math.min(sib.indexOf(e),5)*0.09)+'s');e.setAttribute('data-rv','')});
+  var ca=document.querySelector('.cierre-anim'),km=document.querySelector('#mapa .kmap');
+  if(!io||reduce){els.forEach(function(e){e.classList.add('in')});if(ca)ca.classList.add('in');if(km)km.classList.add('in');return}
+  var o=new io(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');o.unobserve(e.target)})},{threshold:.15});
+  els.forEach(function(e){o.observe(e)});
+  // Mats del cierre: se decodifican cuando el navegador está libre, nunca en medio del scroll
+  if(ca){var cimgs=[].slice.call(ca.querySelectorAll('img')),ready=null;
+    function dec(i){return new Promise(function(ok){function d(){(i.decode?i.decode():Promise.resolve()).then(ok,ok)}if(i.complete&&i.naturalWidth)d();else{i.addEventListener('load',d);i.addEventListener('error',ok)}})}
+    function prep(){return ready||(ready=Promise.all(cimgs.map(dec)))}
+    var ric=window.requestIdleCallback||function(f){setTimeout(f,1200)};
+    if(document.readyState==='complete')ric(prep);else addEventListener('load',function(){ric(prep)});
+    var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();prep().then(function(){requestAnimationFrame(function(){ca.classList.add('in')})})}},{threshold:.35});co.observe(ca)}
+  // el mapa aparece pregunta por pregunta
+  if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
+    var ok=new io(function(es){if(es[0].isIntersecting){km.classList.add('in');ok.disconnect()}},{threshold:.3});ok.observe(km)}
+})();
+</script>
+</body>
+</html>
