@@ -1,4 +1,4 @@
-// Cookies, medición y formulario de www.bel.community.
+// Cookies, medición y formularios de www.bel.community.
 // Va en cada página con <script src="bel.js"></script>, antes de los demás scripts.
 (function () {
   var FAMILIES_HOME = 'https://app.belcommunity.com/landing';
@@ -61,11 +61,11 @@
     fbq('track', 'PageView');
   }
 
-  function trackLead() {
-    if (advertising) window.fbq('track', 'Lead', { content_name: 'Colegios' });
+  function trackLead(formName) {
+    if (advertising) window.fbq('track', 'Lead', { content_name: formName });
     if (!measuring) return;
-    window.dataLayer.push({ event: 'school_lead_sent' });
-    if (window.posthog.capture) window.posthog.capture('school_lead_sent');
+    window.dataLayer.push({ event: 'web_form_sent', form: formName });
+    if (window.posthog.capture) window.posthog.capture('web_form_sent', { form: formName });
   }
 
   // ---------- Aviso de cookies (Iubenda) ----------
@@ -88,66 +88,84 @@
   };
   loadScript('https://embeds.iubenda.com/widgets/cafd6903-e066-4c1b-b291-021ac3d0add2.js');
 
-  // ---------- Formulario de colegios ----------
-  var form = document.getElementById('leadForm');
-  if (!form) return;
+  // ---------- Formularios ----------
+  // Todo <form data-form="Nombre" data-slack="#canal"> se guarda y avisa en ese canal. Cómo crear uno: CLAUDE.md.
+  document.querySelectorAll('form[data-form]').forEach(function (form) {
+    form.noValidate = true;
+    // Cada opción se guarda en español aunque la página se vea en otro idioma.
+    form.querySelectorAll('option:not([value])').forEach(function (o) { o.value = o.textContent; });
 
-  // Cada opción se guarda en español aunque la página se vea en otro idioma.
-  form.querySelectorAll('option:not([value])').forEach(function (o) { o.value = o.textContent; });
+    // Trampa para bots: un campo que las personas no ven.
+    var trap = document.createElement('input');
+    trap.name = 'website';
+    trap.tabIndex = -1;
+    trap.autocomplete = 'off';
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.cssText = 'position:absolute;left:-9999px';
+    form.appendChild(trap);
 
-  var invalid = form.querySelector('.f-err');
-  var failed = form.querySelector('.f-fail');
-  var button = form.querySelector('[type=submit]');
+    var button = form.querySelector('[type=submit]');
+    function show(selector, visible) {
+      var el = form.querySelector(selector);
+      if (el) el.hidden = !visible;
+    }
 
-  function isValid(el) {
-    if (el.type === 'checkbox') return el.checked;
-    if (el.type === 'email') return /^\S+@\S+\.\S+$/.test(el.value);
-    return Boolean(el.value.trim());
-  }
+    function isValid(el) {
+      if (el.type === 'checkbox') return el.checked;
+      if (el.type === 'radio') return Boolean(form.querySelector('[name="' + el.name + '"]:checked'));
+      if (el.type === 'email') return /^\S+@\S+\.\S+$/.test(el.value);
+      return Boolean(el.value.trim());
+    }
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    var allValid = true;
-    form.querySelectorAll('[required]').forEach(function (el) {
-      var ok = isValid(el);
-      el.classList.toggle('bad', !ok);
-      if (!ok) allValid = false;
-    });
-    invalid.hidden = allValid;
-    failed.hidden = true;
-    if (!allValid || button.disabled) return;
+    // El name de cada campo es la pregunta que se lee en Slack.
+    function readAnswers() {
+      var answers = {};
+      new FormData(form).forEach(function (value, question) {
+        if (question === 'website' || typeof value !== 'string' || !value.trim()) return;
+        answers[question] = answers[question] ? answers[question] + ', ' + value : value;
+      });
+      return Object.keys(answers).map(function (question) {
+        return { question: question, answer: answers[question] };
+      });
+    }
 
-    button.disabled = true;
-    fetch('/api/core/school-leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: form.nombre.value,
-        email: form.email.value,
-        school: form.colegio.value,
-        city: form.ciudad.value,
-        role: form.rol.value,
-        studentCount: form.alumnos.value,
-        schoolType: form.tipo.value,
-        phone: form.tel.value,
-        interest: form.interes.value,
-        source: form.origen.value,
-        message: form.msg.value,
-        website: form.website.value,
-        pageLanguage: document.documentElement.lang,
-        utmSource: visit.get('utm_source'),
-        utmMedium: visit.get('utm_medium'),
-        utmCampaign: visit.get('utm_campaign'),
-        referrer: document.referrer,
-      }),
-    })
-      .then(function (response) {
-        if (!response.ok) throw new Error('school-leads ' + response.status);
-        form.classList.add('sent');
-        form.querySelector('.f-ok').hidden = false;
-        trackLead();
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var allValid = true;
+      form.querySelectorAll('[required]').forEach(function (el) {
+        var ok = isValid(el);
+        el.classList.toggle('bad', !ok);
+        if (!ok) allValid = false;
+      });
+      show('.f-err:not(.f-fail)', !allValid);
+      show('.f-fail', false);
+      if (!allValid || button.disabled) return;
+
+      button.disabled = true;
+      fetch('/api/core/web-forms', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form: form.dataset.form,
+          channel: form.dataset.slack,
+          answers: readAnswers(),
+          website: trap.value,
+          page: location.pathname,
+          pageLanguage: document.documentElement.lang,
+          utmSource: visit.get('utm_source'),
+          utmMedium: visit.get('utm_medium'),
+          utmCampaign: visit.get('utm_campaign'),
+          referrer: document.referrer,
+        }),
       })
-      .catch(function () { failed.hidden = false; })
-      .then(function () { button.disabled = false; });
+        .then(function (response) {
+          if (!response.ok) throw new Error('web-forms ' + response.status);
+          form.classList.add('sent');
+          show('.f-ok', true);
+          trackLead(form.dataset.form);
+        })
+        .catch(function () { show('.f-fail', true); })
+        .then(function () { button.disabled = false; });
+    });
   });
 })();
