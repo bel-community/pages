@@ -136,6 +136,15 @@
         e.style.transform='translate('+(x-w/2)+'px,'+(y-h/2)+'px)';e.style.opacity=o;e.style.visibility=o?'visible':'hidden'});
     }else last=0;
     requestAnimationFrame(frame)}
+  // Ordenador: las tarjetas de vídeo se mueven (trocito animado de Mux del mismo profe), cargado después de la página
+  var PREF={conceci:'@apruebaconceci',flor:'@matesconflor',giuli:'@giulisinlimite',klodi:'@klodimates',luci:'@lucimaticas',rincon:'@elrincondelaprobado_'};
+  addEventListener('load',function(){if(!mqO.matches||reduceO||!window.BEL_VIDEOS)return;
+    var by={};[].concat(BEL_VIDEOS.es||[],BEL_VIDEOS.ar||[]).forEach(function(v){if(!v.mux)return;(by[v.h]=by[v.h]||[]).indexOf(v.mux)<0&&by[v.h].push(v.mux)});
+    var use={};
+    ring.querySelectorAll('.hc-v.tik img').forEach(function(img,i){var m=/casos\/([a-z]+)/.exec(img.getAttribute('src')||''),ids=m&&by[PREF[m[1]]];if(!ids||!ids.length)return;
+      var k=use[m[1]]=(use[m[1]]||0)+1,id=ids[(k-1)%ids.length],old=img.src,pre=new Image();
+      pre.onload=function(){img.src=pre.src};pre.src='https://image.mux.com/'+id+'/animated.webp?width=168&start='+(2+(i%3))+'&end='+(5+(i%3))+'&fps=12';});
+  });
   addEventListener('resize',function(){sz=[]});if(document.fonts)document.fonts.ready.then(function(){sz=[]});
   requestAnimationFrame(frame);
 
