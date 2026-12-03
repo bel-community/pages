@@ -3,11 +3,10 @@
 (function(){
   var hero=document.querySelector('.hero-casos');if(!hero)return;
   var css=`
-.hero.hero-casos{background:var(--beige);padding:0 0 72px;min-height:0}
+.hero.hero-casos{background-color:var(--beige);background-image:linear-gradient(#fff 1.5px,transparent 1.5px),linear-gradient(90deg,#fff 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px;padding:0 0 72px;min-height:0}
 .hero-casos .hero-visual{display:none}
 .hero-casos .hero-grid{display:block;position:relative;z-index:2}
 .hero-casos .hc-center{position:relative;max-width:680px;margin:0 auto;min-height:min(760px,calc(100vh - 120px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0 40px}
-.hero-casos .hc-center::before{content:"";position:absolute;inset:-10px -30px;background:radial-gradient(closest-side,var(--beige) 70%,transparent);z-index:-1}
 .hero-casos .eyebrow{background:var(--white);color:var(--navy);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 14px;border-radius:30px}
 .hero-casos h1{max-width:none;width:100%;margin:22px 0 24px}
 .hero-casos p.lead{margin:0 auto}
