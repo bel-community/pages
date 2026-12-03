@@ -57,6 +57,10 @@
   .hc-row .hc-v.num small{font-size:9px}
   .hc-row .hc-cap{font-size:13px}
 }
+/* Un color claro por audiencia: colegios crema, academias turquesa, familias rosa clarito (cuadriculado blanco suave) */
+.hero.hero-casos[data-casos=academias],.hero.hero-casos[data-casos=familias]{background-image:linear-gradient(rgba(255,255,255,.3) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.3) 1.5px,transparent 1.5px)}
+.hero.hero-casos[data-casos=academias]{background-color:var(--tq)}
+.hero.hero-casos[data-casos=familias]{background-color:var(--rosa)}
 @media (prefers-reduced-motion:reduce){.hc-track{animation:none}}`;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -86,11 +90,15 @@
     [num('15','min al día'),'Práctica corta, cada día'],[video('conceci3-2'),'“Las mates no son lo mío”']]
   };
   var t=A[hero.dataset.casos]||A.colegios;
+  // Ninguna tarjeta del mismo color que el fondo del hero
+  var avoid={academias:['tq'],familias:['pink','rosa']}[hero.dataset.casos]||[];
+  // Sobre turquesa el lima no contrasta: esas tarjetas pasan a crema
+  var swap={academias:{lime:'beige'}}[hero.dataset.casos]||{};
 
   // Ninguna tarjeta repite el fondo de sus vecinas (misma columna, columna de al lado y el empalme del bucle)
   t.forEach(function(x,i){if(typeof x[0]==='string')return;
     var near=[i-1,i-3,i-4,i-5,i-8,(i+4>=t.length?i%4:-1)].filter(function(j){return j>=0&&j!==i}).map(function(j){return t[j].c});
-    var free=x[0].a.filter(function(c){return near.indexOf(c)<0});x.c=(free.length?free:x[0].a)[0]});
+    var ok=x[0].a.map(function(c){return swap[c]||c}).filter(function(c,k,l){return avoid.indexOf(c)<0&&l.indexOf(c)===k});if(!ok.length)ok=x[0].a;var free=ok.filter(function(c){return near.indexOf(c)<0});x.c=(free.length?free:ok)[0]});
   function tile(x){return '<div class="hc-tile">'+(typeof x[0]==='string'?x[0]:x[0].h(x.c))+'<div class="hc-cap">'+x[1]+'</div></div>'}
   function track(list,d){var h=list.map(tile).join('');return '<div class="hc-track" style="--d:'+d+'s">'+h+h+'</div>'}
 
