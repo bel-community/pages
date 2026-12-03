@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js-anim")</script>
 <title>Bel · Diagnóstico de matemáticas para colegios</title>
 <meta name="description" content="Bel detecta las lagunas de cada alumno en matemáticas y las cierra antes del examen. Para colegios y academias.">
 <link rel="canonical" href="https://www.bel.community/">
@@ -1117,6 +1118,171 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   .hv-globo{right:-66px}
   .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(658px - 100cqw))}
 }
+
+/* ===== Propuesta de orden (3-dic-26) ===== */
+.p-sec{background:var(--beige);padding:112px 0}
+.p-rosa{background-color:var(--rosa);padding:150px 0}
+.p-celeste{background-color:var(--celeste);padding:150px 0}
+#faq.p-sec{background:var(--white)}
+.p-head{display:grid;grid-template-columns:1fr;gap:16px;justify-items:center;text-align:center;margin-bottom:56px}
+.p-head h2{max-width:1040px}
+.p-head .sub{max-width:720px}
+.p-head .pin-chip{margin-bottom:4px}
+.p-head.light .sub{color:var(--white);opacity:.85}
+.p-k{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.p-k b{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--navy);color:var(--white);letter-spacing:0;font-size:14px}
+.p-head.light .p-k b{background:var(--white);color:var(--azul)}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;margin-top:150px}
+#problema .p-head{align-items:start}
+.p-two .problem-mat{top:-252px;right:40px}
+.p-stat{position:relative;z-index:1;background:var(--white);border-radius:32px;padding:44px;display:flex;flex-direction:column;gap:16px}
+.p-stat .roc{font-size:104px;color:var(--azul);white-space:nowrap}
+.p-stat.red{background:var(--red);color:var(--white)}
+.p-stat.red .roc{color:var(--white)}
+.p-stat p{font-size:22px;font-weight:700;line-height:1.3;max-width:460px}
+.p-stat .src{margin-top:auto}
+.p-stat.red .src{color:var(--white);opacity:.85}
+.p-identity{font-size:22px;max-width:780px;margin-top:40px}
+.p-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.p-step{position:relative;background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none;transition:transform .25s ease, box-shadow .25s ease}
+a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.10)}
+.p-step .p-n{position:absolute;top:28px;right:32px;font-family:"Roc";font-size:44px;line-height:.8;color:var(--line)}
+.p-step .g3-ill{width:88px;height:88px;border-radius:44px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.p-step .g3-ill img{width:60px;height:60px}
+.p-step .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.p-step h3{font-size:26px;line-height:1.15}
+.p-step p{font-size:17px;flex:1}
+.p-go{font-weight:700;font-size:16px;margin-top:6px}
+#mapa .kmap{background:var(--white);border-radius:32px;padding:32px}
+.p-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+#mapa .kcompare{margin-top:24px}
+.board .ej-q{align-items:center}
+.board .ej-a{background:none;color:var(--azul);font-family:"Verveine",cursive;font-weight:400;font-size:30px;line-height:1;padding:0 2px;border-radius:0;transform:rotate(-3deg);display:inline-block}
+.board .ej-x{width:30px;height:30px;fill:none;stroke:var(--red);stroke-width:3.6;stroke-linecap:round;margin-left:-2px;transform:rotate(4deg)}
+.p-card{background:var(--white);border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.p-card .kb-ico{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.p-card .kb-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.p-card h3{font-size:24px;line-height:1.15}
+.p-card p{font-size:17px}
+.p-card .kstates{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.p-card .kstates span{border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.2}
+.p-card .kstates b{display:block;font-size:14px}
+.p-sub-head{display:grid;justify-items:center;text-align:center;gap:10px;margin:104px 0 40px}
+.p-h3{font-size:32px;line-height:1.15}
+.p-sub-head p{font-size:18px;max-width:620px}
+.p-story{display:grid;grid-template-columns:1fr minmax(0,380px);gap:80px;align-items:start}
+.ps-step{min-height:62vh;display:grid;grid-template-columns:52px 1fr;column-gap:20px;align-content:center;opacity:.3;transition:opacity .5s ease}
+.ps-step.on{opacity:1}
+.ps-step .n{grid-row:span 2;font-family:"Roc";font-size:28px;width:52px;height:52px;border-radius:26px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.ps-step h3{font-size:36px;line-height:1.1}
+.ps-step p{font-size:20px;margin-top:10px;max-width:460px}
+.ps-inline{display:none}
+.ps-phone{position:sticky;top:calc(50vh - 300px)}
+.ps-phone .shot-phone{position:relative;height:600px}
+.ps-phone img{position:absolute;inset:0;width:100%;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .55s ease,transform .55s ease}
+.ps-phone img.on{opacity:1;transform:none}
+#ruta .group h3{font-family:inherit;font-size:28px;line-height:1.15;text-transform:none}
+#ruta .g-src{margin-top:16px;font-size:14px;color:var(--grey)}
+.p-videos .vpill{background:var(--white)}
+.p-panel{background:var(--azul);color:var(--white);border-radius:40px;padding:72px}
+.p-panel .case{margin-bottom:56px}
+.p-panel .p-head{margin-bottom:48px}
+.p-panel .voices{margin-bottom:32px}
+.p-incl{list-style:none;display:grid;gap:10px;margin:28px 0}
+.p-incl li{display:flex;align-items:center;gap:12px;background:var(--white);border-radius:20px;padding:14px 18px;font-size:17px}
+.p-incl .tag{font-size:11px;flex:none}
+.p-spots{margin-top:20px;font-weight:700;font-size:16px}
+#pedir .lead-copy h2{margin-bottom:12px}
+#faq .faq-destello{display:none}
+
+/* progreso del GPS, fijo abajo */
+.p-gps{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--navy);box-shadow:0 10px 30px rgba(20,57,73,.25);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.p-gps.show{transform:translate(-50%,0)}
+.p-gps a{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:24px;color:var(--white);font-weight:700;font-size:14px;text-decoration:none;opacity:.6;transition:background .3s,opacity .3s,color .3s}
+.p-gps a b{font-family:"Roc";font-size:18px;line-height:.8}
+.p-gps a.on{background:var(--white);color:var(--navy);opacity:1}
+.cierre-anim{aspect-ratio:1280/790;height:auto}
+.cierre-anim img{position:absolute;left:0;top:0;width:100%;height:100%}
+.js-anim .cierre-anim .cm-mats{transform:translateY(102%);transition:transform 1.2s cubic-bezier(.2,.9,.3,1.08)}
+.cierre-anim.in .cm-mats{transform:none}
+@media (max-width:760px){.cierre-anim{position:relative!important}}
+/* modo estático (?static): para capturas y Figma */
+.p-static [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+.p-static .ps-step{min-height:0;opacity:1;margin-bottom:48px}
+.p-static .p-story{grid-template-columns:1fr}
+.p-static .ps-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.p-static .ps-step{grid-template-columns:44px 1fr;align-content:start}
+.p-static .ps-step h3{font-size:26px}.p-static .ps-step p{font-size:17px}
+.p-static .ps-phone{display:none}
+.p-static .ps-inline{display:block;grid-column:1/-1;max-width:300px;height:560px;margin-top:24px}
+.p-static .p-gps{display:none}
+.p-static #mapa .cn{opacity:1;transform:none}
+.p-static .cierre-anim .cm-mats{transform:none!important;transition:none}
+.p-static .hero .ej-a,.p-static .hero .ej-x path{animation:none}
+/* animaciones */
+[data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+[data-rv].in{opacity:1;transform:none}
+.hero .seg{transform-origin:left center;animation:pgrow 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .topic:nth-of-type(2) .seg{animation-delay:.15s}.hero .topic:nth-of-type(3) .seg{animation-delay:.3s}.hero .topic:nth-of-type(4) .seg{animation-delay:.45s}.hero .topic:nth-of-type(5) .seg{animation-delay:.6s}
+@keyframes pgrow{from{transform:scaleX(0)}}
+.js-anim .hero .ej-a{animation:pwrite .9s steps(9,end) .9s both}
+@keyframes pwrite{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+.js-anim .hero .ej-x path{stroke-dasharray:40;animation:pdraw .28s ease-out 1.9s both}
+.js-anim .hero .ej-x path+path{animation-delay:2.15s}
+@keyframes pdraw{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.hero .ej-pill{animation:ppop .5s cubic-bezier(.3,1.6,.5,1) 2.5s both}
+@keyframes ppop{from{transform:scale(.4);opacity:0}}
+.hero .hv-mat{animation:ppeek .9s cubic-bezier(.2,.9,.3,1.2) .5s both}
+@keyframes ppeek{from{transform:translateY(60%)}}
+.hero .hv-globo{animation:ppop .5s cubic-bezier(.3,1.6,.5,1) 1.3s both}
+.js-anim #mapa .cn{opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .5s ease}
+#mapa .kmap.in .cn{opacity:1;transform:none}
+.case-card .track i{transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.js-anim .hero .ej-a,.js-anim .hero .ej-x path{animation:none}.cierre-anim .cm-mats{transform:none;transition:none}[data-rv]{opacity:1;transform:none;transition:none}.hero .seg,.hero .ej-a,.hero .ej-pill,.hero .hv-mat,.hero .hv-globo{animation:none}#mapa .cn{opacity:1;transform:none}.ps-phone img{transition:none}}
+@media (max-width:980px){
+  .p-cards{grid-template-columns:1fr}
+  .p-steps,.p-cards{grid-template-columns:1fr}
+  .p-two{grid-template-columns:1fr;margin-top:0}
+  .p-story{grid-template-columns:1fr}
+  .ps-phone{display:none}
+  .ps-step{min-height:0;opacity:1;margin-bottom:56px;grid-template-columns:44px 1fr}
+  .ps-step .n{width:44px;height:44px}
+  .ps-inline{display:block;grid-column:1/-1;max-width:280px;height:500px;margin-top:24px}
+  .p-panel{padding:40px 24px;border-radius:28px}
+  .p-sub-head{flex-direction:column;align-items:start;gap:12px;margin-top:72px}
+}
+@media (max-width:760px){
+  .p-sec{padding:72px 0}
+  .p-stat{padding:32px 28px}.p-stat .roc{font-size:84px}.p-stat p{font-size:19px}
+  .p-identity{font-size:19px}
+  .p-gps a span{display:none}.p-gps a{padding:9px 14px}
+  .ps-step h3{font-size:28px}.ps-step p{font-size:18px}
+}
+
+/* Móvil: tamaños más contenidos (revisado contra claude.com, 3-dic-26) */
+@media (max-width:760px){
+  :root:root{--gut:20px}
+  html .p-step,html .p-card{padding:24px}
+  html body{font-size:16px}
+  html .hero h1{font-size:38px}
+  html .hero .lead{font-size:16px}
+  html section h2{font-size:28px}
+  html .sub{font-size:16px}
+  html .p-step h3,html .p-card h3,html #ruta .group h3{font-size:21px}
+  html .p-step p,html .p-card p,html #ruta .group p,html .g-do{font-size:15px}
+  html .p-step .g3-ill{width:64px;height:64px}html .p-step .g3-ill img{width:44px;height:44px}
+  html .p-h3{font-size:24px}
+  html .ps-step h3{font-size:22px}html .ps-step p{font-size:16px}
+  html .big-card .roc{font-size:76px}html .big-card p{font-size:18px}
+  html .stat-card .roc{font-size:60px}html .stat-card p{font-size:16px}html .stat-card.identity p{font-size:17px}
+  html .num-card .roc{font-size:44px}
+  html .case-card h3{font-size:20px}
+  html .kc-test b{font-size:56px}html .kc-bel li{font-size:15px}
+  html .close h2{font-size:56px}
+  html details .q{font-size:16px}html details .ans p{font-size:15px}
+  html .p-incl li{font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -1173,7 +1339,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
           <div class="topic"><span>Factorizar<small data-ar="3.º año">3.º ESO</small></span><span class="seg"><i style="flex:10;background:var(--lime)">10</i><i style="flex:8;background:var(--yellow)">8</i><i style="flex:6;background:var(--red);color:#fff">6</i></span></div>
           <div class="topic"><span>Ecuaciones<small data-ar="2.º grado · 3.º año">2.º grado · 3.º ESO</small></span><span class="seg"><i style="flex:13;background:var(--lime)">13</i><i style="flex:6;background:var(--yellow)">6</i><i style="flex:5;background:var(--red);color:#fff">5</i></span></div>
           <div class="legend"><span><b style="background:var(--lime)"></b>Lo saben</span><span><b style="background:var(--yellow)"></b>Casi</span><span><b style="background:var(--red)"></b>Por reforzar</span></div>
-          <div class="ejer"><div class="ej-k">Pregunta 6 del diagnóstico</div><div class="ej-q"><span>(a + b)² =</span><span class="ej-a">a² + b² ✗</span><span class="ej-pill">Idea errónea</span></div><div class="ej-r"><span data-ar="Eleva cada término y olvida el 2ab. No es un descuido: 12 alumnos lo hacen igual.">Eleva cada término y olvida el 2ab. No es un despiste: 12 alumnos lo hacen igual.</span></div></div>
+          <div class="ejer"><div class="ej-k">Pregunta 6 del diagnóstico</div><div class="ej-q"><span>(a + b)² =</span><span class="ej-a">a² + b²</span><svg class="ej-x" viewBox="0 0 40 40" aria-label="Incorrecta"><path d="M9 8C15 15 23 24 33 33"/><path d="M32 7C26 13 17 23 8 33"/></svg><span class="ej-pill">Idea errónea</span></div><div class="ej-r"><span data-ar="Eleva cada término y olvida el 2ab. No es un descuido: 12 alumnos lo hacen igual.">Eleva cada término y olvida el 2ab. No es un despiste: 12 alumnos lo hacen igual.</span></div></div>
         </div>
       </div>
       <img class="hv-mat" src="img/deco/mat-anteojos.png" alt="">
@@ -1185,6 +1351,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
 </section>
 
+
 <!-- 2 · Banda de creators (versión 6 de Figma, en lima): lleva a la sección de vídeos -->
 <section class="cband-sec">
   <div class="cband">
@@ -1195,6 +1362,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     <div class="cb-pills"><a class="cpill2" href="#videos">@lucimaticas<b>5,2 M</b></a><a class="cpill2" href="#videos">@lanprofe<b>2,7 M</b></a><a class="cpill2" href="#videos">@elrincondelaprobado_<b>2,3 M</b></a><a class="cpill2" href="#videos">@apruebaconceci<b>2,2 M</b></a><a class="cpill2" href="#videos">@matesconflor<b>2 M</b></a><a class="cpill2" href="#videos">@klodimates<b>1,6 M</b></a><a class="cpill2" href="#videos">@paulimathteacher<b>477 mil</b></a><a class="cpill2" href="#videos">@giulisinlimite<b>271 mil</b></a><a class="cpill2" href="#videos">@numerosconelena</a><a class="cpill2" href="#videos">@aprendematesconmaria</a><a class="cpill2" href="#videos">@matemara__</a><a class="cpill2" href="#videos">@nadiateexplica</a><a class="cpill2" href="#videos">@merinnova_</a><a class="cpill2" href="#videos">@mate.ignatico</a><a class="cpill2" href="#videos">@gastimaticas</a><a class="cpill2" href="#videos">@ingenieroalrescate</a></div>
   </div>
 </section>
+
 
 <!-- 4 · La tensión, en su aula -->
 <section class="sec problem">
@@ -1219,33 +1387,33 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
 </section>
 
-<!-- 7 · El diagnóstico: el mapa de conocimientos (v3) -->
-<section class="sec gps-sec" id="diagnostico">
-  <span id="como-funciona"></span>
+<!-- P2 · Cómo funciona: el GPS es el índice de la página -->
+<section class="sec p-sec" id="como-funciona">
+  <span id="diagnostico"></span>
   <div class="wrap">
-    <div class="sec-head center">
-      <h2 class="center" data-ar="Funciona como un GPS para aprobar la próxima prueba">Funciona como un GPS para aprobar el próximo examen</h2>
-      <p class="sub center">Sabe adónde va cada alumno, dónde está hoy y qué camino le queda.</p>
+    <div class="p-head">
+      <div><span class="p-k">Cómo funciona</span>
+      <h2 data-ar="Funciona como un GPS para aprobar la próxima prueba">Funciona como un GPS para aprobar el próximo examen</h2></div>
+      <p class="sub">Sabe adónde va cada alumno, dónde está hoy y qué camino le queda.</p>
     </div>
-    <div class="gps3">
-      <div class="g3"><span class="g3-ill" style="background:var(--yellow)"><img src="img/ilus/destino.svg" alt=""></span><div><span class="k">El destino</span><h3 data-ar="La prueba">El examen</h3><p>El profe carga la fecha y los temas. Bel arma la ruta hasta ahí.</p></div></div>
-      <a class="g3 g3-link" href="#mapa"><span class="g3-ill" style="background:var(--rosa)"><img src="img/ilus/partida.svg" alt=""></span><div><span class="k">El punto de partida</span><h3>El diagnóstico del alumno</h3><p>Dónde está de verdad cada alumno, no dónde debería estar según su curso.</p><span class="g3-go">Ver cómo →</span></div></a>
-      <a class="g3 g3-link" href="#videos"><span class="g3-ill" style="background:var(--celeste)"><img src="img/ilus/ruta.svg" alt=""></span><div><span class="k">La ruta</span><h3 data-ar="Videos y práctica">Vídeos y práctica</h3><p data-ar="Cada alumno recorre su camino con videos cortos y ejercicios.">Cada alumno recorre su camino con vídeos cortos y ejercicios.</p><span class="g3-go">Ver cómo →</span></div></a>
+    <div class="p-steps">
+      <div class="p-step"><span class="p-n">01</span><span class="g3-ill" style="background:var(--yellow)"><img src="img/ilus/destino.svg" alt=""></span><span class="k">El destino</span><h3 data-ar="La prueba">El examen</h3><p>El profe carga la fecha y los temas. Bel arma la ruta hasta ahí.</p></div>
+      <a class="p-step" href="#mapa"><span class="p-n">02</span><span class="g3-ill" style="background:var(--rosa)"><img src="img/ilus/partida.svg" alt=""></span><span class="k">El punto de partida</span><h3>El diagnóstico del alumno</h3><p>Dónde está de verdad cada alumno, no dónde debería estar según su curso.</p><span class="p-go">Ver cómo →</span></a>
+      <a class="p-step" href="#ruta"><span class="p-n">03</span><span class="g3-ill" style="background:var(--celeste)"><img src="img/ilus/ruta.svg" alt=""></span><span class="k">La ruta</span><h3>Tres ritmos y vídeos</h3><p data-ar="Cada alumno recorre su camino con videos cortos y ejercicios.">Cada alumno recorre su camino con vídeos cortos y ejercicios.</p><span class="p-go">Ver cómo →</span></a>
     </div>
   </div>
 </section>
 
-<!-- 4b · El diagnóstico: el punto de partida del GPS (rosa claro, como el pin) -->
-<section class="sec diag2" id="mapa">
+<!-- P3 · 02 El punto de partida -->
+<section class="sec p-sec p-rosa" id="mapa">
   <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z"/></svg>
   <div class="wrap">
-    <div class="sec-head center">
-      <span class="pin-chip"><img src="img/ilus/partida.svg" alt="">El punto de partida</span>
-      <h2 class="center">El diagnóstico pinta el mapa de cada alumno</h2>
-      <p class="sub center" data-ar="Cada tema se apoya en temas anteriores. Cuando el alumno se equivoca, el diagnóstico baja por el mapa, tema a tema, hasta encontrar dónde empieza el problema: la laguna.">Cada tema se apoya en temas anteriores. Cuando el alumno se equivoca, el diagnóstico baja por el mapa, tema a tema, hasta encontrar dónde empieza el problema: la laguna.</p>
+    <div class="p-head">
+      <div><span class="pin-chip"><img src="img/ilus/partida.svg" alt="">El punto de partida</span>
+      <h2>El diagnóstico pinta el mapa de cada alumno</h2></div>
+      <p class="sub" data-ar="Cada tema se apoya en temas anteriores. Cuando el alumno se equivoca, el diagnóstico baja por el mapa hasta encontrar dónde empieza el problema: la laguna.">Cada tema se apoya en temas anteriores. Cuando el alumno se equivoca, el diagnóstico baja por el mapa hasta encontrar dónde empieza el problema: la laguna.</p>
     </div>
-    <div class="km-grid">
-      <div class="kmap">
+    <div class="kmap">
         <div class="kmap-scroll"><div class="kcanvas" data-edges="nA-nB,nA-nC,nC-nD,nD-nF,nA-nE">
           <div class="band b1"><span data-ar="1.º año">2.º ESO</span></div>
           <div class="band b2"><span data-ar="7.º grado">1.º ESO</span></div>
@@ -1267,22 +1435,13 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
         </div>
         <p class="kcap" data-ar="Las preguntas que le hizo Bel a Sol (2.º año), en orden. Su laguna estaba en 7.º grado.">Las preguntas que le hizo Bel a Sol (3.º de ESO), en orden. Su laguna estaba en 1.º de ESO.</p>
       </div>
-      <div class="kboth">
-        <div class="kb-head">
-          <span class="kk">Un mismo diagnóstico, cada alumno a su nivel</span>
-          <h3 data-ar="Desafía a todos los alumnos, estén donde estén">Desafía a todos los alumnos, estén donde estén</h3>
-        </div>
-        <div class="kb-dir">
-          <span class="kb-ico" style="background:var(--lime)"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></span>
-          <div><b data-ar="Si le va bien, sube">Si le va bien, sube</b><p data-ar="Las preguntas se vuelven cada vez más difíciles sobre lo que ya sabe. Los que van adelantados también se sienten desafiados.">Las preguntas se vuelven cada vez más difíciles sobre lo que ya sabe. Los que van adelantados también se sienten desafiados.</p></div>
-        </div>
-        <div class="kb-dir">
-          <span class="kb-ico" style="background:var(--red);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span>
-          <div><b data-ar="Si le cuesta, baja">Si le cuesta, baja</b><p data-ar="Baja por el mapa, tema a tema, hasta encontrar su laguna. Nadie se queda mirando preguntas que no puede responder.">Baja por el mapa, tema a tema, hasta encontrar su laguna. Nadie se queda mirando preguntas que no puede responder.</p></div>
-        </div>
-        <p class="kb-foot" data-ar="Resultado: todo el curso trabaja a su nivel al mismo tiempo, sin importar dónde está cada alumno.">Resultado: todo el curso trabaja a su nivel al mismo tiempo, sin importar dónde está cada alumno.</p>
-      </div>
-      <div class="kcompare">
+    <div class="p-cards">
+      <div class="p-card"><span class="kb-ico" style="background:var(--lime)"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></span><h3>Si le va bien, sube</h3><p data-ar="Las preguntas se vuelven más difíciles sobre lo que ya sabe. Los que van adelantados también se sienten desafiados.">Las preguntas se vuelven más difíciles sobre lo que ya sabe. Los que van adelantados también se sienten desafiados.</p></div>
+      <div class="p-card"><span class="kb-ico" style="background:var(--red);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span><h3>Si le cuesta, baja</h3><p data-ar="Baja por el mapa, tema a tema, hasta encontrar su laguna. Nadie se queda mirando preguntas que no puede responder.">Baja por el mapa, tema a tema, hasta encontrar su laguna. Nadie se queda mirando preguntas que no puede responder.</p></div>
+
+    </div>
+
+    <div class="kcompare">
         <div class="kc-test">
           <span class="kk">Un test normal</span>
           <b class="roc">6/10</b>
@@ -1304,22 +1463,30 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
           </div>
         </div>
       </div>
+    <div class="p-sub-head">
+      <h3 class="p-h3">Así lo vive el alumno</h3>
+      <p data-ar="15 minutos en clase, desde su celular, tablet o compu.">15 minutos en clase, desde su móvil, tablet u ordenador.</p>
     </div>
-    <div class="mid-cta">
-      <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</a>
-      <span data-ar="Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.">Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.</span>
+    <div class="p-story">
+      <div class="ps-steps">
+        <div class="ps-step on" data-i="0"><span class="n">1</span><h3>Responde</h3><p>Preguntas cortas de su curso y de las bases que lo sostienen.</p><div class="shot-phone ps-inline"><img src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"></div></div>
+        <div class="ps-step" data-i="1"><span class="n">2</span><h3 data-ar="Dice qué tan seguro está">Dice cómo de seguro está</h3><p data-ar="Y por qué eligió esa respuesta. Así sabemos si es un descuido o una idea errónea.">Y por qué eligió esa respuesta. Así sabemos si es un despiste o una idea errónea.</p><div class="shot-phone ps-inline"><img src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"></div></div>
+        <div class="ps-step" data-i="2"><span class="n">3</span><h3>Recibe su plan para practicar</h3><p data-ar="En orden: primero lo que más le cuesta, con los videos de cada paso. Y vos, el tablero del curso ese mismo día.">En orden: primero lo que más le cuesta, con los vídeos de cada paso. Y tú, el tablero del curso ese mismo día.</p><div class="shot-phone ps-inline"><img src="img/pantalla-plan.png" data-ar-src="img/pantalla-plan-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden"></div></div>
+      </div>
+      <div class="ps-phone"><div class="shot-phone"><img class="on" src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"><img src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"><img src="img/pantalla-plan.png" data-ar-src="img/pantalla-plan-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden"></div></div>
     </div>
   </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z"/></svg>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--celeste)"/></svg>
 </section>
 
-<!-- 5 · Una clase, tres ritmos (el resultado para el profe) -->
-<section class="sec rhythms">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V22C1100 80 760 -10 420 40C260 64 120 52 0 34Z"/></svg>
+<!-- P4 · 03 La ruta -->
+<section class="sec p-sec p-celeste grid-bg" id="ruta">
+  <span id="videos"></span>
   <div class="wrap">
-    <div class="sec-head center">
-      <h2 class="center">Una clase, tres ritmos</h2>
-      <p class="sub center" data-ar="Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptás la clase para unos pocos: la organizás para todos, según dónde está cada uno.">Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptas la clase para unos pocos: la organizas para todos, según dónde está cada uno.</p>
+    <div class="p-head">
+      <div><span class="pin-chip ruta-chip"><img src="img/ilus/ruta.svg" alt="">La ruta</span>
+      <h2>Una clase, tres ritmos</h2></div>
+      <p class="sub" data-ar="Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptás la clase para unos pocos: la organizás para todos.">Con el mapa de cada alumno, el tablero arma tres grupos para tu próxima clase. No adaptas la clase para unos pocos: la organizas para todos.</p>
     </div>
     <div class="groups">
       <div class="group"><div class="g-top"><span class="tag tag-red">Grupo 1 · 9 alumnos</span></div><h3>Volver a enseñar</h3><p data-ar="Les faltan bases de años anteriores. Sabés exactamente quiénes son y qué tema no entendieron.">Les faltan bases de cursos anteriores. Sabes exactamente quiénes son y qué tema no entendieron.</p><div class="g-names" data-g="1"></div><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; se lo explicás solo a ellos. &lt;b&gt;La app:&lt;/b&gt; su ruta empieza por esa base."><b>Tú:</b> se lo explicas solo a ellos. <b>La app:</b> su ruta empieza por esa base.</div></div>
@@ -1327,55 +1494,24 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
       <div class="group"><div class="g-top"><span class="tag tag-lime">Grupo 3 · 6 alumnos</span></div><h3>Ya lo domina</h3><p data-ar="Ya dominan los temas de la prueba. Es el momento de llevarlos más lejos.">Ya dominan los temas del examen. Es el momento de llevarlos más lejos.</p><div class="g-names" data-g="3"></div><div class="g-do" data-ar="&lt;b&gt;Vos:&lt;/b&gt; un desafío o que ayuden a otros. &lt;b&gt;La app:&lt;/b&gt; lo que viene después."><b>Tú:</b> un reto o que ayuden a otros. <b>La app:</b> lo que viene después.</div></div>
     </div>
     <p class="g-src" data-ar="Grupos reales de un 1.º año de 24 alumnos, frente a una prueba de triángulos (noviembre de 2026).">Grupos reales de un 1.º de ESO de 24 alumnos, frente a un examen de triángulos (noviembre de 2026).</p>
+    <div class="p-sub-head">
+      <h3 class="p-h3" data-ar="Y en casa, los videos de los profes que ya siguen">Y en casa, los vídeos de los profes que ya siguen</h3>
+      <p data-ar="Bel ordena más de 5.000 videos cortos por tema y arma con ellos la ruta de cada alumno.">Bel ordena más de 5.000 vídeos cortos por tema y arma con ellos la ruta de cada alumno.</p>
+    </div>
+    <div class="p-videos"><div class="vrow" id="vrow"></div></div>
   </div>
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
 </section>
 
-<!-- 6 · Así lo vive el alumno (sección propia) -->
-<section class="sec alumno" id="alumno">
+<!-- P5 · Resultados: panel azul dentro de la página -->
+<section class="sec p-sec" id="resultados">
   <div class="wrap">
-    <div class="sec-head center">
-      <h2 class="center">Así lo vive el alumno</h2>
-      <p class="sub center" data-ar="15 minutos en clase, desde su celular, tablet o compu. Responde, dice qué tan seguro está y recibe su plan.">15 minutos en clase, desde su móvil, tablet u ordenador. Responde, dice cómo de seguro está y recibe su plan.</p>
-    </div>
-    <div class="diag-row">
-      <div class="dstep"><div class="shot-phone"><img src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"></div><div class="cap"><span class="n">1</span><div><b>Responde</b><span>Preguntas cortas de su curso y de las bases que lo sostienen.</span></div></div></div>
-      <div class="dstep"><div class="shot-phone"><img src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"></div><div class="cap"><span class="n">2</span><div><b data-ar="Dice qué tan seguro está">Dice cómo de seguro está</b><span data-ar="Y por qué eligió esa respuesta. Así sabemos si es un descuido o una idea errónea.">Y por qué eligió esa respuesta. Así sabemos si es un despiste o una idea errónea.</span></div></div></div>
-      <div class="dstep"><div class="shot-phone"><img src="img/pantalla-plan.png" data-ar-src="img/pantalla-plan-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden, con los vídeos de cada paso"></div><div class="cap"><span class="n">3</span><div><b>Recibe su plan para practicar</b><span data-ar="En orden: primero lo que más le cuesta, con los videos de cada paso. Y vos, el tablero del curso ese mismo día.">En orden: primero lo que más le cuesta, con los vídeos de cada paso. Y tú, el tablero del curso ese mismo día.</span></div></div></div>
-    </div>
-
-  </div>
-</section>
-
-
-
-
-
-
-
-
-<!-- 8 · Vídeos de creators -->
-<section class="sec videos ruta-sec" id="videos">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V22C1100 80 760 -10 420 40C260 64 120 52 0 34Z"/></svg>
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="pin-chip ruta-chip"><img src="img/ilus/ruta.svg" alt="">La ruta</span>
-      <h2 class="center" data-ar="Un plan para cada alumno, con videos y práctica">Un plan para cada alumno, con vídeos y práctica</h2>
-      <p class="sub center" data-ar="Bel ordena más de 5.000 videos cortos por tema y arma con ellos la ruta de cada alumno: en qué orden ver, qué practicar y cuándo volver a autoevaluarse. Los explican creators de matemática que tus alumnos ya siguen.">Bel ordena más de 5.000 vídeos cortos por tema y arma con ellos la ruta de cada alumno: en qué orden ver, qué practicar y cuándo volver a autoevaluarse. Los explican creators de matemáticas que tus alumnos ya siguen.</p>
-    </div>
-    <div class="vrow" id="vrow"></div>
-  </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--azul)"/></svg>
-</section>
-
-<!-- 9 · Resultados: un curso real -->
-<section class="sec proof" id="resultados">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Un curso real, en una semana</h2>
-      <p class="sub" style="opacity:.9" data-ar="1.º año · 24 alumnos · del diagnóstico en clase a la prueba de triángulos, noviembre de 2026.">1.º de ESO · 24 alumnos · del diagnóstico en clase al examen de triángulos, noviembre de 2026.</p>
-    </div>
-    <div class="case">
+    <div class="p-panel">
+      <div class="p-head light">
+        <div><span class="p-k">Resultados</span><h2>Un curso real, en una semana</h2></div>
+        <p class="sub" data-ar="1.º año · 24 alumnos · del diagnóstico en clase a la prueba de triángulos, noviembre de 2026.">1.º de ESO · 24 alumnos · del diagnóstico en clase al examen de triángulos, noviembre de 2026.</p>
+      </div>
+      <div class="case">
       <div class="case-card">
         <div class="k" data-ar="Los 12 alumnos que repitieron el diagnóstico antes de la prueba">Los 12 alumnos que repitieron el diagnóstico antes del examen</div>
         <h3 data-ar="Lagunas en los temas de la prueba">Lagunas en los temas del examen</h3>
@@ -1400,37 +1536,24 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
         <span class="bub" style="--bg:var(--pink)">«Por fin una herramienta que me permite darle a cada alumno lo que necesita.»</span>
       </div>
     </div>
-    <div class="mid-cta">
-      <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</a>
-      <span data-ar="Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.">Gratis para un curso durante un trimestre. Sin tarjeta y sin permanencia.</span>
       <a class="case-link light" href="#" data-case><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b data-ar="Descargá el caso real de un colegio">Descarga el caso real de un colegio</b> · <span data-ar="PDF, 5 páginas">PDF, 5 páginas</span></span></a>
     </div>
   </div>
-  </section>
-
-<!-- 10 · El piloto, pieza por pieza -->
-<section class="sec start grid-bg" id="piloto-gratis">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--azul)"/></svg>
-  <div class="wrap">
-    <div class="start-head">
-      <h2 data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</h2>
-      <p class="sub" data-ar="Un curso durante un trimestre, sin costo y sin permanencia.">Un curso durante un trimestre, sin coste y sin permanencia.</p>
-    </div>
-    <div class="stack">
-      <div class="piece"><span class="tag" style="background:var(--yellow)">Para ti</span><b data-ar="Mapa del curso y tres grupos">Mapa del curso y tres grupos</b><span data-ar="El mismo día del diagnóstico sabés qué volver a explicar y a quién.">El mismo día del diagnóstico sabes qué volver a explicar y a quién.</span></div>
-      <div class="piece"><span class="tag" style="background:var(--pink)">Para cada alumno</span><b>Su ruta y autoevaluaciones ilimitadas</b><span data-ar="Su plan en la app, con videos y ejercicios, y su informe para la familia.">Su plan en la app, con vídeos y ejercicios, y su informe para la familia.</span></div>
-      <div class="piece"><span class="tag" style="background:var(--celeste)">Para el colegio</span><b>El progreso, tema por tema</b><span>Un tablero que muestra cómo avanza cada alumno en cada tema, con evaluaciones constantes.</span></div>
-    </div>
-    <div class="spots"><span data-only="es">Plazas para el próximo trimestre: 15 colegios. Alta durante diciembre.</span><span data-only="ar">Alta antes del 20 de febrero, para empezar con el inicio de clases.</span></div>
-  </div>
 </section>
 
-<!-- 11 · Formulario B2B -->
-<section class="sec lead-sec" id="pedir">
+<!-- P6 · El piloto + formulario (un solo cierre) -->
+<section class="sec p-sec lead-sec" id="pedir">
+  <span id="piloto-gratis"></span>
   <div class="wrap lead-grid">
     <div class="lead-copy">
+      <span class="p-k">El piloto</span>
       <h2 data-ar="Pedí el piloto para tu colegio">Pide el piloto para tu colegio</h2>
-      <p class="sub" data-ar="Si sos profe, coordinador o director, completá esto y te escribimos para elegir el curso y la fecha del diagnóstico.">Si eres profe, coordinador o director, rellena esto y te escribimos para elegir el curso y la fecha del diagnóstico.</p>
+      <p class="sub" data-ar="Un curso durante un trimestre, sin costo y sin permanencia.">Un curso durante un trimestre, sin coste y sin permanencia.</p>
+      <ul class="p-incl">
+        <li><span class="tag" style="background:var(--yellow)">Para ti</span><b data-ar="Mapa del curso y tres grupos">Mapa del curso y tres grupos</b></li>
+        <li><span class="tag" style="background:var(--pink)">Para cada alumno</span><b>Su ruta y autoevaluaciones ilimitadas</b></li>
+        <li><span class="tag" style="background:var(--celeste)">Para el colegio</span><b>El progreso, tema por tema</b></li>
+      </ul>
       <div class="timeline">
         <div class="k">Qué pasa después</div>
         <div class="tl-wrap">
@@ -1440,6 +1563,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
           <div class="tl-row"><span class="tdot">4</span><div class="tbody" style="padding-bottom:0"><div class="when">Ese mismo día</div><b data-ar="Vos tenés el tablero y los grupos; cada alumno, su ruta">Tú tienes el tablero y los grupos; cada alumno, su ruta</b></div></div>
         </div>
       </div>
+      <p class="p-spots"><span data-only="es">Plazas para el próximo trimestre: 15 colegios. Alta durante diciembre.</span><span data-only="ar">Alta antes del 20 de febrero, para empezar con el inicio de clases.</span></p>
     </div>
     <div class="lead-col">
     <form class="lead-form" id="leadForm" data-form="Colegio interesado" data-slack="#b2b">
@@ -1487,11 +1611,11 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 </section>
 
 <!-- 12 · Preguntas frecuentes -->
-<section class="sec faq" id="faq">
+<section class="sec faq p-sec" id="faq">
   <img class="deco faq-destello" src="img/deco/destello.png" alt="">
   <img class="deco faq-monito" src="img/deco/faq-monito.png" alt="">
   <div class="wrap">
-    <div class="sec-head center"><h2 class="center">Preguntas frecuentes</h2></div>
+    <div class="p-head"><div><span class="p-k">Dudas</span><h2>Preguntas frecuentes</h2></div></div>
     <div class="faq-list">
       <details open><summary><span class="fi" style="background:var(--yellow)"><img src="img/ilus/despertador.svg" alt=""></span><span class="q">¿Cuánto tiempo le quita al profe?</span><span class="pm">+</span></summary>
         <div class="ans"><p data-ar="Ninguna hora extra. El diagnóstico se hace en clase y dura 15 minutos: el profe lo lanza desde Bel y a cada alumno le aparece en su cuenta, para responderlo desde su dispositivo.">Ninguna hora extra. El diagnóstico se hace en clase y dura 15 minutos: el profe lo lanza desde Bel y a cada alumno le aparece en su cuenta, para responderlo desde su dispositivo.</p><p data-ar="Al instante, el profe ve los resultados corregidos y un tablero que cruza la información de todos sus alumnos: qué volver a explicar y a quién. La práctica la hace cada alumno en la app, sin que el profe tenga que preparar ni corregir nada.">Al instante, el profe ve los resultados corregidos y un tablero que cruza la información de todos sus alumnos: qué volver a explicar y a quién. La práctica la hace cada alumno en la app, sin que el profe tenga que preparar ni corregir nada.</p></div></details>
@@ -1520,10 +1644,11 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
       </div>
     </div>
   </div>
-  <img class="deco cierre-mats" src="img/deco/cierre-mats.png" alt="Los Mats, la mascota de Bel">
+  <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img src="img/deco/cierre-rosa.png" alt=""><img class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
 </section>
 
 <!-- Footer -->
+<nav class="p-gps" aria-label="Pasos del GPS"><a href="#como-funciona" data-s="como-funciona"><b>01</b><span>El destino</span></a><a href="#mapa" data-s="mapa"><b>02</b><span>Punto de partida</span></a><a href="#ruta" data-s="ruta"><b>03</b><span>La ruta</span></a></nav>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -1699,6 +1824,43 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
   // bel.js guarda el formulario y avisa en #b2b; cuando lo marca como enviado (clase sent), baja el PDF.
   new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<script>
+(function(){
+  if(/static/.test(location.search)){document.documentElement.classList.add('p-static');var km0=document.querySelector('#mapa .kmap');if(km0)km0.classList.add('in');return}
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=window.IntersectionObserver;
+  // 1 · aparición al hacer scroll, con escalonado entre hermanos
+  var sel='.p-head,.prob-grid>.big-card,.prob-grid>.stat-card,.p-step,.p-card,#ruta .group,.p-sub-head,.p-videos,.p-panel .case-card,.p-panel .num-card,.p-panel .bub,.p-incl li,.timeline,.faq-list details,.cband';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return els.indexOf(x)>-1});e.style.setProperty('--d',(Math.min(sib.indexOf(e),5)*0.09)+'s');e.setAttribute('data-rv','')});
+  var bars=[].slice.call(document.querySelectorAll('.case-card .track i'));
+  bars.forEach(function(i){i.dataset.w=i.style.width;if(!reduce)i.style.width='0'});
+  var nums=[].slice.call(document.querySelectorAll('.p-panel .num-card .roc'));
+  function count(el){var m=el.textContent.match(/^(\d+)(.*)$/);if(!m||reduce)return;var to=+m[1],rest=m[2],t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1100);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k)+rest;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  if(!io||reduce){els.forEach(function(e){e.classList.add('in')});var ca0=document.querySelector('.cierre-anim');if(ca0)ca0.classList.add('in');var km=document.querySelector('#mapa .kmap');if(km)km.classList.add('in');return}
+  var o=new io(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('in');o.unobserve(t);
+    if(t.classList.contains('case-card'))bars.forEach(function(i){i.style.width=i.dataset.w});
+    if(t.classList.contains('num-card'))count(t.querySelector('.roc'));
+  })},{threshold:.15});
+  els.forEach(function(e){o.observe(e)});
+  var ca=document.querySelector('.cierre-anim');
+  if(ca){var ready=Promise.all([].map.call(ca.querySelectorAll('img'),function(i){return i.decode?i.decode().catch(function(){}):0}));var co=new io(function(es){if(es[0].isIntersecting){co.disconnect();ready.then(function(){ca.classList.add('in')})}},{threshold:.35});co.observe(ca)}
+  // 2 · el mapa aparece pregunta por pregunta
+  var km=document.querySelector('#mapa .kmap');
+  if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
+    var ok=new io(function(es){if(es[0].isIntersecting){km.classList.add('in');ok.disconnect()}},{threshold:.3});ok.observe(km)}
+  // 3 · el alumno: el móvil cambia de pantalla según el paso
+  var steps=[].slice.call(document.querySelectorAll('.ps-step')),imgs=[].slice.call(document.querySelectorAll('.ps-phone img'));
+  var so=new io(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var i=+e.target.dataset.i;steps.forEach(function(s,j){s.classList.toggle('on',j===i)});imgs.forEach(function(m,j){m.classList.toggle('on',j===i)})})},{rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(function(s){so.observe(s)});
+  // 4 · el GPS de abajo marca en qué paso estás
+  var gps=document.querySelector('.p-gps'),links=[].slice.call(gps.querySelectorAll('a'));
+  var ids=['como-funciona','mapa','ruta'],secs=ids.map(function(id){return document.getElementById(id)});
+  function upd(){var y=innerHeight*.5,cur=-1;secs.forEach(function(s,i){var r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)cur=i});gps.classList.toggle('show',cur>-1);links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+  addEventListener('scroll',upd,{passive:true});upd();
 })();
 </script>
 </body>
