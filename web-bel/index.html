@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bel · Diagnóstico de matemáticas para colegios</title>
 <meta name="description" content="Bel detecta las lagunas de cada alumno en matemáticas y las cierra antes del examen. Para colegios y academias.">
+<link rel="canonical" href="https://www.bel.community/">
 <style>
 @font-face{font-family:"Roc";src:url("fonts/RocGrotesk-CondensedBlack.otf") format("opentype");font-weight:900}
 @font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Regular.otf") format("opentype");font-weight:400}
@@ -194,7 +195,7 @@ h2{font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.01em}
 .videos .vpill.v{background:var(--beige)}
 .vrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .vframe{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy)}
-.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vtitle{position:absolute;left:10px;right:10px;top:54px;z-index:2;pointer-events:none;font-family:"Roc",Impact,sans-serif;text-transform:uppercase;font-size:22px;line-height:.9;-webkit-text-stroke:6px #fff;paint-order:stroke fill;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:3px 3px 0}
 .vtitle{transition:opacity .4s}
 .vcard.playing .vtitle{opacity:0}
@@ -1076,7 +1077,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     <nav>
       <a href="index.html" class="on" aria-current="page">Colegios</a>
       <a href="academias.html">Academias</a>
-      <a href="familias.html">Familias</a>
+      <a href="https://app.belcommunity.com/landing">Familias</a>
     </nav>
     <div class="acts">
       <div class="dd lang"><button class="dd-btn lang-btn" aria-expanded="false" aria-label="País e idioma"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="lang-cur">ES</span><svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-panel lang-panel country" role="group" aria-label="País e idioma"><button data-c="es" class="on"><b>España</b><small>Español</small></button><button data-c="ca"><b>España</b><small>Català</small></button><button data-c="ar"><b>Argentina</b><small>Español</small></button><button data-c="en"><b>Estados Unidos</b><small>English</small></button></div></div>
@@ -1086,7 +1087,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     </div>
   </div>
   <div class="menu">
-    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a><a href="familias.html">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
+    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a><a href="https://app.belcommunity.com/landing">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
     <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis" style="margin-top:12px">Diagnostica tu aula gratis</a>
   </div>
 </header>
@@ -1415,10 +1416,11 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
       </fieldset>
       <label class="f-row">¿Cómo nos conociste?<select name="origen" required><option value="">Elige una opción</option><option>Una reunión con alguien de Bel</option><option>Un mail de Bel</option><option>Un evento o congreso</option><option>Otro colegio o un compañero</option><option>Los vídeos de Bel en redes</option><option>Buscando en internet</option><option>Otro</option></select></label>
       <label class="f-row">¿Algo que debamos saber? (opcional)<textarea name="msg" rows="3" placeholder="Por ejemplo: el curso que te preocupa o la fecha del próximo examen"></textarea></label>
-      <label class="consent"><input type="checkbox" name="ok" required><span data-ar="Acepto que Bel use estos datos para contactarme sobre el piloto. Política de privacidad.">Acepto que Bel use estos datos para contactarme sobre el piloto. Política de privacidad.</span></label>
-      <input type="hidden" name="utm_source"><input type="hidden" name="utm_campaign"><input type="hidden" name="referrer">
+      <label class="consent"><input type="checkbox" name="ok" required><span><span data-ar="Acepto que Bel use estos datos para contactarme sobre el piloto.">Acepto que Bel use estos datos para contactarme sobre el piloto.</span> <a href="https://app.belcommunity.com/legal#privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
       <button class="btn btn-primary" type="submit" data-ar="Quiero el piloto gratis">Quiero el piloto gratis</button>
       <p class="f-err" hidden>Revisa los campos marcados.</p>
+      <p class="f-err f-fail" hidden data-ar="No pudimos enviarlo. Probá de nuevo o escribinos por WhatsApp.">No pudimos enviarlo. Prueba de nuevo o escríbenos por WhatsApp.</p>
       <div class="f-ok" hidden><b>¡Listo! Te escribimos pronto.</b><span>Una persona del equipo de Bel se pondrá en contacto contigo para elegir el curso y la fecha.</span></div>
           <div class="f-direct">
       <span data-ar="¿Preferís escribirnos directamente?">¿Prefieres escribirnos directamente?</span>
@@ -1474,14 +1476,15 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="#"><img src="img/bel-logo.png" alt="Bel"></a><p data-ar="Detectamos las lagunas de cada alumno y las cerramos antes de la prueba.">Detectamos las lagunas de cada alumno y las cerramos antes del examen.</p></div>
-      <div><h4>Bel también para</h4><ul><li><a href="academias.html">Academias</a></li><li><a href="familias.html">Familias</a></li><li><a href="familias.html#clases">Clases particulares</a></li></ul></div>
+      <div><h4>Bel también para</h4><ul><li><a href="academias.html">Academias</a></li><li><a href="https://app.belcommunity.com/landing">Familias</a></li><li><a href="https://app.belcommunity.com/landing">Clases particulares</a></li></ul></div>
       <div><h4>Bel</h4><ul><li><a href="#diagnostico">Cómo funciona</a></li><li><a href="#diagnostico">El diagnóstico</a></li><li><a href="#resultados">Resultados</a></li><li><a href="#">Ser profe de Bel</a></li><li><a href="#">Sobre nosotros</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Privacidad</a></li><li><a href="#">Cookies</a></li><li><a href="#">Aviso legal</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://app.belcommunity.com/legal#privacidad">Privacidad</a></li><li><a href="https://app.belcommunity.com/legal#cookies">Cookies</a></li><li><a href="https://app.belcommunity.com/legal#terminos">Aviso legal</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Bel Community · <a href="https://wa.me/34645850046" target="_blank" rel="noopener">WhatsApp +34 645 85 00 46</a> · <a href="mailto:contact@bel.community">contact@bel.community</a></span><div class="country foot-lang" role="group" aria-label="País e idioma"><button data-c="es" class="on">España · Español</button><button data-c="ca">España · Català</button><button data-c="ar">Argentina</button><button data-c="en">Estados Unidos · English</button></div></div>
   </div>
 </footer>
 
+<script src="bel.js"></script>
 <script src="videos-data.js"></script>
 <script src="i18n.js"></script>
 <script>
@@ -1496,14 +1499,10 @@ window.renderNames=function(c){var N=BEL_NAMES[c]||BEL_NAMES.es;document.querySe
 </script>
 
 <script>
-// Vídeos: se arman según el país; cada uno es el reproductor real (TikTok o YouTube)
-window.renderVideos=function(c){var r=document.getElementById('vrow');if(!r)return;var tc={azul:'#4074B5',navy:'#143949',pink:'#E8ADCA'};var play='<svg viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z"/></svg>';r.innerHTML=BEL_VIDEOS[c].map(function(x){return '<div class="vcard"><div class="vframe"><iframe src="'+belPlayer(x)+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="'+x.t+'"></iframe><span class="vtitle" style="color:'+(tc[x.c]||'#143949')+'">'+x.t+'</span></div><div class="vpills"><span class="vpill">'+x.h+'</span>'+(x.v?'<span class="vpill v">'+play+x.v+' vistas</span>':'')+'</div></div>'}).join('')};
-// El play es el del propio reproductor (así suena con voz). Al tocarlo, el foco pasa al iframe:
-// en ese momento se oculta el título de ese vídeo. También si el reproductor avisa que empezó.
-window.addEventListener('blur',function(){setTimeout(function(){var f=document.activeElement;if(f&&f.tagName==='IFRAME'&&f.closest('.vcard'))f.closest('.vcard').classList.add('playing')},0)});
-window.addEventListener('message',function(e){var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d)return;
- var playing=(d['x-tiktok-player']&&d.type==='onStateChange'&&d.value===1)||(d.event==='onStateChange'&&d.info===1)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===1);
- if(playing){document.querySelectorAll('.vcard iframe').forEach(function(f){if(f.contentWindow===e.source)f.closest('.vcard').classList.add('playing')})}});
+// Vídeos: se arman según el país y salen de la librería de Bel (sin cookies de terceros)
+window.renderVideos=function(c){var r=document.getElementById('vrow');if(!r)return;var tc={azul:'#4074B5',navy:'#143949',pink:'#E8ADCA'};var play='<svg viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z"/></svg>';r.innerHTML=BEL_VIDEOS[c].map(function(x){return '<div class="vcard"><div class="vframe"><video src="https://stream.mux.com/'+x.mux+'/720p.mp4" poster="https://image.mux.com/'+x.mux+'/thumbnail.jpg?time=1&width=540" preload="none" controls playsinline title="'+x.t+'"></video><span class="vtitle" style="color:'+(tc[x.c]||'#143949')+'">'+x.t+'</span></div><div class="vpills"><span class="vpill">'+x.h+'</span>'+(x.v?'<span class="vpill v">'+play+x.v+' vistas</span>':'')+'</div></div>'}).join('')};
+// Al darle play se oculta el título de ese vídeo y se pausan los demás.
+document.addEventListener('play',function(e){var card=e.target.closest('.vcard');if(!card)return;card.classList.add('playing');document.querySelectorAll('.vcard video').forEach(function(v){if(v!==e.target)v.pause()})},true);
 </script>
 <script>
 (function(){
@@ -1536,7 +1535,7 @@ window.addEventListener('message',function(e){var d=e.data;if(typeof d==='string
     if(window.renderNames)renderNames(c);
     if(window.renderVideos)renderVideos(base);
     if(window.__drawMap)window.__drawMap();
-    try{history.replaceState(null,'',c==='es'?location.pathname:'#'+c)}catch(e){}
+    try{history.replaceState(null,'',location.pathname+location.search+(c!=='es'?'#'+c:/^#(ar|en|ca)$/.test(location.hash)?'':location.hash))}catch(e){}
   }
   document.querySelectorAll('.country button').forEach(function(b){b.onclick=function(){set(b.dataset.c)}});
   set({'#ar':'ar','#en':'en','#ca':'ca'}[location.hash]||'es');
@@ -1558,19 +1557,6 @@ window.addEventListener('message',function(e){var d=e.data;if(typeof d==='string
       t.scrollIntoView({behavior:'smooth',block:'center'});
       t.classList.remove('focus-card');void t.offsetWidth;t.classList.add('focus-card');
     });
-  });
-})();
-</script>
-<script>
-// Formulario B2B (maqueta: no envía nada todavía; guarda de dónde vino el lead en campos ocultos)
-(function(){
-  var f=document.getElementById('leadForm');if(!f)return;
-  try{var q=new URLSearchParams(location.search);f.utm_source.value=q.get('utm_source')||'';f.utm_campaign.value=q.get('utm_campaign')||'';f.referrer.value=document.referrer||''}catch(e){}
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();var ok=true;
-    f.querySelectorAll('[required]').forEach(function(el){var bad=el.type==='checkbox'?!el.checked:!el.value.trim()||(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(el.value));el.classList.toggle('bad',bad);if(bad)ok=false});
-    f.querySelector('.f-err').hidden=ok;
-    if(ok){f.classList.add('sent');f.querySelector('.f-ok').hidden=false}
   });
 })();
 </script>
