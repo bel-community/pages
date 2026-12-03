@@ -1473,6 +1473,27 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 .ruta-opt .btn{align-self:flex-start;margin-top:auto}
 @media (max-width:980px){.ruta-two{grid-template-columns:1fr}}
 @media (max-width:760px){html .ruta-opt{padding:24px}html .ruta-opt h3{font-size:21px}html .ruta-opt p,html .ruta-opt li{font-size:15px}html #resultados .p-panel{padding:36px 20px}}
+
+/* Accesos rápidos bajo la barra (3-dic-26) */
+.bar .quick{border-top:1px solid rgba(20,57,73,.08)}
+.bar .quick .wrap{height:52px;gap:8px;justify-content:flex-start}
+.quick .wrap>*{flex:none}
+.quick .q-lbl{font-size:14px;color:var(--grey);margin-right:6px;white-space:nowrap}
+.quick a{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:17px;background:var(--white);color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.quick a:hover,.quick a.on{background:var(--navy);color:var(--white)}
+.quick a .q-s{display:none}
+[id]{scroll-margin-top:calc(var(--bar) + 52px + 24px)}
+@media (max-width:760px){
+  .bar .quick .wrap{height:46px;gap:6px}
+  .quick .q-lbl{display:none}
+  .quick a{height:32px;padding:0 12px;font-size:13px}
+  .quick a .q-l{display:none}.quick a .q-s{display:inline}.quick a.q-dk{display:none}
+  [id]{scroll-margin-top:calc(var(--bar) + 46px + 16px)}
+}
+/* Hero: trama más fina y suave para que el texto se lea mejor */
+.hero.grid-bg{background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px)}
+/* Botón secundario del hero con fondo propio (sobre color + trama no se leía) */
+.hero .btn-ghost{background:var(--white)}
 </style>
 </head>
 </head>
@@ -1652,6 +1673,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
+  <div class="quick"><div class="wrap"><span class="q-lbl">Ir a</span><a href="#clases"><span class="q-l">Clases particulares</span><span class="q-s">Clases</span></a><a href="#ruta"><span class="q-l">La app gratis</span><span class="q-s">La app</span></a><a href="#precio">Precios</a><a href="#faq"><span class="q-l">Preguntas frecuentes</span><span class="q-s">Preguntas</span></a></div></div>
   <div class="menu">
     <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a><a href="familias.html">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
     
@@ -2250,6 +2272,13 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   var go=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var cur=-1;ids.forEach(function(id,i){if(vis[id])cur=step[i]});gps.classList.toggle('show',cur>-1);links.forEach(function(a,i){a.classList.toggle('on',i===cur)})},{rootMargin:'-50% 0px -50% 0px'});
   ids.forEach(function(id){var el=document.getElementById(id);if(el)go.observe(el)});
 })();
+</script>
+<script>
+/* Accesos rápidos: marca el enlace de la sección que se está viendo */
+(function(){var as=[].slice.call(document.querySelectorAll('.quick a'));if(!as.length||!window.IntersectionObserver)return;
+var map={};as.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)map[s.id]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){as.forEach(function(a){a.classList.remove('on')});map[e.target.id].classList.add('on')}})},{rootMargin:'-40% 0px -55% 0px'});
+Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});})();
 </script>
 </body>
 </html>
