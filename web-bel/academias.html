@@ -1392,6 +1392,18 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   .inf-card{padding:22px}
   .lead-sec .lead-form .f-row.two{grid-template-columns:1fr}
 }
+
+/* Hero: trama más fina y suave para que el texto se lea mejor */
+.hero.grid-bg{background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px)}
+/* Botón secundario del hero con fondo propio (sobre color + trama no se leía) */
+.hero .btn-ghost{background:var(--white)}
+
+/* Navegación con desplegables por audiencia + Precios siempre visible (3-dic-26) */
+.nav-dd .dd-btn{padding:28px 0;text-decoration:none}
+.nav-dd .dd-btn .chev{width:16px;height:16px}
+.nav-dd .dd-panel{min-width:340px;left:-22px}
+.nav-dd .dd-item{display:block}
+.menu .msub{font-weight:500;font-size:17px;padding:6px 0 6px 14px}
 </style>
 </head>
 <body>
@@ -1401,9 +1413,9 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   <div class="wrap">
     <a class="logo" href="index.html"><img decoding="async" src="img/bel-logo.png" alt="Bel"></a>
     <nav>
-      <a href="index.html">Colegios</a>
-      <a href="academias.html" class="on" aria-current="page">Academias</a>
-      <a href="familias.html">Familias</a>
+      <div class="dd nav-dd"><a class="dd-btn" href="index.html">Colegios<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="dd-panel"><a class="dd-item" href="index.html#como-funciona"><b>Cómo funciona</b><small>El GPS para aprobar el próximo examen</small></a><a class="dd-item" href="index.html#mapa"><b>El diagnóstico</b><small>El mapa de cada alumno en 15 minutos</small></a><a class="dd-item" href="index.html#resultados"><b>Resultados</b><small>Un curso real, en una semana</small></a><a class="dd-item" href="index.html#pedir"><b>Pide el piloto</b><small>Gratis para un curso, un trimestre</small></a></div></div>
+      <div class="dd nav-dd"><a class="dd-btn on" aria-current="page" href="academias.html">Academias<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="dd-panel"><a class="dd-item" href="#como-funciona"><b>Cómo funciona</b><small>El GPS para que tus alumnos aprueben</small></a><a class="dd-item" href="#informe"><b>Informe para familias</b><small>Lo que los padres ven cada mes</small></a><a class="dd-item" href="#resultados"><b>Resultados</b><small>De 17 a 7 lagunas en una semana</small></a><a class="dd-item" href="#precio"><b>Precio</b><small>6 € por alumno al mes</small></a></div></div>
+      <div class="dd nav-dd"><a class="dd-btn" href="familias.html">Familias<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a><div class="dd-panel"><a class="dd-item" href="familias.html#clases"><b>Clases particulares</b><small>Con un profe que sigue su plan</small></a><a class="dd-item" href="familias.html#ruta"><b>La app gratis</b><small>Diagnóstico y plan para practicar</small></a><a class="dd-item" href="familias.html#profes"><b>Los profes</b><small>Un profe para lo que necesita tu hijo</small></a><a class="dd-item" href="familias.html#precio"><b>Precios</b><small>La app es gratis; las clases, solo las que hace</small></a></div></div>
     </nav>
     <div class="acts">
       <div class="dd lang"><button class="dd-btn lang-btn" aria-expanded="false" aria-label="País e idioma"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="lang-cur">ES</span><svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-panel lang-panel country" role="group" aria-label="País e idioma"><button data-c="es" class="on"><b>España</b><small>Español</small></button><button data-c="ca"><b>España</b><small>Català</small></button><button data-c="ar"><b>Argentina</b><small>Español</small></button><button data-c="en"><b>Estados Unidos</b><small>English</small></button></div></div>
@@ -1413,7 +1425,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     </div>
   </div>
   <div class="menu">
-    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a><a href="familias.html">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
+    <div class="mgroup"><a href="academias.html">Academias</a><a class="msub" href="#como-funciona">Cómo funciona</a><a class="msub" href="#informe">Informe para familias</a><a class="msub" href="#resultados">Resultados</a><a class="msub" href="#precio">Precio</a></div><div class="mgroup"><a href="index.html">Colegios</a><a href="familias.html">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
     <a class="btn btn-primary" href="#pedir" style="margin-top:12px">Empieza gratis un mes</a>
   </div>
 </header>
@@ -1832,7 +1844,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="foot">
       <div><a class="logo" href="index.html"><img loading="lazy" decoding="async" src="img/bel-logo.png" alt="Bel"></a><p>Detectamos las lagunas de cada alumno y las cerramos antes del examen.</p></div>
       <div><h4>Bel para</h4><ul><li><a href="index.html">Colegios</a></li><li><a href="academias.html">Academias</a></li><li><a href="familias.html">Familias</a></li></ul></div>
-      <div><h4>Academias</h4><ul><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#mapa">El diagnóstico</a></li><li><a href="#informe">Informe para los padres</a></li><li><a href="#precio">Precio</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Academias</h4><ul><li><a class="q-dk" href="#como-funciona">Cómo funciona</a></li><li><a href="#mapa">El diagnóstico</a></li><li><a href="#informe">Informe para los padres</a></li><li><a href="#precio">Precio</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="https://app.belcommunity.com/legal#privacidad">Privacidad</a></li><li><a href="https://app.belcommunity.com/legal#cookies">Cookies</a></li><li><a href="https://app.belcommunity.com/legal#terminos">Aviso legal</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Bel Community · <a href="https://wa.me/34621190084" target="_blank" rel="noopener">WhatsApp +34 621 19 00 84</a> · <a href="mailto:contact@bel.community">contact@bel.community</a></span></div>
