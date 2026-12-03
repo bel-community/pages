@@ -85,7 +85,7 @@ h2{font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.01em}
 /* 2 hero · lima a sangre con trama */
 .hero{background-color:var(--lime);padding:80px 0 150px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center}
-.hero h1{font-size:68px;margin:22px 0 24px;max-width:600px}
+.hero h1{font-size:60px;margin:22px 0 24px;max-width:600px}
 .hero p.lead{font-size:20px;max-width:520px}
 .hero .ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
 .hero .note{margin-top:18px;font-size:15px;display:flex;gap:8px;align-items:center;font-weight:500}
@@ -1090,6 +1090,33 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 .cs-ok[hidden]{display:none}
 #caseForm.sent>:not(.f-ok){display:none}
 @media (max-width:760px){.cs-two{grid-template-columns:1fr}.cs-box{padding:24px}.cs-box h3{font-size:32px}}
+
+/* Hero · ejercicio del diagnóstico en la ficha (3-dic-26) */
+.board .ejer{margin-top:16px;padding:12px 16px 14px;border-radius:16px;background:var(--beige)}
+.board .ej-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.board .ej-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 6px;font-weight:700;font-size:22px;white-space:nowrap}
+.board .ej-a{background:var(--red);color:#fff;border-radius:40px;padding:1px 12px;font-size:19px}
+.board .ej-pill{margin-left:auto;background:var(--rosa);border-radius:40px;padding:3px 10px;font-size:12px;font-weight:700}
+.board .ej-r{font-size:14px;line-height:1.4}
+@media (min-width:981px){
+  .hero{padding-top:72px}
+  .hv-globo{top:-62px}
+}
+@media (min-width:1400px){
+  .board{width:452px;margin-left:-28px}
+  .hv-globo{right:-96px}
+}
+/* El móvil pisa el borde del tablero: las filas y el ejercicio terminan antes del móvil */
+@media (min-width:1181px){
+  .hero-visual{container-type:inline-size}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(608px - 100cqw + 12px))}
+}
+@media (min-width:1400px){
+  .hero-phone{right:10px}
+  .hv-mat{right:0}
+  .hv-globo{right:-66px}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(658px - 100cqw))}
+}
 </style>
 <style>
 /* ===== Academias: ajustes sobre la base de la Home v4 ===== */
@@ -1205,7 +1232,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Para academias · Mates de ESO y Bachillerato</span>
-      <h1 class="roc">Cada alumno que entra, con su mapa en 15 minutos.</h1>
+      <h1 class="roc">Cada alumno que entra, con su mapa de matemáticas en 15 minutos.</h1>
       <p class="lead">Empieza en cualquier momento del curso. Sabes qué le falta a cada alumno, le das práctica entre clases y sus padres ven, cada mes, en qué ha mejorado.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#pedir">Empieza gratis un mes</a>
@@ -1220,21 +1247,21 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
           <div class="k">3.º ESO · Matemáticas</div>
           <div class="b-title roc">Sol</div>
           <div class="pills">
-            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Entró el 12 de enero</span>
+            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Entró el 11 de diciembre</span>
             <span class="pill"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Diagnóstico: 15 min</span>
           </div>
           <div class="b-sec">Dónde está en cada tema</div>
-          <div class="b-hint">Hasta su examen de ecuaciones, el 6 de febrero.</div>
-          <div class="st-row"><span>Potencias de negativos<small>Base de 1.º ESO</small></span><span class="st" style="background:var(--red);color:#fff">Por reforzar</span></div>
+          <div class="b-hint">Hasta su examen de factorizar y ecuaciones, el miércoles 16.</div>
+          <div class="st-row"><span>Identidades notables<small>Base del tema</small></span><span class="st" style="background:var(--red);color:#fff">Por reforzar</span></div>
           <div class="st-row"><span>Ecuaciones de 2.º grado<small>Tema del examen</small></span><span class="st" style="background:var(--yellow)">Practicar</span></div>
-          <div class="st-row"><span>Regla de los signos</span><span class="st" style="background:var(--lime)">Ya lo domina</span></div>
-          <div class="st-row"><span>Raíz cuadrada</span><span class="st" style="background:var(--lime)">Ya lo domina</span></div>
-          <div class="tip"><img src="img/ilus/bombilla.svg" alt=""><span><b>Para su próxima clase:</b> potencias de negativos. Ya lo tiene en su plan, con los vídeos de cada paso.</span></div>
+          <div class="st-row"><span>División de polinomios<small>Base del tema</small></span><span class="st" style="background:var(--cream)">Por aprender</span></div>
+          <div class="st-row"><span>Factorizar<small>Tema del examen</small></span><span class="st" style="background:var(--lime)">Ya lo domina</span></div>
+          <div class="ejer"><div class="ej-k">Pregunta 6 del diagnóstico</div><div class="ej-q"><span>(a + b)² =</span><span class="ej-a">a² + b² ✗</span><span class="ej-pill">Idea errónea</span></div><div class="ej-r"><span>Eleva cada término y olvida el 2ab. No es un despiste: es el paso 1 de su plan.</span></div></div>
         </div>
       </div>
       <img class="hv-mat" src="img/deco/mat-anteojos.png" alt="">
       <span class="globo hv-globo">¿De dónde viene su suspenso?<svg class="colita" viewBox="0 0 40 34"><path d="M0 0h40L6 34z"/></svg></span>
-      <div class="shot-phone hero-phone"><img src="img/pantalla-plan.png" data-ar-src="img/pantalla-plan-ar.png" alt="Pantalla real del resultado del alumno: su plan para practicar, en orden"></div>
+      <div class="shot-phone hero-phone"><img src="img/pantalla-plan-rosa.png" data-ar-src="img/pantalla-plan-rosa-ar.png" alt="Pantalla real del resultado del alumno: su plan para practicar, en orden"></div>
     </div>
   </div>
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
@@ -1386,7 +1413,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     <div class="diag-row">
       <div class="dstep"><div class="shot-phone"><img src="img/pantalla-pregunta.png" data-ar-src="img/pantalla-pregunta-ar.png" alt="Pantalla real de una pregunta del diagnóstico"></div><div class="cap"><span class="n">1</span><div><b>Responde</b><span>Preguntas cortas de su curso y de las bases que lo sostienen.</span></div></div></div>
       <div class="dstep"><div class="shot-phone"><img src="img/pantalla-porque.png" data-ar-src="img/pantalla-porque-ar.png" alt="Pantalla real: el alumno marca cómo de seguro está y explica por qué"></div><div class="cap"><span class="n">2</span><div><b>Dice cómo de seguro está</b><span>Y por qué eligió esa respuesta. Así sabemos si es un despiste o una idea errónea.</span></div></div></div>
-      <div class="dstep"><div class="shot-phone"><img src="img/pantalla-plan.png" data-ar-src="img/pantalla-plan-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden, con los vídeos de cada paso"></div><div class="cap"><span class="n">3</span><div><b>Recibe su plan para practicar</b><span>En orden: primero lo que más le cuesta, con los vídeos de cada paso. Y tú, su ficha ese mismo día.</span></div></div></div>
+      <div class="dstep"><div class="shot-phone"><img src="img/pantalla-plan-rosa.png" data-ar-src="img/pantalla-plan-rosa-ar.png" alt="Pantalla real del resultado: el plan para practicar, en orden, con los vídeos de cada paso"></div><div class="cap"><span class="n">3</span><div><b>Recibe su plan para practicar</b><span>En orden: primero lo que más le cuesta, con los vídeos de cada paso. Y tú, su ficha ese mismo día.</span></div></div></div>
     </div>
   </div>
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>

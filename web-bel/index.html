@@ -86,7 +86,7 @@ h2{font-weight:700;font-size:44px;line-height:1.12;letter-spacing:-.01em}
 /* 2 hero · lima a sangre con trama */
 .hero{background-color:var(--lime);padding:80px 0 150px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center}
-.hero h1{font-size:68px;margin:22px 0 24px;max-width:600px}
+.hero h1{font-size:60px;margin:22px 0 24px;max-width:600px}
 .hero p.lead{font-size:20px;max-width:520px}
 .hero .ctas{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
 .hero .note{margin-top:18px;font-size:15px;display:flex;gap:8px;align-items:center;font-weight:500}
@@ -1090,6 +1090,33 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
 .cs-ok[hidden]{display:none}
 #caseForm.sent>:not(.f-ok){display:none}
 @media (max-width:760px){.cs-two{grid-template-columns:1fr}.cs-box{padding:24px}.cs-box h3{font-size:32px}}
+
+/* Hero · "matemáticas" en el título + ejercicio del diagnóstico en el tablero (3-dic-26) */
+.board .ejer{margin-top:16px;padding:12px 16px 14px;border-radius:16px;background:var(--beige)}
+.board .ej-k{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.board .ej-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0 6px;font-weight:700;font-size:22px;white-space:nowrap}
+.board .ej-a{background:var(--red);color:#fff;border-radius:40px;padding:1px 12px;font-size:19px}
+.board .ej-pill{margin-left:auto;background:var(--rosa);border-radius:40px;padding:3px 10px;font-size:12px;font-weight:700}
+.board .ej-r{font-size:14px;line-height:1.4}
+@media (min-width:981px){
+  .hero{padding-top:72px}
+  .hv-globo{top:-62px}
+}
+@media (min-width:1400px){
+  .board{width:452px;margin-left:-28px}
+  .hv-globo{right:-96px}
+}
+/* El móvil pisa el borde del tablero: las filas y el ejercicio terminan antes del móvil */
+@media (min-width:1181px){
+  .hero-visual{container-type:inline-size}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(608px - 100cqw + 12px))}
+}
+@media (min-width:1400px){
+  .hero-phone{right:10px}
+  .hv-mat{right:0}
+  .hv-globo{right:-66px}
+  .board .topic,.board .st-row,.board .ejer{margin-right:max(0px,calc(658px - 100cqw))}
+}
 </style>
 </head>
 <body>
@@ -1121,7 +1148,7 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow" data-ar="Para colegios · Matemática de secundaria">Para colegios · Mates de ESO y Bachillerato</span>
-      <h1 class="roc" data-ar="Detectá las lagunas de tu aula. Cerralas antes de la prueba.">Detecta las lagunas de tu aula. Ciérralas antes del examen.</h1>
+      <h1 class="roc" data-ar="Detectá las lagunas en matemática de tu aula. Cerralas antes de la prueba.">Detecta las lagunas en matemáticas de tu aula. Ciérralas antes del examen.</h1>
       <p class="lead" data-ar="Un diagnóstico de 15 minutos que distingue un descuido de una idea errónea. Un tablero que te dice qué volver a explicar y a quién. Y los videos de los profes que tus alumnos ya siguen en TikTok.">Un diagnóstico de 15 minutos que distingue un despiste de una idea errónea. Un tablero que te dice qué volver a explicar y a quién. Y los vídeos de los profes que tus alumnos ya siguen en TikTok.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#pedir" data-ar="Diagnosticá tu aula gratis">Diagnostica tu aula gratis</a>
@@ -1131,22 +1158,22 @@ footer .foot-lang button[disabled]{opacity:.4;cursor:default}
     </div>
     <div class="hero-visual">
       <div class="board">
-        <div class="win"><i></i><i></i><i></i><span data-ar="Tablero del profe · 2.º año">Tablero del profe · 3.º ESO</span></div>
+        <div class="win"><i></i><i></i><i></i><span data-ar="Tablero del profe · 3.º año">Tablero del profe · 3.º ESO</span></div>
         <div class="b-in">
-          <div class="k" data-ar="2.º año · Matemática">3.º ESO · Matemáticas</div>
+          <div class="k" data-ar="3.º año · Matemática">3.º ESO · Matemáticas</div>
           <div class="b-title roc">Mapa del curso</div>
           <div class="pills">
-            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Diagnóstico: 14 de octubre</span>
-            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>26 alumnos</span>
+            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Diagnóstico: 11 de diciembre</span>
+            <span class="pill"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>24 alumnos</span>
           </div>
           <div class="b-sec">Cómo está el curso en cada tema</div>
           <div class="b-hint">Cada color es un grupo de alumnos.</div>
-          <div class="topic"><span>Fracciones<small data-ar="Base de 1.º año">Base de 1.º ESO</small></span><span class="seg"><i style="flex:6;background:var(--lime)">6</i><i style="flex:8;background:var(--yellow)">8</i><i style="flex:12;background:var(--red);color:#fff">12</i></span></div>
-          <div class="topic"><span>Ecuaciones<small>1.<sup>er</sup> grado</small></span><span class="seg"><i style="flex:11;background:var(--lime)">11</i><i style="flex:9;background:var(--yellow)">9</i><i style="flex:6;background:var(--red);color:#fff">6</i></span></div>
-          <div class="topic"><span>Proporcionalidad</span><span class="seg"><i style="flex:17;background:var(--lime)">17</i><i style="flex:6;background:var(--yellow)">6</i><i style="flex:3;background:var(--red);color:#fff">3</i></span></div>
-          <div class="topic"><span>Potencias</span><span class="seg"><i style="flex:21;background:var(--lime)">21</i><i style="flex:5;background:var(--yellow)">5</i></span></div>
+          <div class="topic"><span>Potencias<small data-ar="Base de 2.º año">Base de 2.º ESO</small></span><span class="seg"><i style="flex:16;background:var(--lime)">16</i><i style="flex:5;background:var(--yellow)">5</i><i style="flex:3;background:var(--red);color:#fff">3</i></span></div>
+          <div class="topic"><span><span data-ar="Productos notables">Identidades notables</span><small data-ar="3.º año">3.º ESO</small></span><span class="seg"><i style="flex:7;background:var(--lime)">7</i><i style="flex:5;background:var(--yellow)">5</i><i style="flex:12;background:var(--red);color:#fff">12</i></span></div>
+          <div class="topic"><span>Factorizar<small data-ar="3.º año">3.º ESO</small></span><span class="seg"><i style="flex:10;background:var(--lime)">10</i><i style="flex:8;background:var(--yellow)">8</i><i style="flex:6;background:var(--red);color:#fff">6</i></span></div>
+          <div class="topic"><span>Ecuaciones<small data-ar="2.º grado · 3.º año">2.º grado · 3.º ESO</small></span><span class="seg"><i style="flex:13;background:var(--lime)">13</i><i style="flex:6;background:var(--yellow)">6</i><i style="flex:5;background:var(--red);color:#fff">5</i></span></div>
           <div class="legend"><span><b style="background:var(--lime)"></b>Lo saben</span><span><b style="background:var(--yellow)"></b>Casi</span><span><b style="background:var(--red)"></b>Por reforzar</span></div>
-          <div class="tip"><img src="img/ilus/bombilla.svg" alt=""><span data-ar="&lt;b&gt;Para tu próxima clase:&lt;/b&gt; retomá la suma de fracciones con distinto denominador. Los 12 alumnos ya la tienen en su plan."><b>Para tu próxima clase:</b> retoma la suma de fracciones con distinto denominador. Los 12 alumnos ya la tienen en su plan.</span></div>
+          <div class="ejer"><div class="ej-k">Pregunta 6 del diagnóstico</div><div class="ej-q"><span>(a + b)² =</span><span class="ej-a">a² + b² ✗</span><span class="ej-pill">Idea errónea</span></div><div class="ej-r"><span data-ar="Eleva cada término y olvida el 2ab. No es un descuido: 12 alumnos lo hacen igual.">Eleva cada término y olvida el 2ab. No es un despiste: 12 alumnos lo hacen igual.</span></div></div>
         </div>
       </div>
       <img class="hv-mat" src="img/deco/mat-anteojos.png" alt="">
