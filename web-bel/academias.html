@@ -1740,7 +1740,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       </div>
     </div>
     <div class="lead-col">
-    <form class="lead-form" id="academyForm" data-form="Academia interesada · mes gratis" data-slack="#b2b">
+    <form class="lead-form" id="academyForm" data-form="Academia interesada · mes gratis" data-slack="#web-b2b">
       <div class="f-row two">
         <label>Nombre y apellido<input name="Nombre" required autocomplete="name"></label>
         <label>Academia<input name="Academia" required autocomplete="organization"></label>
@@ -1810,7 +1810,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <span class="tag" style="background:var(--yellow)">Caso real</span>
     <h3 id="csTitle">Descarga el caso completo</h3>
     <p>De 17 a 7 lagunas en una semana: cómo un curso de 24 alumnos usó Bel antes del examen.</p>
-    <form id="caseForm" data-form="Caso descargado · web de academias" data-slack="#b2b">
+    <form id="caseForm" data-form="Caso descargado · web de academias" data-slack="#web-b2b">
       <label><span>Tu email</span><input name="Email" type="email" required autocomplete="email" placeholder="nombre@academia.es"></label>
       <div class="cs-two">
         <label><span>Academia (opcional)</span><input name="Academia" autocomplete="organization"></label>
@@ -1978,7 +1978,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   m.querySelector('.cs-x').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
   m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
-  // bel.js guarda el formulario y avisa en #b2b; cuando lo marca como enviado (clase sent), baja el PDF.
+  // bel.js guarda el formulario y avisa en #web-b2b; cuando lo marca como enviado (clase sent), baja el PDF.
   new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
 })();
 </script>

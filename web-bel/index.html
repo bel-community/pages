@@ -1579,7 +1579,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <p class="p-spots"><span data-only="es">Plazas para el próximo trimestre: 15 colegios. Alta durante diciembre.</span><span data-only="ar">Alta antes del 20 de febrero, para empezar con el inicio de clases.</span></p>
     </div>
     <div class="lead-col">
-    <form class="lead-form" id="leadForm" data-form="Colegio interesado" data-slack="#b2b">
+    <form class="lead-form" id="leadForm" data-form="Colegio interesado" data-slack="#web-b2b">
       <div class="f-row two">
         <label>Nombre y apellido<input name="Nombre" required autocomplete="name"></label>
         <label><span data-ar="Mail del colegio">Email del colegio</span><input name="Email" type="email" required autocomplete="email"></label>
@@ -1681,7 +1681,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <span class="tag" style="background:var(--yellow)">Caso real</span>
     <h3 id="csTitle" data-ar="Descargá el caso de un colegio">Descarga el caso de un colegio</h3>
     <p data-ar="De 17 a 7 lagunas en una semana: cómo un curso de 24 alumnos usó Bel antes de la prueba.">De 17 a 7 lagunas en una semana: cómo un curso de 24 alumnos usó Bel antes del examen.</p>
-    <form id="caseForm" data-form="Caso descargado · web de colegios" data-slack="#b2b">
+    <form id="caseForm" data-form="Caso descargado · web de colegios" data-slack="#web-b2b">
       <label><span data-ar="Tu mail">Tu email</span><input name="Email" type="email" required autocomplete="email" placeholder="nombre@colegio.es"></label>
       <div class="cs-two">
         <label><span>Colegio (opcional)</span><input name="Colegio" autocomplete="organization"></label>
@@ -1835,7 +1835,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   m.querySelector('.cs-x').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
   m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
-  // bel.js guarda el formulario y avisa en #b2b; cuando lo marca como enviado (clase sent), baja el PDF.
+  // bel.js guarda el formulario y avisa en #web-b2b; cuando lo marca como enviado (clase sent), baja el PDF.
   new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
 })();
 </script>
