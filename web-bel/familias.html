@@ -1450,6 +1450,10 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   html .how-phone img{max-width:300px}
   html .p-k{font-size:12px}
 }
+
+/* Familias: píldora del GPS y etiquetas numeradas */
+.profes{position:relative;padding-bottom:150px}
+.p-k b{margin-right:2px}
 </style>
 </head>
 </head>
@@ -1620,14 +1624,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <nav>
       <a href="index.html">Colegios</a>
       <a href="academias.html">Academias</a>
-      <div class="dd fam-dd"><button class="dd-btn nav-on" aria-expanded="false">Familias<svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="dd-panel">
-          <a class="dd-item" href="#gratis"><span class="sit-ill" style="background:var(--yellow)"><img decoding="async" src="img/ilus/movil.svg" alt=""></span><span><b>La app para tu hijo</b><small>Gratis: diagnóstico, plan y vídeos</small></span></a>
-          <a class="dd-item" href="#clases"><span class="sit-ill" style="background:var(--lime)"><img decoding="async" src="img/ilus/libreta.svg" alt=""></span><span><b>Clases particulares</b><small>Con contexto, nunca improvisadas</small></span></a>
-          <a class="dd-item" href="#profes"><span class="sit-ill" style="background:var(--celeste)"><img decoding="async" src="img/ilus/familia.svg" alt=""></span><span><b>Los profes</b><small>Y cómo explican</small></span></a>
-          <a class="dd-item" href="#precio"><span class="sit-ill" style="background:var(--tq)"><img decoding="async" src="img/ilus/bombilla.svg" alt=""></span><span><b>Precios</b><small>Gratis o desde 19,99 € la hora</small></span></a>
-        </div>
-      </div>
+      <a href="familias.html" class="on" aria-current="page">Familias</a>
     </nav>
     <div class="acts">
       <div class="dd lang"><button class="dd-btn lang-btn" aria-expanded="false" aria-label="País e idioma"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span class="lang-cur">ES</span><svg class="ico chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="dd-panel lang-panel country" role="group" aria-label="País e idioma"><button data-c="es" class="on"><b>España</b><small>Español</small></button><button data-c="ca"><b>España</b><small>Català</small></button><button data-c="ar"><b>Argentina</b><small>Español</small></button><button data-c="en"><b>Estados Unidos</b><small>English</small></button></div></div>
@@ -1637,8 +1634,8 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     </div>
   </div>
   <div class="menu">
-    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a></div>
-    <div class="mgroup"><span class="mg-k">Familias</span><a href="#gratis">La app para tu hijo</a><a href="#clases">Clases particulares</a><a href="#profes">Los profes</a><a href="#precio">Precios</a><a href="https://bel.expo.app/intro">Entrar</a></div>
+    <div class="mgroup"><a href="index.html">Colegios</a><a href="academias.html">Academias</a><a href="familias.html">Familias</a><a href="https://bel.expo.app/intro">Entrar</a></div>
+    
     <a class="btn btn-primary" href="#pedir" style="margin-top:12px">Quiero clases</a>
   </div>
 </header>
@@ -1652,7 +1649,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <p class="lead">Clases particulares con contexto: antes de la primera clase sabemos dónde está tu hijo. Su profe trabaja con un plan para que apruebe el próximo examen y cierre los temas de atrás que lo hacen tropezar.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#pedir">Quiero clases para mi hijo</a>
-        <a class="btn btn-ghost" href="#gratis">Haz el diagnóstico gratis</a>
+        <a class="btn btn-ghost" href="#mapa">Haz el diagnóstico gratis</a>
       </div>
       <p class="note"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20 6 9 17l-5-5"/></svg><span>Conoce a su profe gratis: 30 minutos, antes de pagar nada.</span></p>
       <p class="trust"><span class="stars">★★★★★</span><span><b>4,8 sobre 5</b> · El 97 % de las familias vuelve a contratar</span></p>
@@ -1710,12 +1707,28 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
 </section>
 
+<!-- 5 · Cómo te ayuda Bel: el GPS -->
+<section class="sec p-sec" id="como-funciona">
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k">Cómo te ayuda Bel</span>
+      <h2>El GPS para que tu hijo apruebe</h2></div>
+      <p class="sub">Sabemos adónde va, dónde está hoy y qué camino le queda. Y tú eliges cómo lo recorre: solo con la app, o con un profe.</p>
+    </div>
+    <div class="p-steps">
+      <div class="p-step"><span class="p-n">01</span><span class="g3-ill" style="background:var(--yellow)"><img loading="lazy" decoding="async" src="img/ilus/destino.svg" alt=""></span><span class="k">El destino</span><h3>Su próximo examen</h3><p>Todo se ordena hacia esa fecha: qué temas entran y qué le falta para llegar.</p></div>
+      <a class="p-step" href="#mapa"><span class="p-n">02</span><span class="g3-ill" style="background:var(--rosa)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><span class="k">El punto de partida</span><h3>El diagnóstico gratis</h3><p>En 15 minutos sabemos dónde está de verdad y dónde empieza lo que le cuesta.</p><span class="p-go">Ver cómo →</span></a>
+      <a class="p-step" href="#gratis"><span class="p-n">03</span><span class="g3-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><span class="k">La ruta</span><h3>Con la app o con un profe</h3><p>Practica gratis con vídeos y ejercicios en orden, o avanza con un profe que sigue su plan.</p><span class="p-go">Ver cómo →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 5 · Por qué suspende: el mapa -->
 <section class="sec diag2" id="mapa" style="background-color:var(--beige);background-image:none">
   <div class="wrap">
     <div class="p-head">
-      <div><span class="p-k">El problema de fondo</span><h2 class="center">Por qué suspende de verdad</h2></div>
-      <p class="sub center">En matemáticas cada tema se apoya en otros anteriores. Si falla uno de la base, todo lo de encima se cae. Por eso primero lo buscamos, con un diagnóstico de 15 minutos.</p>
+      <div><span class="p-k"><b>02</b>El punto de partida</span><h2 class="center">Por qué suspende de verdad</h2></div>
+      <p class="sub center">En matemáticas cada tema se apoya en otros anteriores. Si falla uno de la base, todo lo de encima se cae. Por eso primero lo buscamos, con un diagnóstico gratis de 15 minutos.</p>
     </div>
     <div class="km-grid" style="grid-template-columns:1fr">
       <div class="kmap">
@@ -1734,15 +1747,41 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <p class="kcap">Sol, 3.º de ESO: suspendía ecuaciones, pero el problema empezaba en las potencias de negativos de 1.º de ESO. Repasar ecuaciones no lo iba a arreglar.</p>
       </div>
     </div>
+    <div class="mid-cta">
+      <a class="btn btn-primary" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
+      <span>15 minutos, desde el móvil. Sin tarjeta.</span>
+    </div>
   </div>
+</section>
+
+<!-- 9 · La app para tu hijo (gratis) -->
+<section class="sec videos ruta-sec free" id="gratis">
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+  <div class="wrap">
+    <div class="p-head">
+      <div><span class="p-k"><b>03</b>La ruta, sin coste</span><h2 class="center">Practica solo, gratis, con la app de Bel</h2></div>
+      <p class="sub center">Aunque no contrates clases. Para que sepas en qué punto está tu hijo y tenga con qué practicar.</p>
+    </div>
+    <div class="free-list">
+      <div class="fl"><span class="sit-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><div><h3>El diagnóstico</h3><p>15 minutos. Las veces que quiera, antes de cada examen.</p></div></div>
+      <div class="fl"><span class="sit-ill" style="background:var(--beige)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><div><h3>Su plan para practicar</h3><p>En orden: primero lo que más le cuesta.</p></div></div>
+      <div class="fl"><span class="sit-ill" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><div><h3>Más de 5.000 vídeos</h3><p>Cortos, de profes que explican con gracia.</p></div></div>
+    </div>
+    <div class="vrow" id="vrow"></div>
+    <div class="mid-cta">
+      <a class="btn btn-primary" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
+      <span>Desde el móvil, el ordenador o la tablet. Sin tarjeta.</span>
+    </div>
+  </div>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--lime)"/></svg>
 </section>
 
 <!-- 6 · Clases con contexto -->
 <section class="sec ctx grid-bg" id="clases">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
+  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--celeste)"/></svg>
   <div class="wrap">
     <div class="p-head">
-      <div><span class="p-k">Clases particulares</span><h2 class="center">Clases con contexto. Nunca improvisadas.</h2></div>
+      <div><span class="p-k"><b>03</b>La ruta, con un profe</span><h2 class="center">Clases con contexto. Nunca improvisadas.</h2></div>
       <p class="sub center">El objetivo es que apruebe. Y para que apruebe este examen y el siguiente, su profe trabaja el tema del examen y los temas de atrás de los que depende.</p>
     </div>
     <div class="scene-wrap"><span class="scene"><img loading="lazy" decoding="async" src="img/ilus/destino.svg" alt="" style="width:28px;height:28px">Sol tiene examen de ecuaciones el jueves</span></div>
@@ -1774,7 +1813,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 </section>
 
 <!-- 7 · Cómo funciona -->
-<section class="sec how" id="como-funciona">
+<section class="sec how" id="asi-funciona">
   <div class="wrap how-grid">
     <div>
       <div class="sec-head" style="margin-bottom:36px">
@@ -1825,32 +1864,8 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <article class="pf-card" data-f="selectividad examen"><img decoding="async" class="pf-av" src="img/profes/juliaf.jpg" alt="Julia, profe de Bel" loading="lazy"><div class="pf-tx"><div class="pf-nm"><h3>Julia</h3><span class="pf-cl">146 clases</span></div><span class="pf-fm">Estudia Física</span><p>“Desde hace 4 años doy clases de Física, Matemáticas y Química. Este año he preparado la selectividad.”</p><div class="pf-tags"><span class="pf-chip">Selectividad</span><span class="pf-chip">ESO y Bachillerato</span></div></div></article>
     </div>
     <p class="pf-note">¿Y si el profe no encaja con tu hijo? Te buscamos otro, sin coste.</p>
-    <div class="pf-vids">
-      <h3 class="pf-vt">Así explican los profes de Bel en redes</h3>
-      <div class="vrow" id="vrow"></div>
-    </div>
   </div>
-</section>
-
-<!-- 9 · La app para tu hijo (gratis) -->
-<section class="sec videos ruta-sec free" id="gratis">
-  <svg class="wave-top" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 0H1440V40C1160 66 900 0 620 30C380 56 170 40 0 18Z" style="fill:var(--beige)"/></svg>
-  <div class="wrap">
-    <div class="p-head">
-      <div><span class="p-k">Gratis</span><h2 class="center">La app para tu hijo: gratis, para siempre</h2></div>
-      <p class="sub center">Aunque no contrates clases. Para que sepas en qué punto está tu hijo y tenga con qué practicar.</p>
-    </div>
-    <div class="free-list">
-      <div class="fl"><span class="sit-ill" style="background:var(--celeste)"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt=""></span><div><h3>El diagnóstico</h3><p>15 minutos. Las veces que quiera, antes de cada examen.</p></div></div>
-      <div class="fl"><span class="sit-ill" style="background:var(--beige)"><img loading="lazy" decoding="async" src="img/ilus/ruta.svg" alt=""></span><div><h3>Su plan para practicar</h3><p>En orden: primero lo que más le cuesta.</p></div></div>
-      <div class="fl"><span class="sit-ill" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><div><h3>Más de 5.000 vídeos</h3><p>Cortos, de profes que explican con gracia. Como los de arriba.</p></div></div>
-    </div>
-    <div class="mid-cta">
-      <a class="btn btn-primary" href="https://bel.expo.app/intro">Haz el diagnóstico gratis</a>
-      <span>Desde el móvil, el ordenador o la tablet. Sin tarjeta.</span>
-    </div>
-  </div>
-  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V26C1200 60 940 4 660 36C420 62 200 30 0 50Z" style="fill:var(--azul)"/></svg>
+  <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z" style="fill:var(--azul)"/></svg>
 </section>
 
 <!-- 10 · Reseñas -->
@@ -1936,7 +1951,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       </div>
     </div>
     <div class="lead-col">
-    <form class="lead-form" id="familyForm" data-form="Familia interesada · clases" data-slack="#web-familias">
+    <form class="lead-form" id="familyForm" data-form="Familia interesada · clases" data-slack="#web-b2c">
       <div class="f-row two">
         <label>Tu nombre<input name="Nombre" required autocomplete="name"></label>
         <label>WhatsApp o teléfono<input name="WhatsApp" required autocomplete="tel" type="tel"></label>
@@ -2001,13 +2016,14 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   <div class="deco cierre-mats cierre-anim" role="img" aria-label="Los Mats, la mascota de Bel"><img decoding="async" src="img/deco/cierre-rosa.png" alt=""><img decoding="async" class="cm-mats" src="img/deco/cierre-mats-solo.png" alt=""></div>
 </section>
 
+<nav class="p-gps" aria-label="Pasos del GPS"><a href="#como-funciona"><b>01</b><span>El destino</span></a><a href="#mapa"><b>02</b><span>Punto de partida</span></a><a href="#gratis"><b>03</b><span>La ruta</span></a></nav>
 <!-- Footer -->
 <footer>
   <div class="wrap">
     <div class="foot">
       <div><a class="logo" href="index.html"><img loading="lazy" decoding="async" src="img/bel-logo.png" alt="Bel"></a><p>Detectamos las lagunas de cada alumno y las cerramos antes del examen.</p></div>
       <div><h4>Bel para</h4><ul><li><a href="index.html">Colegios</a></li><li><a href="academias.html">Academias</a></li><li><a href="familias.html">Familias</a></li></ul></div>
-      <div><h4>Familias</h4><ul><li><a href="#gratis">La app para tu hijo</a></li><li><a href="#clases">Clases particulares</a></li><li><a href="#profes">Los profes</a></li><li><a href="#precio">Precios</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
+      <div><h4>Familias</h4><ul><li><a href="#como-funciona">Cómo te ayuda Bel</a></li><li><a href="#gratis">La app gratis</a></li><li><a href="#clases">Clases particulares</a></li><li><a href="#precio">Precios</a></li><li><a href="#faq">Preguntas frecuentes</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="https://app.belcommunity.com/legal#privacidad">Privacidad</a></li><li><a href="https://app.belcommunity.com/legal#cookies">Cookies</a></li><li><a href="https://app.belcommunity.com/legal#terminos">Aviso legal</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Bel Community · <a href="https://wa.me/34621190084" target="_blank" rel="noopener">WhatsApp +34 621 19 00 84</a> · <a href="mailto:contact@bel.community">contact@bel.community</a></span></div>
@@ -2148,7 +2164,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   if(root.classList.contains('p-static')){var k0=document.querySelector('#mapa .kmap');if(k0)k0.classList.add('in');return}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var io=window.IntersectionObserver;
-  var sel='.p-head,.sec-head,.sit-grid>.sit,.suena-foot,.scene-wrap,.cmp-col,.mid-cta,.s4,.how-phone,.pf-fs,.free-list>.fl,.pr-card,.timeline,.lead-form,.faq-list details,.cband,.pf-note';
+  var sel='.p-head,.sec-head,.p-step,.sit-grid>.sit,.suena-foot,.scene-wrap,.cmp-col,.mid-cta,.s4,.how-phone,.pf-fs,.free-list>.fl,.pr-card,.timeline,.lead-form,.faq-list details,.cband,.pf-note';
   var els=[].slice.call(document.querySelectorAll(sel));
   els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).filter(function(x){return els.indexOf(x)>-1});e.style.setProperty('--d',(Math.min(sib.indexOf(e),5)*0.09)+'s');e.setAttribute('data-rv','')});
   var ca=document.querySelector('.cierre-anim'),km=document.querySelector('#mapa .kmap');
@@ -2165,6 +2181,16 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   // el mapa aparece pregunta por pregunta
   if(km){[].slice.call(km.querySelectorAll('.cn')).forEach(function(n){var ord=parseInt((n.querySelector('.ord')||{}).textContent,10)||1;n.style.transitionDelay=(ord*0.18)+'s'});
     var ok=new io(function(es){if(es[0].isIntersecting){km.classList.add('in');ok.disconnect()}},{threshold:.3});ok.observe(km)}
+})();
+</script>
+<script>
+// La píldora de abajo marca en qué parte del GPS estás (sin cálculos en cada scroll)
+(function(){
+  var gps=document.querySelector('.p-gps');if(!gps||!window.IntersectionObserver)return;
+  var links=[].slice.call(gps.querySelectorAll('a'));
+  var ids=['como-funciona','mapa','gratis','clases','asi-funciona','profes'],step=[0,1,2,2,2,2],vis={};
+  var go=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var cur=-1;ids.forEach(function(id,i){if(vis[id])cur=step[i]});gps.classList.toggle('show',cur>-1);links.forEach(function(a,i){a.classList.toggle('on',i===cur)})},{rootMargin:'-50% 0px -50% 0px'});
+  ids.forEach(function(id){var el=document.getElementById(id);if(el)go.observe(el)});
 })();
 </script>
 </body>
