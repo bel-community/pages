@@ -21,28 +21,15 @@
     document.head.appendChild(s);
   }
 
-  var started = false;
-  function startTracking() {
-    if (started || !isLive) return;
-    started = true;
+  var measuring = false;
+  function startMeasurement() {
+    if (measuring || !isLive) return;
+    measuring = true;
 
     // Google Tag Manager
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     loadScript('https://www.googletagmanager.com/gtm.js?id=GTM-WH8T8XK');
-
-    // Meta Pixel
-    var fbq = (window.fbq = function () {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
-    });
-    window._fbq = fbq;
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = '2.0';
-    fbq.queue = [];
-    loadScript('https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '221347133043757');
-    fbq('track', 'PageView');
 
     // PostHog
     var ph = (window.posthog = window.posthog || []);
@@ -56,22 +43,46 @@
     loadScript('/ingest/static/array.js');
   }
 
+  var advertising = false;
+  function startMetaPixel() {
+    if (advertising || !isLive) return;
+    advertising = true;
+
+    var fbq = (window.fbq = function () {
+      fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
+    });
+    window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    loadScript('https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '221347133043757');
+    fbq('track', 'PageView');
+  }
+
   function trackLead() {
-    if (!started) return;
-    window.fbq('track', 'Lead', { content_name: 'Colegios' });
+    if (advertising) window.fbq('track', 'Lead', { content_name: 'Colegios' });
+    if (!measuring) return;
     window.dataLayer.push({ event: 'school_lead_sent' });
     if (window.posthog.capture) window.posthog.capture('school_lead_sent');
   }
 
   // ---------- Aviso de cookies (Iubenda) ----------
-  var MEASUREMENT = 4; // finalidad "medición" en Iubenda
+  // Finalidades de Iubenda. Meta exige la de marketing: con la de medición sola, Iubenda lo bloquea.
+  var MEASUREMENT = 4;
+  var MARKETING = 5;
   window._iub = window._iub || [];
   window._iub.csConfiguration = {
+    purposes: '1, 4, 5',
     floatingPreferencesButtonDisplay: 'anchored-bottom-left', // arriba a la derecha tapa el menú en el celular
     callback: {
       onPreferenceExpressedOrNotNeeded: function (preference) {
-        var accepted = !preference || (preference.purposes ? preference.purposes[MEASUREMENT] : preference.consent);
-        if (accepted) startTracking();
+        var accepts = function (purpose) {
+          return !preference || (preference.purposes ? preference.purposes[purpose] : preference.consent);
+        };
+        if (accepts(MEASUREMENT)) startMeasurement();
+        if (accepts(MARKETING)) startMetaPixel();
       },
     },
   };
