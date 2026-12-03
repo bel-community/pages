@@ -1701,8 +1701,35 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
     if(window.__drawMap)window.__drawMap();
     try{history.replaceState(null,'',c==='es'?location.pathname:'#'+c)}catch(e){}
   }
-  document.querySelectorAll('.country button').forEach(function(b){b.onclick=function(){set(b.dataset.c)}});
-  set({'#ar':'ar','#en':'en','#ca':'ca'}[location.hash]||'es');
+  // Idioma: 1) #ar/#en/#ca en la URL, 2) lo que la persona eligió antes, 3) país por IP (Cloudflare), 4) idioma del navegador
+  var picked=false;
+  document.querySelectorAll('.country button').forEach(function(b){b.onclick=function(){picked=true;try{localStorage.setItem('belLang',b.dataset.c)}catch(e){}set(b.dataset.c)}});
+  (function(){
+    var h={'#ar':'ar','#en':'en','#ca':'ca'}[location.hash];
+    if(h)return set(h);
+    var saved;try{saved=localStorage.getItem('belLang')}catch(e){}
+    if(/^(es|ar|en|ca)$/.test(saved||''))return set(saved);
+    if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return set('es');
+    var l=String((navigator.languages&&navigator.languages[0])||navigator.language||'es').toLowerCase();
+    function byBrowser(){return /^ca/.test(l)?'ca':/^es-ar/.test(l)?'ar':/^es/.test(l)?'es':'en'}
+    function byCountry(cc){
+      if(cc==='AR')return 'ar';
+      if(cc==='ES')return /^ca/.test(l)?'ca':'es';
+      var b=byBrowser();return b==='ar'?'es':b;
+    }
+    var first=byBrowser();set(first);
+    function apply(cc){if(picked||!cc)return;var c=byCountry(cc);if(c!==first)set(c)}
+    var cc;try{cc=sessionStorage.getItem('belCC')}catch(e){}
+    if(cc)return apply(cc);
+    if(!window.fetch)return;
+    var ctl=window.AbortController?new AbortController():null;
+    setTimeout(function(){if(ctl)ctl.abort()},1500);
+    fetch('/cdn-cgi/trace',ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var m=/(?:^|\n)loc=([A-Z]{2})/.exec(t||'');if(!m)return;
+      try{sessionStorage.setItem('belCC',m[1])}catch(e){}
+      apply(m[1]);
+    }).catch(function(){});
+  })();
 
   // Desplegables de la barra (clic para pantallas táctiles)
   document.querySelectorAll('.dd-btn').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=!d.classList.contains('open');document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')});d.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
