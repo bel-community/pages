@@ -1406,6 +1406,45 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 .nav-dd .dd-item b{font-weight:500}
 .menu .msub{font-weight:500;font-size:17px;padding:6px 0 6px 14px}
 </style>
+<style>
+/* Resultados en móvil (3-dic-26): una columna, antes → después en fichas y cifras en filas */
+@media (max-width:760px){
+  html #resultados .case{grid-template-columns:1fr;gap:28px;margin-bottom:36px}
+  html #resultados .case-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px 20px;border-radius:24px}
+  html #resultados .case-card>.k,html #resultados .case-card>h3,html #resultados .case-card>.src{grid-column:1/-1}
+  html #resultados .case-card>.k{font-size:12px;letter-spacing:.06em}
+  html #resultados .case-card>h3{font-size:19px;margin:6px 0 0!important}
+  html #resultados .case-card>h3~h3{margin-top:14px!important}
+  html #resultados .bar-row{margin:0;position:relative;background:var(--cream);border-radius:18px;padding:16px 14px 14px}
+  html #resultados .bar-row .lbl{flex-direction:column-reverse;align-items:flex-start;gap:8px;margin:0;font-size:13px;line-height:1.25}
+  html #resultados .bar-row .lbl b{font-size:52px}
+  html #resultados .bar-row .track{display:block;height:12px;border-radius:6px;margin-top:12px;background:var(--white)}
+  html #resultados .bar-row .track i{border-radius:6px}
+  html #resultados h3+.bar-row+.bar-row::before{content:"→";position:absolute;left:-19px;top:24px;width:26px;height:26px;border-radius:13px;background:var(--navy);color:var(--white);font-weight:700;font-size:15px;line-height:26px;text-align:center;z-index:1}
+  html #resultados .case-card>.src{font-size:13px;color:var(--grey);margin-top:4px}
+  html #resultados .case-side{gap:0}
+  html #resultados .num-card{display:grid;grid-template-columns:118px 1fr;column-gap:12px;align-items:center;padding:16px 0}
+  html #resultados .num-card .roc{font-size:34px;white-space:nowrap;grid-row:span 2}
+  html #resultados .num-card p{grid-column:2;margin:0;font-size:15px}
+  html #resultados .num-card p.small{font-size:13px;margin-top:4px}
+  /* Mapa de conocimientos en móvil: entra entero, dos columnas por curso, sin deslizar */
+  html #mapa .kmap-scroll{overflow:visible}
+  html #mapa .kcanvas{min-width:0;width:100%;height:432px}
+  html #mapa .b1{top:0;height:144px}html #mapa .b2{top:144px;height:144px}html #mapa .b3{top:288px;height:144px}
+  html #mapa .cn{width:calc(50% - 20px);min-width:0;padding:8px 10px;gap:3px}
+  html #mapa .cn b{font-size:13px;line-height:1.2}
+  html #mapa .cn .ex{font-size:11px;flex-wrap:wrap;gap:4px}
+  html #mapa .cn .m{width:16px;height:16px}
+  html #mapa #nA,html #mapa #nC,html #mapa #nE{left:14px!important}
+  html #mapa #nB,html #mapa #nD,html #mapa #nF{left:calc(50% + 6px)!important}
+  html #mapa #nA,html #mapa #nB{top:32px!important}
+  html #mapa #nC,html #mapa #nD{top:176px!important}
+  html #mapa #nE,html #mapa #nF{top:320px!important}
+  html #mapa .cn b{white-space:normal;overflow-wrap:anywhere}
+  html #mapa .gap-tag{position:static;justify-self:start;margin-top:2px;font-size:9px;letter-spacing:.04em;padding:2px 6px;white-space:normal}
+  html #mapa .kswipe{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -1946,6 +1985,8 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
       }else{
         var U=A.top<B.top?A:B,D=A.top<B.top?B:A;
         var ov=Math.min(U.right,D.right)-Math.max(U.left,D.left);
+        var blk=[].some.call(c.querySelectorAll('.cn'),function(n){var r=n.getBoundingClientRect();return r.top>U.bottom-1&&r.bottom<D.top+1&&Math.min(r.right,U.right,D.right)-Math.max(r.left,U.left,D.left)>0});
+        if(blk&&ov>60){var gx=Math.min(U.left,D.left)-8-cr.left,uy=U.top+U.height/2-cr.top,dy=D.top+D.height/2-cr.top;out+='<path d="M'+(U.left-cr.left)+' '+uy+'H'+gx+'V'+dy+'H'+(D.left-cr.left)+'"/>';return}
         if(ov>60){ax=bx=Math.max(U.left,D.left)+ov/2;ay=U.bottom;by=D.top}
         else{ax=U.left+30;ay=U.bottom;bx=D.left+D.width/2;by=D.top}
       }
@@ -1954,6 +1995,7 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
     svg.innerHTML=out;
   })}
   window.__drawMap=draw;window.addEventListener('load',draw);window.addEventListener('resize',draw);
+  var km1=document.querySelector('#mapa .kmap');if(km1)km1.addEventListener('transitionend',function(e){if(e.target.classList.contains('cn'))draw()});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();
 </script>
