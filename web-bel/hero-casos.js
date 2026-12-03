@@ -39,9 +39,23 @@
 @keyframes hcleft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:1240px){.hc-c2,.hc-c3{display:none}}
 @media (max-width:820px){
-  .hc-col{display:none}.hc-row{display:block}
-  .hero.hero-casos{padding-bottom:64px}
-  .hero-casos .hc-center{min-height:0;padding:20px 0 24px}.hero-casos .hc-center::before{display:none}
+  .hc-col{display:none}
+  .hc-row{display:block;margin:0 calc(-1 * var(--gut,16px))}
+  .hero.hero-casos{padding-bottom:56px}
+  .hero-casos .hc-center{min-height:0;padding:32px 0 28px}.hero-casos .hc-center::before{display:none}
+  .hero-casos .note,.hero-casos .case-link,.hero-casos .trust{text-align:left;max-width:330px;margin-left:auto;margin-right:auto}
+  .hc-row .hc-track{align-items:flex-start;padding:4px 0}
+  .hc-row .hc-tile{width:116px;padding:0 8px}
+  .hc-row .hc-v{width:64px;height:64px;border-radius:12px;margin-bottom:8px}
+  .hc-row .hc-v.circ{border-radius:50%}
+  .hc-row .hc-v.tik{width:64px;height:64px;border-radius:12px}
+  .hc-row .hc-v.tik img{object-position:center 30%}
+  .hc-row .hc-v.tik::after{width:18px;height:18px;left:5px;bottom:5px;background-size:11px}
+  .hc-row .hc-v.screen{width:64px;height:64px}
+  .hc-row .hc-v.num{padding:6px;gap:2px}
+  .hc-row .hc-v.num b{font-size:28px}
+  .hc-row .hc-v.num small{font-size:9px}
+  .hc-row .hc-cap{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.hc-track{animation:none}}`;
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -85,9 +99,7 @@
   cols.forEach(function(c,i){html+='<div class="hc-col hc-c'+(i+1)+'" aria-hidden="true">'+track(c,sp[i])+'</div>'});
   hero.insertAdjacentHTML('afterbegin',html);
   var center=hero.querySelector('.hero-grid > div');center.classList.add('hc-center');
-  var half=Math.ceil(t.length/2);
-  center.insertAdjacentHTML('beforebegin','<div class="hc-row" aria-hidden="true">'+track(t.slice(0,half),48)+'</div>');
-  center.insertAdjacentHTML('afterend','<div class="hc-row" aria-hidden="true">'+track(t.slice(half),54)+'</div>');
+  center.insertAdjacentHTML('afterend','<div class="hc-row" aria-hidden="true">'+track(t,70)+'</div>');
 
   // El título nunca pasa de 3 líneas
   var h1=center.querySelector('h1');
