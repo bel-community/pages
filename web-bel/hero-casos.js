@@ -37,6 +37,11 @@
 .hc-row .hc-tile{width:150px;padding:0 10px}
 @keyframes hcleft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:1240px){.hc-c2,.hc-c3{display:none}}
+.hc-orbit{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hc-orbit .hc-tile{position:absolute;left:0;top:0;width:150px;padding:0;will-change:transform,opacity}
+.hc-orbit .hc-v.tik{width:84px;height:150px}
+@media (min-width:821px){.has-orbit .hc-col{display:none}}
+@media (max-width:820px){.hc-orbit{display:none}}
 @media (max-width:820px){
   .hc-col{display:none}
   .hc-row{display:block;margin:0 calc(-1 * var(--gut,16px))}
@@ -110,6 +115,29 @@
   var half=Math.ceil(t.length/2);
   center.insertAdjacentHTML('beforebegin','<div class="hc-row hc-top" aria-hidden="true">'+track(t.slice(0,half),48)+'</div>');
   center.insertAdjacentHTML('afterend','<div class="hc-row" aria-hidden="true">'+track(t.slice(half),54)+'</div>');
+
+  // Ordenador: los casos giran en círculo alrededor del título (en vez de subir en columnas)
+  var mqO=matchMedia('(min-width:821px)'),reduceO=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ring=document.createElement('div');ring.className='hc-orbit';ring.setAttribute('aria-hidden','true');
+  var half0=Math.floor(t.length/2),olist=t.concat(t.slice(half0),t.slice(0,half0));ring.innerHTML=olist.map(tile).join('');hero.insertBefore(ring,hero.firstChild);hero.classList.add('has-orbit');
+  var its=[].slice.call(ring.children),sz=[],cx,cy,R=[],box,ang=0,last=0,txt=hero.querySelector('.hc-center');
+  // Dos anillos, como claude.com/product: uno interior y uno exterior, girando despacio
+  function measure(){var hr=hero.getBoundingClientRect(),W=hr.width;cx=W/2;cy=(hr.height-72)/2+8;R=[Math.min(W*0.36,520),Math.min(W*0.54,780)];
+    var tr=txt.getBoundingClientRect(),m=24;box=[tr.left-hr.left-m,tr.top-hr.top-m,tr.right-hr.left+m,tr.bottom-hr.top+m];
+    sz=its.map(function(e){return [e.offsetWidth,e.offsetHeight]})}
+  function frame(ts){
+    if(mqO.matches){
+      if(!sz.length||!sz[0][0])measure();
+      if(!reduceO&&last)ang+=(ts-last)*2*Math.PI/90000;last=ts;
+      var n=its.length,half=Math.ceil(n/2);
+      its.forEach(function(e,i){var k=i%2,j=(i-k)/2,cnt=k?n-half:half,a=(k?ang*0.8+Math.PI/cnt:ang)+j*2*Math.PI/cnt,r=R[k];
+        var x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),w=sz[i][0],h=sz[i][1];
+        var dx=Math.max(box[0]-(x+w/2),(x-w/2)-box[2],0),dy=Math.max(box[1]-(y+h/2),(y-h/2)-box[3],0),o=Math.min(1,Math.max(dx,dy)/40);
+        e.style.transform='translate('+(x-w/2)+'px,'+(y-h/2)+'px)';e.style.opacity=o;e.style.visibility=o?'visible':'hidden'});
+    }else last=0;
+    requestAnimationFrame(frame)}
+  addEventListener('resize',function(){sz=[]});if(document.fonts)document.fonts.ready.then(function(){sz=[]});
+  requestAnimationFrame(frame);
 
   // El título nunca pasa de 3 líneas
   var h1=center.querySelector('h1');
