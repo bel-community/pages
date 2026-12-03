@@ -42,7 +42,8 @@
   .hc-col{display:none}
   .hc-row{display:block;margin:0 calc(-1 * var(--gut,16px))}
   .hero.hero-casos{padding-bottom:56px}
-  .hero-casos .hc-center{min-height:0;padding:32px 0 28px}.hero-casos .hc-center::before{display:none}
+  .hc-row.hc-top{padding-top:20px}
+  .hero-casos .hc-center{min-height:0;padding:16px 0 28px}.hero-casos .hc-center::before{display:none}
   .hero-casos .note,.hero-casos .case-link,.hero-casos .trust{text-align:left;max-width:330px;margin-left:auto;margin-right:auto}
   .hc-row .hc-track{align-items:flex-start;padding:4px 0}
   .hc-row .hc-tile{width:116px;padding:0 8px}
@@ -99,7 +100,9 @@
   cols.forEach(function(c,i){html+='<div class="hc-col hc-c'+(i+1)+'" aria-hidden="true">'+track(c,sp[i])+'</div>'});
   hero.insertAdjacentHTML('afterbegin',html);
   var center=hero.querySelector('.hero-grid > div');center.classList.add('hc-center');
-  center.insertAdjacentHTML('afterend','<div class="hc-row" aria-hidden="true">'+track(t,70)+'</div>');
+  var half=Math.ceil(t.length/2);
+  center.insertAdjacentHTML('beforebegin','<div class="hc-row hc-top" aria-hidden="true">'+track(t.slice(0,half),48)+'</div>');
+  center.insertAdjacentHTML('afterend','<div class="hc-row" aria-hidden="true">'+track(t.slice(half),54)+'</div>');
 
   // El título nunca pasa de 3 líneas
   var h1=center.querySelector('h1');
