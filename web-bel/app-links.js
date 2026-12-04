@@ -37,7 +37,7 @@
     '.app-get{display:flex;align-items:center;gap:18px;flex-wrap:wrap}',
     '.app-get .ag-qr{width:112px;height:112px;padding:8px;background:#fff;border-radius:16px;border:1.5px solid var(--line,#DCD5C9);flex:none}',
     '.app-get .ag-side{display:grid;gap:10px}',
-    '.app-get .ag-cap{font-size:14px;opacity:.85}',
+    '.app-get .ag-cap{font-size:15px;max-width:200px;line-height:1.35}',
     '.app-get .ag-web{font-size:14px;color:inherit;text-decoration:underline}',
     '.app-get.on-dark .app-pill{background:var(--white,#fff);color:var(--navy,#143949)!important;border-color:var(--white,#fff)}',
     '.app-get.on-dark .app-pill:hover{background:var(--beige,#F7F3EC)}',
@@ -84,7 +84,8 @@
     var where = el.dataset.where || 'web';
     var h = '';
     if (os === 'desktop') h += '<img class="ag-qr" src="' + QR + '" alt="Código QR para descargar la app de Bel" width="112" height="112">';
-    h += '<div class="ag-side">' + (os === 'desktop' ? '<span class="ag-cap">Escanéalo con la cámara del móvil o descárgala aquí:</span>' : '') + pills() + '</div>';
+    // Ordenador: solo el QR. Móvil: solo el botón de su tienda.
+    h += os === 'desktop' ? '<span class="ag-cap">Escanéalo con la cámara del móvil para descargar la app.</span>' : pills();
     el.insertAdjacentHTML('beforeend', h);
     wire(el, where);
   });
@@ -97,7 +98,7 @@
   modal.innerHTML = '<div class="am-box"><button class="am-x" type="button" aria-label="Cerrar">×</button>' +
     '<h3 class="roc">Descarga la app de Bel</h3><p>Escanea el código con la cámara del móvil.</p>' +
     '<img class="ag-qr" src="' + QR + '" alt="Código QR para descargar la app de Bel" width="200" height="200">' +
-    '<p>Gratis. Tu hijo y tú, cada uno con su cuenta.</p>' + pills() +
+    '<p>Gratis. Tu hijo y tú, cada uno con su cuenta.</p>' +
     '<a class="ag-web" href="' + WEB + '" target="_blank" rel="noopener">O empieza ahora en el navegador</a></div>';
   document.body.appendChild(modal);
   var modalWhere = 'web';
