@@ -119,4 +119,53 @@
       location.href = store(os, where);
     });
   });
+
+  // Botón flotante abajo a la derecha (en espejo del de cookies): <div class="app-float" data-where="…"></div>
+  // Ordenador: tarjeta con el QR, que se puede achicar a un círculo. Móvil: píldora que abre su tienda.
+  var fl = document.querySelector('.app-float');
+  if (fl) {
+    var fw = fl.dataset.where || 'float';
+    var PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/></svg>';
+    var fcss = document.createElement('style');
+    fcss.textContent = [
+      '.app-float{position:fixed;right:16px;bottom:16px;z-index:2147482000;transition:opacity .25s,transform .25s}',
+      '.app-float.off{opacity:0;transform:translateY(12px);pointer-events:none}',
+      '.af-card{display:flex;align-items:center;gap:14px;background:#fff;color:var(--navy,#143949);border-radius:24px;padding:12px 40px 12px 12px;box-shadow:0 8px 28px rgba(20,57,73,.18);border:1.5px solid var(--line,#DCD5C9);position:relative}',
+      '.af-card img{width:92px;height:92px;flex:none}',
+      '.af-card b{display:block;font-size:17px;line-height:1.2}',
+      '.af-card span{display:block;font-size:14px;line-height:1.3;margin-top:4px;max-width:130px}',
+      '.af-x{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:14px;border:0;background:var(--beige,#F7F3EC);color:var(--navy,#143949);font-size:17px;line-height:28px;cursor:pointer}',
+      '.af-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:22px;border:0;background:var(--navy,#143949);color:#fff!important;font:inherit;font-weight:700;font-size:15px;text-decoration:none!important;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}',
+      '.af-btn:hover{background:#1f4f63}',
+      '.af-btn svg{width:22px;height:22px}',
+      '.app-float .af-btn.min{width:44px;padding:0;justify-content:center}',
+      '.app-float:not(.small) .af-btn.min,.app-float.small .af-card{display:none}'
+    ].join('\n');
+    document.head.appendChild(fcss);
+    if (os === 'desktop') {
+      fl.innerHTML = '<div class="af-card"><img src="' + QR + '" alt="Código QR para descargar la app de Bel" width="92" height="92">' +
+        '<div><b>Descarga la app</b><span>Escanéalo con la cámara del móvil.</span></div>' +
+        '<button class="af-x" type="button" aria-label="Achicar">×</button></div>' +
+        '<button class="af-btn min" type="button" aria-label="Descarga la app">' + PHONE + '</button>';
+      var small = false;
+      try { small = sessionStorage.getItem('belAppFloat') === 'small' } catch (e) {}
+      fl.classList.toggle('small', small);
+      fl.querySelector('.af-x').onclick = function () { fl.classList.add('small'); try { sessionStorage.setItem('belAppFloat', 'small') } catch (e) {} };
+      fl.querySelector('.af-btn.min').onclick = function () { fl.classList.remove('small'); track(fw, 'qr'); try { sessionStorage.removeItem('belAppFloat') } catch (e) {} };
+    } else {
+      fl.innerHTML = '<a class="af-btn min" href="' + store(os, fw) + '" aria-label="Descarga la app">' + PHONE + '</a>';
+      fl.classList.add('small');
+      fl.querySelector('a').addEventListener('click', function () { track(fw, os) });
+    }
+    // Aparece al bajar del hero y se esconde cuando ya se ve el footer (que también la tiene).
+    var foot = document.querySelector('footer');
+    function upd() {
+      var past = window.scrollY > window.innerHeight * 0.6;
+      var footIn = foot && foot.getBoundingClientRect().top < window.innerHeight;
+      fl.classList.toggle('off', !past || footIn);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
 })();
