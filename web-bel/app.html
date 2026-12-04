@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarga la app de Bel</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Apercu";src:url("fonts/Apercu Pro Bold.otf") format("opentype");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Apercu",system-ui,sans-serif;color:#143949;background:#F7F3EC;min-height:100vh;display:grid;place-items:center;padding:24px 16px;text-align:center}
+main{display:grid;gap:18px;justify-items:center;max-width:420px}
+img.logo{height:44px}
+h1{font-size:28px;line-height:1.15}
+p{font-size:17px}
+.pills{display:grid;gap:12px;width:100%}
+a.pill{display:flex;align-items:center;justify-content:center;height:56px;border-radius:28px;background:#143949;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+a.web{color:#143949;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/bel-logo.png" alt="Bel">
+  <h1>Descarga la app de Bel</h1>
+  <p>Gratis, para alumnos y familias.</p>
+  <div class="pills">
+    <a class="pill" id="ios" href="https://apps.apple.com/app/id1531497001">Descárgala en App Store</a>
+    <a class="pill" id="and" href="https://play.google.com/store/apps/details?id=community.bel.app&amp;referrer=utm_source%3Dbel_web%26utm_medium%3Dqr">Descárgala en Google Play</a>
+  </div>
+  <a class="web" href="https://bel.expo.app/intro">O empieza ahora en el navegador</a>
+</main>
+<script>
+// El QR de la web apunta aquí: en el móvil va directo a su tienda.
+(function(){
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  if(ios)location.replace(document.getElementById('ios').href);
+  else if(/Android/.test(ua))location.replace(document.getElementById('and').href);
+})();
+</script>
+</body>
+</html>
