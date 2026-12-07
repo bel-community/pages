@@ -2089,7 +2089,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 <script src="app-links.js?v=4"></script>
 <script src="hero-casos.js?v=7"></script>
 <script src="videos-data.js"></script>
-<script src="i18n.js?v=8"></script>
+<script src="i18n.js?v=9"></script>
 <script>
 // Vídeos: se arman según el país y salen de la librería de Bel (sin cookies de terceros)
 window.renderVideos=function(c){var r=document.getElementById('vrow');if(!r)return;var tc={azul:'#4074B5',navy:'#143949',pink:'#E8ADCA'};var play='<svg viewBox="0 0 24 24"><path d="M7.5 5v14l11-7z"/></svg>';r.innerHTML=BEL_VIDEOS[c].map(function(x){return '<div class="vcard"><div class="vframe"><video src="https://stream.mux.com/'+x.mux+'/720p.mp4" poster="https://image.mux.com/'+x.mux+'/thumbnail.jpg?time=1&width=540" preload="none" controls playsinline title="'+x.t+'"></video><span class="vtitle" style="color:'+(tc[x.c]||'#143949')+'">'+x.t+'</span></div><div class="vpills"><span class="vpill">'+x.h+'</span>'+(x.v?'<span class="vpill v">'+play+x.v+' vistas</span>':'')+'</div></div>'}).join('')};
