@@ -1375,7 +1375,8 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 .fine{font-size:14px;color:var(--grey);margin-top:12px}
 .mform .cupos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-6px 0 16px;font-size:15px}
 .mform .cupos span{background:var(--yellow);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:40px}
-.mhero .who{max-width:640px;margin:14px auto 0;font-size:17px}
+.mform .fsub{font-size:16px;margin:-8px 0 14px}
+.mhero .case-link{justify-content:center;margin-top:20px}
 .case-dl{display:flex;align-items:center;gap:14px;background:var(--white);color:var(--navy);border-radius:24px;padding:18px 22px;text-decoration:none}
 .case-dl .ico{width:30px;height:30px;flex:none;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .case-dl b{display:block;font-size:17px;text-decoration:underline;text-underline-offset:3px}
@@ -1453,10 +1454,10 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <span class="eyebrow">Gratis · Hasta el 31 de diciembre</span>
     <h1 class="roc">Conocé el nivel de cada alumno en 15 minutos</h1>
     <p class="lead">Un diagnóstico de matemática que te muestra qué sabe cada alumno, qué arrastra de años anteriores y por dónde empezar con cada uno.</p>
-    <p class="who">Para profes, coordinadores y directivos: anotá tus cursos o los de todo el colegio.</p>
     <form class="mform" novalidate>
       <div class="in">
         <h3>Reservá tu cupo para probarlo con tus cursos en marzo</h3>
+        <p class="fsub">Para profes, coordinadores y directivos: anotá tus cursos o los de todo el colegio.</p>
         <p class="cupos"><span>Cupos limitados</span> Anotate hasta el 31 de diciembre.</p>
         <div class="fields">
           <label class="field" for="mail1">Tu mail<input id="mail1" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@colegio.edu.ar"></label>
@@ -1466,10 +1467,11 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <div class="hp" aria-hidden="true"><label for="web1">No completar</label><input id="web1" name="web" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-primary" type="submit">Reservar mi cupo</button>
         <p class="ferr" role="alert"></p>
-        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos el acceso y todo para compartir con los profes. Solo usamos tu mail para eso.</p>
+        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos todo para compartir con los profes.</p>
       </div>
       <div class="ok" role="status"><b class="roc">¡Tu cupo está reservado!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
     </form>
+    <a class="case-link" href="#" data-case><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b>Descargá el caso real de un colegio</b> · PDF, 5 páginas</span></a>
   </div>
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
 </section>
@@ -1554,7 +1556,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <div class="num-card"><div class="roc">24 de 24</div><p>hicieron el diagnóstico en clase, desde el celular o la compu.</p></div>
         <div class="num-card"><div class="roc">21 de 24</div><p>volvieron a entrar antes de la prueba para autoevaluarse.</p></div>
         <div class="num-card"><div class="roc">485</div><p>ejercicios respondidos sobre el tema.</p><p class="small">Sin que la profe tuviera que corregir nada.</p></div>
-        <a class="case-dl" href="case/bel-caso-ar.pdf" download="Caso real de un colegio.pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b>Descargá el caso completo</b><small>PDF, 5 páginas</small></span></a>
+        <a class="case-dl" href="#" data-case><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b>Descargá el caso completo</b><small>PDF, 5 páginas</small></span></a>
       </div>
     </div>
     <div class="voices">
@@ -1659,6 +1661,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <form class="mform" novalidate>
       <div class="in">
         <h3>Reservá tu cupo para probarlo con tus cursos en marzo</h3>
+        <p class="fsub">Para profes, coordinadores y directivos: anotá tus cursos o los de todo el colegio.</p>
         <p class="cupos"><span>Cupos limitados</span> Anotate hasta el 31 de diciembre.</p>
         <div class="fields">
           <label class="field" for="mail2">Tu mail<input id="mail2" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@colegio.edu.ar"></label>
@@ -1668,7 +1671,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <div class="hp" aria-hidden="true"><label for="web2">No completar</label><input id="web2" name="web" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-primary" type="submit">Reservar mi cupo</button>
         <p class="ferr" role="alert"></p>
-        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos el acceso y todo para compartir con los profes. Solo usamos tu mail para eso.</p>
+        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos todo para compartir con los profes.</p>
       </div>
       <div class="ok" role="status"><b class="roc">¡Tu cupo está reservado!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
     </form>
@@ -1715,8 +1718,46 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 
 <div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-primary" href="#anotate" tabindex="-1">Reservar mi cupo</a></div>
 
+<!-- Descarga del caso: pide el mail antes de bajar el PDF (igual que la home; lo envía bel.js) -->
+<div class="cs-modal" id="caseModal" hidden>
+  <div class="cs-box" role="dialog" aria-modal="true" aria-labelledby="csTitle">
+    <button class="cs-x" type="button" aria-label="Cerrar">×</button>
+    <span class="tag" style="background:var(--yellow)">Caso real</span>
+    <h3 id="csTitle">Descargá el caso de un colegio</h3>
+    <p>Un curso de 24 alumnos, del diagnóstico en clase a la prueba en una semana: cómo lo usaron y qué cambió.</p>
+    <form id="caseForm" data-form="Caso descargado · web de colegios" data-slack="#web-b2b">
+      <label><span>Tu mail</span><input name="Email" type="email" required autocomplete="email" placeholder="nombre@colegio.edu.ar"></label>
+      <div class="cs-two">
+        <label><span>Colegio (opcional)</span><input name="Colegio" autocomplete="organization"></label>
+        <label><span>Tu rol (opcional)</span><select name="Rol"><option value="">Elegí una opción</option><option>Profesor/a de matemática</option><option>Coordinación de matemática</option><option>Dirección</option><option>Otro</option></select></label>
+      </div>
+      <label class="consent"><input type="checkbox" required><span><span>Acepto que me escriban sobre este caso y el diagnóstico.</span> <a href="https://app.belcommunity.com/legal#privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label>
+      <button class="btn btn-primary" type="submit">Descargar el PDF</button>
+      <p class="f-err" hidden>Revisá los campos marcados.</p>
+      <p class="f-err f-fail" hidden>No pudimos enviarlo. Probá de nuevo.</p>
+      <div class="cs-ok f-ok" hidden><b>¡Gracias! La descarga empieza ahora.</b><span>Si no empieza, <a href="#" class="cs-again">hacé clic acá</a>.</span></div>
+    </form>
+  </div>
+</div>
+
 <script src="bel.js?v=4"></script>
 <script>document.documentElement.classList.add("js-anim")</script>
+<script>
+// Descarga del caso: el formulario lo envía bel.js (como en la home); acá se abre la ventana y se baja el PDF argentino.
+(function(){
+  var m=document.getElementById('caseModal'),f=document.getElementById('caseForm');if(!m)return;
+  function download(){var a=document.createElement('a');a.href='case/bel-caso-ar.pdf';a.download='';document.body.appendChild(a);a.click();a.remove()}
+  function open(e){if(e)e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.Email.focus()},50)}
+  function close(){m.hidden=true;document.body.style.overflow=''}
+  document.querySelectorAll('[data-case]').forEach(function(a){a.addEventListener('click',open)});
+  m.querySelector('.cs-x').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+  m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
+  if(/[?&]caso(=|&|$)/.test(location.search))open();
+  new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 <script>
 // Mapa de conocimientos: dibuja las líneas entre conceptos (igual que en la web de Bel)
 (function(){
