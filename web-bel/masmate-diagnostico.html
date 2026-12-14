@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diagnóstico +Mate · Marzo 2027</title>
-<meta name="description" content="Un diagnóstico de matemática de 15 minutos que encuentra la laguna de aprendizaje de cada alumno. Gratis en marzo para los colegios de la red Tinta Fresca.">
-<meta property="og:title" content="Diagnóstico +Mate: encontrá la laguna de cada alumno en 15 minutos">
-<meta property="og:description" content="15 minutos, gratis en marzo para los colegios de la red Tinta Fresca. Anotate con tu mail.">
+<meta name="description" content="Un diagnóstico de matemática de 15 minutos para conocer el nivel de cada alumno y lo que arrastra de años anteriores. Gratis en marzo para los colegios de la red Tinta Fresca.">
+<meta property="og:title" content="Diagnóstico +Mate: conocé el nivel de cada alumno en 15 minutos">
+<meta property="og:description" content="Gratis en marzo para los colegios de la red Tinta Fresca. Cupos limitados: reservá tu cupo hasta el 31 de diciembre.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://www.bel.community/masmate-diagnostico">
 <meta name="theme-color" content="#C7D574">
@@ -1367,6 +1367,14 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 .mform .btn[disabled]{opacity:.7;cursor:wait}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{font-size:14px;color:var(--grey);margin-top:12px}
+.mform .cupos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-6px 0 16px;font-size:15px}
+.mform .cupos span{background:var(--yellow);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:40px}
+.mhero .who{max-width:640px;margin:14px auto 0;font-size:17px}
+.case-dl{display:flex;align-items:center;gap:14px;background:var(--white);color:var(--navy);border-radius:24px;padding:18px 22px;text-decoration:none}
+.case-dl .ico{width:30px;height:30px;flex:none;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.case-dl b{display:block;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.case-dl small{display:block;font-size:14px;color:var(--grey);margin-top:2px}
+.case-dl:hover b{text-decoration-thickness:2px}
 .ferr{color:var(--red);font-size:14px;font-weight:700;margin-top:8px}
 .ferr:empty{display:none}
 .mform .ok{display:none;text-align:center;padding:12px 4px}
@@ -1436,23 +1444,25 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 <main>
 <section class="mhero grid-bg">
   <div class="wrap">
-    <span class="eyebrow">Gratis · Marzo 2027</span>
-    <h1 class="roc">Encontrá la laguna de cada alumno en 15 minutos</h1>
-    <p class="lead">Un diagnóstico de matemática que te muestra qué sabe cada alumno, qué lagunas arrastra de años anteriores y por dónde empezar con cada uno.</p>
+    <span class="eyebrow">Gratis · Hasta el 31 de diciembre</span>
+    <h1 class="roc">Conocé el nivel de cada alumno en 15 minutos</h1>
+    <p class="lead">Un diagnóstico de matemática que te muestra qué sabe cada alumno, qué arrastra de años anteriores y por dónde empezar con cada uno.</p>
+    <p class="who">Para profes, coordinadores y directivos: anotá tus cursos o los de todo el colegio.</p>
     <form class="mform" novalidate>
       <div class="in">
-        <h3>Anotate para probarlo con tus cursos en marzo</h3>
+        <h3>Reservá tu cupo para probarlo con tus cursos en marzo</h3>
+        <p class="cupos"><span>Cupos limitados</span> Anotate hasta el 31 de diciembre.</p>
         <div class="fields">
           <label class="field" for="mail1">Tu mail<input id="mail1" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@colegio.edu.ar"></label>
           <label class="field" for="col1">Tu colegio<input id="col1" name="colegio" type="text" autocomplete="organization" required placeholder="Colegio San José"></label>
-          <label class="field" for="al1">Alumnos<input id="al1" name="alumnos" type="number" inputmode="numeric" min="1" max="2000" required placeholder="120"></label>
+          <label class="field" for="al1">Alumnos (aproximado)<input id="al1" name="alumnos" type="number" inputmode="numeric" min="1" max="2000" required placeholder="120"></label>
         </div>
         <div class="hp" aria-hidden="true"><label for="web1">No completar</label><input id="web1" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-primary" type="submit">Quiero probarlo en marzo</button>
+        <button class="btn btn-primary" type="submit">Reservar mi cupo</button>
         <p class="ferr" role="alert"></p>
-        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Solo usamos tu mail para mandarte el acceso.</p>
+        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos el acceso y todo para compartir con los profes. Solo usamos tu mail para eso.</p>
       </div>
-      <div class="ok" role="status"><b class="roc">¡Listo!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
+      <div class="ok" role="status"><b class="roc">¡Tu cupo está reservado!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
     </form>
   </div>
   <svg class="wave-bot" viewBox="0 0 1440 72" preserveAspectRatio="none"><path d="M0 72H1440V30C1180 0 900 70 600 34C380 8 180 20 0 46Z"/></svg>
@@ -1463,7 +1473,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="p-head">
       <div><span class="pin-chip"><img loading="lazy" decoding="async" src="img/ilus/partida.svg" alt="">El punto de partida</span>
       <h2>El diagnóstico pinta el mapa de cada alumno</h2></div>
-      <p class="sub">Cada tema se apoya en temas anteriores: +Mate tiene un mapa de esas conexiones, de Primaria a 6.º año. Cuando el alumno se equivoca, el diagnóstico baja por el mapa hasta encontrar dónde empieza el problema: la laguna.</p>
+      <p class="sub">Cada tema se apoya en temas anteriores: +Mate tiene un mapa de esas conexiones, de Primaria a 6.º año. Cuando el alumno se equivoca, el diagnóstico baja por el mapa hasta encontrar dónde empieza el problema: el tema que le falta.</p>
     </div>
     <div class="kmap">
         <div class="kmap-scroll"><div class="kcanvas" data-edges="nA-nB,nA-nC,nC-nD,nD-nF,nA-nE">
@@ -1485,11 +1495,11 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
           <span><i class="lg seq"><svg viewBox="0 0 24 24"><path d="M10 12h11M10 18h11M10 6h11M4 10h2M4 6h1v4M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg></i>Orden de las preguntas</span>
           <span><i class="lg gap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></i>Laguna: donde empieza el problema</span>
         </div>
-        <p class="kcap">Las preguntas que le hizo +Mate a Sol (2.º año), en orden. Su laguna estaba en 7.º grado.</p>
+        <p class="kcap">Las preguntas que le hizo +Mate a Sol (2.º año), en orden. Lo que le faltaba estaba en 7.º grado.</p>
       </div>
     <div class="p-cards">
       <div class="p-card"><span class="kb-ico" style="background:var(--lime)"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></svg></span><h3>Si le va bien, sube</h3><p>Las preguntas se vuelven más difíciles sobre lo que ya sabe. Los que van adelantados también se sienten desafiados.</p></div>
-      <div class="p-card"><span class="kb-ico" style="background:var(--red);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span><h3>Si le cuesta, baja</h3><p>Baja por el mapa, tema a tema, hasta encontrar su laguna. Nadie se queda mirando preguntas que no puede responder.</p></div>
+      <div class="p-card"><span class="kb-ico" style="background:var(--red);color:#fff"><svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></span><h3>Si le cuesta, baja</h3><p>Baja por el mapa, tema a tema, hasta encontrar el tema que le falta. Nadie se queda mirando preguntas que no puede responder.</p></div>
     </div>
     <div class="kcompare">
         <div class="kc-test">
@@ -1538,6 +1548,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
         <div class="num-card"><div class="roc">24 de 24</div><p>hicieron el diagnóstico en clase, desde el celular o la compu.</p></div>
         <div class="num-card"><div class="roc">21 de 24</div><p>volvieron a entrar antes de la prueba para autoevaluarse.</p></div>
         <div class="num-card"><div class="roc">485</div><p>ejercicios respondidos sobre el tema.</p><p class="small">Sin que la profe tuviera que corregir nada.</p></div>
+        <a class="case-dl" href="case/bel-caso-ar.pdf" download="Caso real de un colegio.pdf" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/></svg><span><b>Descargá el caso completo</b><small>PDF, 5 páginas</small></span></a>
       </div>
     </div>
     <div class="voices">
@@ -1563,7 +1574,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 
     <div class="rcard">
       <div class="rtop"><span class="kk">Mapa del curso frente a la prueba</span><span class="rpills"><span class="st re">Reaprender</span><span class="st pr">Practicar</span><span class="st do">Ya lo domina</span></span></div>
-      <div class="trow"><div><div class="tn">¿Se puede formar el triángulo?</div><div class="ts hot">Prueba · laguna principal</div></div><div class="rbar"><span class="re" style="flex:16">67% · 16</span><span class="pr" style="flex:3">13%</span><span class="do" style="flex:5">20% · 5</span></div></div>
+      <div class="trow"><div><div class="tn">¿Se puede formar el triángulo?</div><div class="ts hot">Prueba · el que más cuesta</div></div><div class="rbar"><span class="re" style="flex:16">67% · 16</span><span class="pr" style="flex:3">13%</span><span class="do" style="flex:5">20% · 5</span></div></div>
       <div class="trow"><div><div class="tn">Los ángulos de un triángulo</div><div class="ts">Prueba</div></div><div class="rbar"><span class="re" style="flex:13">54% · 13</span><span class="pr" style="flex:2">8%</span><span class="do" style="flex:9">38% · 9</span></div></div>
       <div class="trow"><div><div class="tn">Clasificar triángulos</div><div class="ts">Prueba</div></div><div class="rbar"><span class="re" style="flex:10">42% · 10</span><span class="pr" style="flex:5">21% · 5</span><span class="do" style="flex:9">37% · 9</span></div></div>
       <div class="trow"><div><div class="tn">Tipos de ángulos y su medida</div><div class="ts">6.º grado · la base de los otros tres</div></div><div class="rbar"><span class="re" style="flex:5">21% · 5</span><span class="pr" style="flex:4">17% · 4</span><span class="do" style="flex:15">62% · 15</span></div></div>
@@ -1622,7 +1633,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="lead-copy">
       <span class="p-k">Marzo 2027</span>
       <h2>Probalo con tus cursos en marzo</h2>
-      <p class="sub">Gratis para los colegios de la red Tinta Fresca, en la primera semana de clases.</p>
+      <p class="sub">Gratis para los colegios de la red Tinta Fresca, durante marzo. Cupos limitados: anotate hasta el 31 de diciembre.</p>
       <ul class="p-incl">
         <li><span class="tag" style="background:var(--yellow)">Para vos</span><b>El mapa del curso y tres grupos</b></li>
         <li><span class="tag" style="background:var(--pink)">Para cada alumno</span><b>Su mapa y su plan para practicar</b></li>
@@ -1631,9 +1642,9 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
       <div class="timeline">
         <div class="k">Qué pasa después</div>
         <div class="tl-wrap">
-          <div class="tl-row"><span class="tdot">1</span><div class="tbody"><div class="when">Hoy</div><b>Te anotás</b><span>Con tu mail y tu colegio. Un minuto.</span></div></div>
+          <div class="tl-row"><span class="tdot">1</span><div class="tbody"><div class="when">Hoy</div><b>Te anotás</b><span>Con tu mail y tu colegio. Un minuto. Hasta el 31 de diciembre.</span></div></div>
           <div class="tl-row"><span class="tdot">2</span><div class="tbody"><div class="when">En febrero</div><b>Te mandamos el acceso</b><span>Y te ayudamos a cargar tus cursos.</span></div></div>
-          <div class="tl-row"><span class="tdot">3</span><div class="tbody"><div class="when">Primera semana de clases</div><b>Diagnóstico en clase</b><span>15 minutos, con el celular, la compu o la tablet.</span></div></div>
+          <div class="tl-row"><span class="tdot">3</span><div class="tbody"><div class="when">Durante marzo</div><b>Diagnóstico en clase</b><span>15 minutos, con el celular, la compu o la tablet.</span></div></div>
           <div class="tl-row"><span class="tdot">4</span><div class="tbody" style="padding-bottom:0"><div class="when">Ese mismo día</div><b>Vos tenés el reporte del curso; cada alumno, su plan</b></div></div>
         </div>
       </div>
@@ -1641,18 +1652,19 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="lead-col">
       <form class="mform" novalidate>
       <div class="in">
-        <h3>Anotate para probarlo con tus cursos en marzo</h3>
+        <h3>Reservá tu cupo para probarlo con tus cursos en marzo</h3>
+        <p class="cupos"><span>Cupos limitados</span> Anotate hasta el 31 de diciembre.</p>
         <div class="fields">
           <label class="field" for="mail2">Tu mail<input id="mail2" name="mail" type="email" autocomplete="email" inputmode="email" required placeholder="nombre@colegio.edu.ar"></label>
           <label class="field" for="col2">Tu colegio<input id="col2" name="colegio" type="text" autocomplete="organization" required placeholder="Colegio San José"></label>
-          <label class="field" for="al2">Alumnos<input id="al2" name="alumnos" type="number" inputmode="numeric" min="1" max="2000" required placeholder="120"></label>
+          <label class="field" for="al2">Alumnos (aproximado)<input id="al2" name="alumnos" type="number" inputmode="numeric" min="1" max="2000" required placeholder="120"></label>
         </div>
         <div class="hp" aria-hidden="true"><label for="web2">No completar</label><input id="web2" name="web" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn btn-primary" type="submit">Quiero probarlo en marzo</button>
+        <button class="btn btn-primary" type="submit">Reservar mi cupo</button>
         <p class="ferr" role="alert"></p>
-        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Solo usamos tu mail para mandarte el acceso.</p>
+        <p class="fine">Gratis para los colegios de la red Tinta Fresca. Si anotás a todo el colegio, te mandamos el acceso y todo para compartir con los profes. Solo usamos tu mail para eso.</p>
       </div>
-      <div class="ok" role="status"><b class="roc">¡Listo!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
+      <div class="ok" role="status"><b class="roc">¡Tu cupo está reservado!</b><p>Te escribimos en febrero con el acceso para tus cursos.</p></div>
     </form>
     </div>
   </div>
@@ -1663,7 +1675,9 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
     <div class="p-head"><div><span class="p-k">Dudas</span><h2>Preguntas frecuentes</h2></div></div>
     <div class="faq-list">
       <details open><summary><span class="fi" style="background:var(--pink)"><img loading="lazy" decoding="async" src="img/ilus/colegio.svg" alt=""></span><span class="q">¿Cuesta algo?</span><span class="pm">+</span></summary>
-        <div class="ans"><p>No. Es gratis para los colegios de la red Tinta Fresca durante la etapa de diagnósticos de marzo 2027.</p></div></details>
+        <div class="ans"><p>No. Es gratis para los colegios de la red Tinta Fresca durante marzo de 2027. Los cupos son limitados: anotate hasta el 31 de diciembre.</p></div></details>
+      <details><summary><span class="fi" style="background:var(--orange)"><img loading="lazy" decoding="async" src="img/ilus/familia.svg" alt=""></span><span class="q">¿Quién se anota: el profe o el colegio?</span><span class="pm">+</span></summary>
+        <div class="ans"><p>Cualquiera de los dos. Si sos profe, anotá tus cursos. Si sos coordinador o directivo, anotá al colegio con el total aproximado de alumnos y te mandamos todo para compartir con tus profes.</p></div></details>
       <details><summary><span class="fi" style="background:var(--yellow)"><img loading="lazy" decoding="async" src="img/ilus/despertador.svg" alt=""></span><span class="q">¿Cuánto tiempo me lleva?</span><span class="pm">+</span></summary>
         <div class="ans"><p>Ninguna hora extra. Tus alumnos lo hacen en clase, en unos 15 minutos. Al terminar, ves los resultados corregidos y el reporte de tu curso, sin corregir nada.</p></div></details>
       <details><summary><span class="fi" style="background:var(--lime)"><img loading="lazy" decoding="async" src="img/ilus/movil.svg" alt=""></span><span class="q">¿Qué necesitan mis alumnos?</span><span class="pm">+</span></summary>
@@ -1679,8 +1693,8 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
 <section class="mclose grid-bg">
   <div class="wrap">
     <h2 class="roc">Probalo en marzo</h2>
-    <p class="sub">Gratis para los colegios de la red Tinta Fresca.</p>
-    <a class="btn btn-primary" href="#anotate">Quiero probarlo en marzo</a>
+    <p class="sub">Gratis para los colegios de la red Tinta Fresca. Cupos limitados: anotate hasta el 31 de diciembre.</p>
+    <a class="btn btn-primary" href="#anotate">Reservar mi cupo</a>
   </div>
   <img class="mmonito" src="img/masmate/monito.png" alt="" loading="lazy" decoding="async">
 </section>
@@ -1693,7 +1707,7 @@ a.p-step:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,57,73,.
   </div>
 </footer>
 
-<div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-primary" href="#anotate" tabindex="-1">Quiero probarlo en marzo</a></div>
+<div class="sticky" id="sticky" aria-hidden="true"><a class="btn btn-primary" href="#anotate" tabindex="-1">Reservar mi cupo</a></div>
 
 <script src="bel.js?v=4"></script>
 <script>document.documentElement.classList.add("js-anim")</script>
