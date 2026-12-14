@@ -2007,12 +2007,14 @@ document.addEventListener('play',function(e){var card=e.target.closest('.vcard')
   var m=document.getElementById('caseModal'),f=document.getElementById('caseForm');if(!m)return;
   function pdf(){var c={'es-es':'es','es-ar':'ar','en-us':'en','ca-es':'ca'}[(document.documentElement.lang||'es-es').toLowerCase()]||'es';return 'case/bel-caso-'+c+'.pdf'}
   function download(){var a=document.createElement('a');a.href=pdf();a.download='';document.body.appendChild(a);a.click();a.remove()}
-  function open(e){e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.Email.focus()},50)}
+  function open(e){if(e)e.preventDefault();m.hidden=false;document.body.style.overflow='hidden';setTimeout(function(){f.Email.focus()},50)}
   function close(){m.hidden=true;document.body.style.overflow=''}
   document.querySelectorAll('[data-case]').forEach(function(a){a.addEventListener('click',open)});
   m.querySelector('.cs-x').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
   m.querySelector('.cs-again').onclick=function(e){e.preventDefault();download()};
+  // Enlace directo: www.bel.community/?caso abre la ventana del caso al entrar (se puede sumar #ar, #en, #ca).
+  if(/[?&]caso(=|&|$)/.test(location.search))open();
   // bel.js guarda el formulario y avisa en #web-b2b; cuando lo marca como enviado (clase sent), baja el PDF.
   new MutationObserver(function(){if(f.classList.contains('sent')&&!f.dataset.done){f.dataset.done='1';download()}}).observe(f,{attributes:true,attributeFilter:['class']});
 })();
