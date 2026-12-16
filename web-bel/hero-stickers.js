@@ -59,16 +59,42 @@
   (window.BEL_LOADING||Promise.resolve()).then(function(){tab.classList.add('listo');if(quieto)return;
     ps.forEach(function(e){e.classList.add('entra');e.addEventListener('animationend',function(){e.classList.remove('entra')},{once:true})})});
 
-  // Arrastrar
-  var z=10;
-  ps.forEach(function(e){e.addEventListener('pointerdown',function(p){
-    if(p.button)return;p.preventDefault();e.classList.remove('entra','suelta');
-    var B=tab.getBoundingClientRect(),sx=p.clientX,sy=p.clientY,l=e.offsetLeft,t=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight;
-    e.setPointerCapture(p.pointerId);e.style.zIndex=++z;e.classList.add('alza');
-    function mueve(v){e.style.left=Math.max(-w*.3,Math.min(B.width-w*.7,l+v.clientX-sx))+'px';e.style.top=Math.max(-h*.3,Math.min(B.height-h*.7,t+v.clientY-sy))+'px'}
-    function fin(){e.classList.remove('alza');e.classList.add('suelta');e.style.left=e.offsetLeft/B.width*100+'%';e.style.top=e.offsetTop/B.height*100+'%';setTimeout(function(){e.classList.remove('suelta')},950);
-      e.removeEventListener('pointermove',mueve);e.removeEventListener('pointerup',fin);e.removeEventListener('pointercancel',fin)}
-    e.addEventListener('pointermove',mueve);e.addEventListener('pointerup',fin);e.addEventListener('pointercancel',fin)})});
+  // Arrastrar. Con el dedo hay que distinguir dos gestos, porque los montones ocupan buena parte de la pantalla:
+  // un deslizamiento rápido hacia arriba o abajo mueve la página; apoyar un instante o ir hacia un costado levanta el sticker,
+  // y desde ahí la página queda quieta hasta soltarlo.
+  var z=10,ESPERA=90,MINIMO=6;
+  function alzar(e,x0,y0){
+    var B=tab.getBoundingClientRect(),l=e.offsetLeft,t=e.offsetTop,w=e.offsetWidth,h=e.offsetHeight,dx=0,dy=0;
+    e.classList.remove('entra','suelta');e.style.zIndex=++z;e.classList.add('alza');
+    return {
+      mover:function(x,y){dx=Math.max(-w*.3,Math.min(B.width-w*.7,l+x-x0))-l;dy=Math.max(-h*.3,Math.min(B.height-h*.7,t+y-y0))-t;e.style.translate=dx+'px '+dy+'px'},
+      soltar:function(){e.style.left=(l+dx)/B.width*100+'%';e.style.top=(t+dy)/B.height*100+'%';e.style.translate='';
+        e.classList.remove('alza');e.classList.add('suelta');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('suelta')},950)}}}
+  ps.forEach(function(e){
+    // Mouse
+    e.addEventListener('pointerdown',function(p){
+      if(p.pointerType!=='mouse'||p.button)return;p.preventDefault();e.setPointerCapture(p.pointerId);
+      var a=alzar(e,p.clientX,p.clientY);
+      function mueve(v){a.mover(v.clientX,v.clientY)}
+      function fin(){a.soltar();e.removeEventListener('pointermove',mueve);e.removeEventListener('pointerup',fin);e.removeEventListener('pointercancel',fin)}
+      e.addEventListener('pointermove',mueve);e.addEventListener('pointerup',fin);e.addEventListener('pointercancel',fin)});
+    // Dedo
+    var a=null,id=null,x0,y0,reloj;
+    function dedo(v){for(var i=0;i<v.changedTouches.length;i++)if(v.changedTouches[i].identifier===id)return v.changedTouches[i]}
+    function dejar(){clearTimeout(reloj);id=null;if(a){a.soltar();a=null}}
+    e.addEventListener('touchstart',function(v){
+      if(v.touches.length>1)return dejar();
+      var d=v.changedTouches[0];id=d.identifier;x0=d.clientX;y0=d.clientY;clearTimeout(reloj);
+      reloj=setTimeout(function(){if(id!==null&&!a)a=alzar(e,x0,y0)},ESPERA)},{passive:true});
+    e.addEventListener('touchmove',function(v){
+      var d=dedo(v);if(!d)return;
+      if(!a){var dx=Math.abs(d.clientX-x0),dy=Math.abs(d.clientY-y0);
+        if(dx<MINIMO&&dy<MINIMO)return;
+        if(dy>dx*1.3||!v.cancelable)return dejar();
+        clearTimeout(reloj);a=alzar(e,x0,y0)}
+      if(v.cancelable)v.preventDefault();a.mover(d.clientX,d.clientY)},{passive:false});
+    e.addEventListener('touchend',function(v){if(dedo(v))dejar()});e.addEventListener('touchcancel',dejar);
+    e.addEventListener('contextmenu',function(v){if(a)v.preventDefault()})});
 
   // Ordenador: los vídeos se mueven (trocito animado de Mux del mismo profe), cargado después de la página
   var PREF={conceci:'@apruebaconceci',flor:'@matesconflor',giuli:'@giulisinlimite',klodi:'@klodimates',luci:'@lucimaticas',rincon:'@elrincondelaprobado_'};
