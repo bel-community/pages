@@ -1,0 +1,36 @@
+/* Hero con stickers: se carga en el <head> para que el hero salga con su color y su forma desde el primer momento (sin parpadeo). */
+.hero.hero-casos{background-color:var(--beige);background-image:linear-gradient(#fff 1.5px,transparent 1.5px),linear-gradient(90deg,#fff 1.5px,transparent 1.5px);background-size:30px 30px;background-position:-1px -1px;padding:0 0 72px;min-height:0}
+.hero-casos .hero-visual{display:none}
+.hero-casos .hero-grid{display:block;position:relative;z-index:2}
+.hero-casos .hc-center{position:relative;max-width:680px;margin:0 auto;min-height:min(760px,calc(100vh - 120px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0 40px}
+.hero-casos .eyebrow{background:var(--white);color:var(--navy);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;padding:7px 14px;border-radius:30px}
+.hero-casos h1{max-width:none;width:100%;margin:22px 0 24px}
+.hero-casos p.lead{margin:0 auto}
+.hero-casos .ctas{justify-content:center}
+.hero-casos .note,.hero-casos .trust{justify-content:center}
+.hero-casos .case-link,.hero-casos .price-hint{align-self:center}
+.hs{position:absolute;inset:0 0 40px;z-index:1;--u:min(1vw,14.3px)}
+.hero-casos .hero-grid{pointer-events:none;z-index:3}.hero-casos .hero-grid a,.hero-casos .hero-grid button{pointer-events:auto}
+.hs-p{position:absolute;transform:rotate(var(--r));cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;visibility:hidden;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.hs.listo .hs-p{visibility:visible}
+.hs-p img{width:100%;display:block;pointer-events:none}
+.hs-p.video{aspect-ratio:9/16;border-radius:18px;overflow:hidden}.hs-p.video img{height:100%;object-fit:cover}
+.hs-p.pant{aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}.hs-p.pant img{height:100%;object-fit:cover;object-position:top}
+.hs-p.movil{display:none}
+@media (hover:hover){.hs-p:hover{transform:rotate(calc(var(--r)*.3)) scale(1.05)}}
+.hs-p.alza{cursor:grabbing;transform:rotate(calc(var(--r)*-.5)) scale(1.1)}
+.hs-p.suelta{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.hs-p.entra{animation:hspega .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+@keyframes hspega{from{opacity:0;transform:rotate(calc(var(--r) + 14deg)) scale(1.5)}60%{opacity:1}}
+@media (min-width:821px) and (max-width:1200px){.hs{--u:.92vw}.hero-casos .hc-center{max-width:47vw}.hero-casos .btn{padding-inline:18px;font-size:15px}}
+@media (max-width:820px){
+  .hs{inset:0;--u:1vw}
+  .hs-p{touch-action:pan-y}.hs-p.orden{display:none}.hs-p.movil{display:block}.hs-p.video{border-radius:12px}
+  .hero.hero-casos{padding-bottom:56px}
+  .hero-casos .hc-center{min-height:0;padding:53vw 0 109vw}
+  .hero-casos .note,.hero-casos .case-link,.hero-casos .trust{text-align:left;max-width:330px;margin-left:auto;margin-right:auto}
+}
+/* Un color claro por audiencia: colegios crema, academias turquesa, familias rosa clarito (cuadriculado blanco suave) */
+.hero.hero-casos[data-casos=academias],.hero.hero-casos[data-casos=familias]{background-image:linear-gradient(rgba(255,255,255,.3) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,255,255,.3) 1.5px,transparent 1.5px)}
+.hero.hero-casos[data-casos=academias]{background-color:var(--tq)}
+.hero.hero-casos[data-casos=familias]{background-color:var(--rosa)}
