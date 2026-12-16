@@ -9,28 +9,28 @@
   var HUECOS={
    L:[[1,1,12,-10], [12.5,2,8,4], [18.8,0.5,8.6,10], [0.5,12.2,13.5,-6], [0.8,17.4,7.5,-6], [8,16.8,14.5,5], [7.6,25,8,-5], [15.2,24.6,6.2,8], [11,31.6,14,-5], [0,28.6,9,9], [0.4,38,14,4], [14,39.4,11.4,-6], [1,43.4,13.5,-4]],
    R:[[1,1.2,7,9], [7.4,2,8,-5], [15.6,0.8,6.2,9], [0.5,14.6,14,4], [14.2,10.4,8.6,-7], [1,21.8,8,5], [8.6,20.4,11,-8], [8.4,30.2,15,5], [16.4,36.4,8.8,-7], [8.2,36.4,8,4], [0.6,45.4,14,-3], [1,35.2,7.6,7]],
-   T:[[1,1,27,-10], [28,1,21,-4], [49,2,18,8], [76,3,21,6], [1,27.5,42,-6], [52,24,42,5]],
-   B:[[1,0,30,-8], [31,3,22,4], [51,0,25,6], [76,3,23,-8], [0,27,21,-6], [21,33.5,37,-6], [57,34,42,5], [79,50.5,20,5], [16,51.5,43,4], [60,53,18,-7], [1,72,35,-7], [38,76,42,4]],
+   T:[[1,1,27,-10], [28,1,21,-4], [60.5,0.3,18,-5], [46,2,16,8], [78,3,21,6], [1,27.5,42,-6], [52,24,42,5]],
+   B:[[1,1,23,-5], [23,0,22.5,-5], [45.5,0.6,18,5], [63,1.5,36,5], [76,28,22.5,6], [22,25.2,34,-5], [60.5,18,15.5,7], [41,40,36.5,4], [1,42,33.5,-6], [34,56,40,3]],
   };
   // v:… es un vídeo de un profe (img/casos), p:… una pantalla de la app (img) y el resto, un sticker (img/stickers)
   var PIEZAS={
    colegios:{
     L:['aro', 'v:flor1-2', 'mes', 'odia', 'problemas', 'wifi', 'v:conceci1-2', 'nota', 'pisa', 'twist', 'aprobar', 'cuenta', 'mirar'],
     R:['logo-b', 'v:rincon-2', 'rayo', 'tampoco', 'fracciones', 'v:klodi-2', 'despeja', 'adivino', 'birrete', 'p:pantalla-plan', 'hotel', 'pitagoras'],
-    T:['aro', 'v:flor1-2', 'rayo', 'v:rincon-2', 'odia', 'wifi'],
-    B:['mes', 'v:conceci1-2', 'fracciones', 'twist', 'problemas', 'aprobar', 'adivino', 'v:klodi-2', 'pisa', 'nota', 'cuenta', 'mirar'],
+    T:['aro', 'v:flor1-2', 'problemas', 'rayo', 'v:rincon-2', 'odia', 'wifi'],
+    B:['v:conceci1-2', 'fracciones', 'twist', 'aprobar', 'v:klodi-2', 'adivino', 'nota', 'pisa', 'cuenta', 'mirar'],
    },
    academias:{
     L:['despeja', 'v:flor1-8', 'vel', 'odia', 'problemas', 'adivino', 'v:conceci2-2', 'rayo', 'hotel', 'twist', 'mirar', 'cuenta', 'tampoco'],
     R:['logo-navy', 'v:giuli-8', 'nota', 'aprobar', 'fracciones', 'v:klodi-2', 'birrete', 'pisa', 'mes', 'p:pantalla-porque', 'wifi', 'pitagoras'],
-    T:['despeja', 'v:giuli-8', 'nota', 'v:flor1-8', 'odia', 'wifi'],
-    B:['birrete', 'v:conceci2-2', 'fracciones', 'twist', 'problemas', 'mirar', 'adivino', 'v:klodi-2', 'pisa', 'rayo', 'cuenta', 'tampoco'],
+    T:['despeja', 'v:giuli-8', 'problemas', 'nota', 'v:flor1-8', 'odia', 'wifi'],
+    B:['v:conceci2-2', 'fracciones', 'twist', 'tampoco', 'v:klodi-2', 'adivino', 'birrete', 'pisa', 'cuenta', 'mirar'],
    },
    familias:{
     L:['aro', 'v:luci-8', 'logo-navy', 'vel', 'problemas', 'wifi', 'v:conceci3-2', 'nota', 'pisa', 'birrete', 'hotel', 'cuenta', 'mirar'],
     R:['logo-am', 'v:giuli-2', 'rayo', 'aprobar', 'despeja', 'v:flor2-2', 'familia', 'adivino', 'mes', 'p:pantalla-plan', '', 'pitagoras'],
-    T:['aro', 'v:luci-8', 'mes', 'v:giuli-2', 'mirar', 'wifi'],
-    B:['birrete', 'v:flor2-2', 'pitagoras', 'despeja', 'problemas', 'aprobar', 'hotel', 'v:conceci3-2', 'pisa', 'nota', 'cuenta', 'adivino'],
+    T:['aro', 'v:luci-8', 'problemas', 'rayo', 'v:giuli-2', 'mirar', 'wifi'],
+    B:['v:flor2-2', 'despeja', 'pitagoras', 'aprobar', 'v:conceci3-2', 'adivino', 'birrete', 'pisa', 'cuenta', 'hotel'],
    },
   };
   var P=PIEZAS[hero.dataset.casos]||PIEZAS.colegios;
@@ -43,7 +43,7 @@
     var h=HUECOS[g][i],x=h[0],y=h[1],w=h[2],movil=g==='T'||g==='B',k;
     if(n==='birrete'){k=movil?.86:.76;x+=w*(1-k)/2;w*=k}
     var left=movil?x+'%':g==='L'?'calc('+x+'*var(--u))':'calc(100% - '+(x+w)+'*var(--u))',
-        top=g==='T'?'calc('+(y+2)+'*var(--u))':g==='B'?'calc(100% - '+(107-y)+'*var(--u))':'calc(50% + '+(y-27.6)+'*var(--u))',
+        top=g==='T'?'calc('+(y+2)+'*var(--u))':g==='B'?'calc(100% - '+(78.6-y)+'*var(--u))':'calc(50% + '+(y-27.6)+'*var(--u))',
         tipo=n.slice(0,2)==='v:'?' video':n.slice(0,2)==='p:'?' pant':'',f=tipo?n.slice(2):n,
         img=tipo===' video'?'src="img/casos/'+f+'.jpg"':tipo?'src="img/'+f+'.png"':'data-sticker="'+f+'" src="'+ruta(f,g0)+'"';
     html+='<div class="hs-p'+tipo+(movil?' movil':' orden')+'" style="left:'+left+';top:'+top+';width:'+(movil?w+'%':'calc('+w+'*var(--u))')+';--r:'+h[3]+'deg;--d:'+(i*40+(g==='B'?260:0))+'ms"><img '+img+' alt="" draggable="false" loading="lazy"></div>';

@@ -27,7 +27,7 @@
   .hs{inset:0;--u:1vw}
   .hs-p.orden{display:none}.hs-p.movil{display:block}.hs-p.video{border-radius:12px}
   .hero.hero-casos{padding-bottom:56px}
-  .hero-casos .hc-center{min-height:0;padding:53vw 0 109vw}
+  .hero-casos .hc-center{min-height:0;padding:58.2vw 0 calc(83.6vw - 52px)}
   .hero-casos .note,.hero-casos .case-link,.hero-casos .trust{text-align:left;max-width:330px;margin-left:auto;margin-right:auto}
 }
 /* Un color claro por audiencia: colegios crema, academias turquesa, familias rosa clarito (cuadriculado blanco suave) */
